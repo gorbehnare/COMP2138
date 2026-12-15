@@ -968,7 +968,102 @@ pre.mermaid[data-processed=true] { white-space: unset; }
 <li>The three dots <code class="inline-code">...</code> indicate that an element can be repeated.</li>
 <li>An empty set of square brackets following a datatype, such as <code class="inline-code">&lt;string[]&gt;</code>, indicates that the parameter can accept multiple values passed as an array or a collection object.</li>
 </ul>
-<p><sub class="jop-noMdConv">2026-12-15 v0.1</sub></p>
+<h1 id="complete-microsoft-learn-module-find-commands-and-get-help-in-windows-powershell">Complete Microsoft Learn Module: Find commands and Get-Help in Windows PowerShell</h1>
+<p>Study and complete the following Microsoft Learn module:</p>
+<ul>
+<li><a data-from-md="" title="https://learn.microsoft.com/en-us/training/modules/find-commands-get-help-windows-powershell/" href="https://learn.microsoft.com/en-us/training/modules/find-commands-get-help-windows-powershell/">https://learn.microsoft.com/en-us/training/modules/find-commands-get-help-windows-powershell/</a></li>
+</ul>
+<blockquote>
+<p>&quot;This module explains how to find Windows PowerShell cmdlets that you can use to perform specific tasks. It also covers how to use Get-Help to retrieve detailed information about a cmdlet and its parameters.&quot;</p>
+</blockquote>
+<ul>
+<li>Learning objectives:
+<ul>
+<li>Describe the relationship between modules and cmdlets.</li>
+<li>Identify options for finding cmdlets.</li>
+<li>Describe aliases.</li>
+<li>Use aliases.</li>
+<li>Explain how to use Show-Command.</li>
+<li>Explain how to use Get-Help.</li>
+<li>Review help.</li>
+<li>Explain how to interpret the help file contents.</li>
+<li>Explain how to update the local help content.</li>
+</ul>
+</li>
+</ul>
+<h2 id="content">Content</h2>
+<ul>
+<li>Modules in PowerShell:
+<ul>
+<li>Modules are groups of related PowerShell capabilities that are bundled together into a single unit.</li>
+<li>Modules help with organizing cmdlets into distributable units.</li>
+<li><code class="inline-code">Get-Module -ListAvailable</code> and <code class="inline-code">Import-Module</code></li>
+<li>Default locations for stored modules that are stored in <code class="inline-code">$env:PSModulePath</code>:<div class="joplin-editable"><pre class="joplin-source" hidden="" data-joplin-language="" data-joplin-source-open="```
+" data-joplin-source-close="
+```">C:\Users\&lt;user&gt;\Documents\PowerShell\Modules
+C:\Program Files\PowerShell\Modules
+C:\Program Files\PowerShell\7\Modules
+C:\Program Files\WindowsPowerShell\Modules
+C:\WINDOWS\System32\WindowsPowerShell\v1.0\Modules</pre><pre class="hljs"><code>C:\Users\&lt;user&gt;\Documents\PowerShell\<span class="hljs-keyword">Modules</span>
+C:\<span class="hljs-keyword">Program</span> Files\PowerShell\<span class="hljs-keyword">Modules</span>
+C:\<span class="hljs-keyword">Program</span> Files\PowerShell\<span class="hljs-number">7</span>\<span class="hljs-keyword">Modules</span>
+C:\<span class="hljs-keyword">Program</span> Files\WindowsPowerShell\<span class="hljs-keyword">Modules</span>
+C:\WINDOWS\System32\WindowsPowerShell\v1<span class="hljs-number">.0</span>\<span class="hljs-keyword">Modules</span></code></pre></div>
+</li>
+</ul>
+</li>
+<li>Finding/discovering cmdlets:
+<ul>
+<li>Using <code class="inline-code">Get-Help</code> and <code class="inline-code">Get-Command</code>, wildcards, and <code class="inline-code">-Noun</code> and <code class="inline-code">-Verb</code> parameters
+<ul>
+<li>Example: <code class="inline-code">Get-Command -Noun event* -Verb Get</code>.</li>
+</ul>
+</li>
+<li>Using <code class="inline-code">Get-Module</code> to display a partial list of cmdlets contained within a module.</li>
+<li>Discovering cmdlets from a specific module using <code class="inline-code">Get-Command -Module &lt;module_name&gt;</code></li>
+<li>The <code class="inline-code">PowerShell Gallery</code>:
+<ul>
+<li><code class="inline-code">PowerShellGet</code>, <code class="inline-code">Find-Command</code>, <code class="inline-code">Install-Module</code></li>
+<li>In PowerShell 7.4 or later, the <code class="inline-code">Microsoft.PowerShell.PSResourceGet</code> module is included as the successor to <code class="inline-code">PowerShellGet</code>:
+<ul>
+<li><code class="inline-code">Find-PSResource</code> replaces <code class="inline-code">Find-Command</code> and <code class="inline-code">Find-Module</code>.</li>
+<li><code class="inline-code">Install-PSResource</code> replaces <code class="inline-code">Install-Module</code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Command Aliases:
+<ul>
+<li><code class="inline-code">dir</code> is an alias for <code class="inline-code">Get-ChildItem</code>.</li>
+<li><code class="inline-code">mkdir</code> alias for <code class="inline-code">New-Item</code>.</li>
+<li>Use <code class="inline-code">Get-Alias</code> to list all aliases.</li>
+<li><code class="inline-code">New-Alias</code> creates aliases, but they are not saved between sessions. You can store these in user profiles if you want to keep them.</li>
+<li>Aliases Disadvantages:
+<ul>
+<li>Can be system/session specific.</li>
+<li>Makes scripts harder to interpret and understand.</li>
+<li>Tab-completion may achieve the same if the goal is to make typing quicker.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>The <code class="inline-code">Show-Command</code> and <code class="inline-code">Get-Help</code>.</li>
+<li>Interpreting the help file syntax, and updating help files.
+<ul>
+<li>Stored in <code class="inline-code">%systemdir%</code>, so needs admin privileges to run.</li>
+<li>By default, <code class="inline-code">Update-Help</code> will check for help files once every 24 hours.</li>
+<li>By default, it only downloads help files for the cmdlets installed on the local computer.
+<ul>
+<li>As of PowerShell 4.0, <code class="inline-code">Save-Help</code> can be used for modules installed on remote computers.</li>
+</ul>
+</li>
+<li><code class="inline-code">Save-Help</code> downloads the help content and saves it to a location that you specify.</li>
+</ul>
+</li>
+</ul>
+<p><sub class="jop-noMdConv">2026-12-16 v0.3</sub></p>
 </div></div>
 					</body>
 				</html>
