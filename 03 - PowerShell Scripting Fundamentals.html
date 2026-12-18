@@ -1,0 +1,1410 @@
+
+				
+				<html>
+					<head>
+						<meta charset="UTF-8"/>
+						<meta name="viewport" content="width=device-width, initial-scale=1"/>
+						<style>pre code.hljs {
+  display: block;
+  overflow-x: auto;
+  padding: 1em;
+}
+
+code.hljs {
+  padding: 3px 5px;
+}
+
+/*
+
+Atom One Light by Daniel Gamage
+Original One Light Syntax theme from https://github.com/atom/one-light-syntax
+
+base:    #fafafa
+mono-1:  #383a42
+mono-2:  #686b77
+mono-3:  #a0a1a7
+hue-1:   #0184bb
+hue-2:   #4078f2
+hue-3:   #a626a4
+hue-4:   #50a14f
+hue-5:   #e45649
+hue-5-2: #c91243
+hue-6:   #986801
+hue-6-2: #c18401
+
+*/
+
+.hljs {
+  color: #383a42;
+  background: #fafafa;
+}
+
+.hljs-comment,
+.hljs-quote {
+  color: #a0a1a7;
+  font-style: italic;
+}
+
+.hljs-doctag,
+.hljs-keyword,
+.hljs-formula {
+  color: #a626a4;
+}
+
+.hljs-section,
+.hljs-name,
+.hljs-selector-tag,
+.hljs-deletion,
+.hljs-subst {
+  color: #e45649;
+}
+
+.hljs-literal {
+  color: #0184bb;
+}
+
+.hljs-string,
+.hljs-regexp,
+.hljs-addition,
+.hljs-attribute,
+.hljs-meta .hljs-string {
+  color: #50a14f;
+}
+
+.hljs-attr,
+.hljs-variable,
+.hljs-template-variable,
+.hljs-type,
+.hljs-selector-class,
+.hljs-selector-attr,
+.hljs-selector-pseudo,
+.hljs-number {
+  color: #986801;
+}
+
+.hljs-symbol,
+.hljs-bullet,
+.hljs-link,
+.hljs-meta,
+.hljs-selector-id,
+.hljs-title {
+  color: #4078f2;
+}
+
+.hljs-built_in,
+.hljs-title.class_,
+.hljs-class .hljs-title {
+  color: #c18401;
+}
+
+.hljs-emphasis {
+  font-style: italic;
+}
+
+.hljs-strong {
+  font-weight: bold;
+}
+
+.hljs-link {
+  text-decoration: underline;
+}</style>
+						<title>03 - PowerShell Scripting Fundamentals</title>
+					</head>
+					<body>
+						<div class="exported-note"><div class="exported-note-title">03 - PowerShell Scripting Fundamentals</div>
+
+<style>
+		/* https://necolas.github.io/normalize.css/ */
+		html{line-height:1.15;-ms-text-size-adjust:100%;-webkit-text-size-adjust:100%}body{margin:0}
+		article,aside,footer,header,nav,section{display:block}h1{font-size:2em;margin:.67em 0}hr{box-sizing:content-box;height:0;overflow:visible}
+		pre{font-family:monospace,monospace;font-size:1em}a{background-color:transparent;-webkit-text-decoration-skip:objects}
+		b,strong{font-weight:bolder}small{font-size:80%}img{border-style:none}
+
+		body {
+			font-size: 15px;
+			color: #32373F;
+			word-wrap: break-word;
+			line-height: 1.6em;
+			background-color: #ffffff;
+			font-family: 'Avenir Next', 'Avenir', 'Arial', sans-serif;
+			padding-bottom: 0px;
+			padding-top: 0px;
+		}
+		kbd {
+			border: 1px solid rgb(220, 220, 220);
+			box-shadow: inset 0 -1px 0 rgb(220, 220, 220);
+			padding: 2px 4px;
+			border-radius: 3px;
+			background-color: rgb(243, 243, 243);
+		}
+
+		:root {
+			--scrollbar-size: 7px;
+		}
+
+		::-webkit-scrollbar {
+			width: var(--scrollbar-size);
+			height: var(--scrollbar-size);
+		}
+		::-webkit-scrollbar-thumb {
+			border-radius: calc(var(--scrollbar-size) / 2);
+		}
+		::-webkit-scrollbar-corner {
+			background: none;
+		}
+		::-webkit-scrollbar-track {
+			border: none;
+		}
+		::-webkit-scrollbar-thumb {
+			background: rgba(50, 55, 63, 0.54); 
+		}
+		::-webkit-scrollbar-track:hover {
+			background: rgba(0, 0, 0, 0.1); 
+		}
+		::-webkit-scrollbar-thumb:hover {
+			background: rgba(50, 55, 63, 0.63); 
+		}
+
+		
+
+		/* Remove top padding and margin from first child so that top of rendered text is aligned to top of text editor text */
+
+		#rendered-md > h1:first-child,
+		#rendered-md > h2:first-child,
+		#rendered-md > h3:first-child,
+		#rendered-md > h4:first-child,
+		#rendered-md > ul:first-child,
+		#rendered-md > ol:first-child,
+		#rendered-md > table:first-child,
+		#rendered-md > blockquote:first-child,
+		#rendered-md > img:first-child,
+		#rendered-md > p:first-child {
+			margin-top: 0;
+			padding-top: 0;
+		}
+		
+		p, h1, h2, h3, h4, h5, h6, ul, table {
+			margin-top: .6em;
+			margin-bottom: 1.35em;
+
+			/*
+				Adds support for RTL text in the note body. It automatically detects the direction using the content.
+				Issue: https://github.com/laurent22/joplin/issues/3991
+			*/
+			unicode-bidi: plaintext;
+		}
+
+		h1, h2, h3, h4, h5, h6, ul, table {
+			margin-bottom: 0.65em;
+		}
+
+		h1, h2, h3, h4, h5, h6 {
+			line-height: 1.5em;
+		}
+		h1 {
+			font-size: 1.5em;
+			font-weight: bold;
+			border-bottom: 1px solid #dddddd;
+			padding-bottom: .3em;
+		}
+		h2 {
+			font-size: 1.3em;
+			font-weight: bold;
+			padding-bottom: .1em; */
+		}
+		h3 {
+			font-size: 1.1em;
+			font-weight: bold;
+		}
+		h4, h5, h6 {
+			font-size: 1em;
+			font-weight: bold;
+		}
+
+		.exported-note-title {
+			font-size: 2em;
+			font-weight: bold;
+			margin-bottom: 0.8em;
+			line-height: 1.5em;
+			padding-bottom: .35em;
+			border-bottom: 1px solid #dddddd;
+		}
+
+		a {
+			color: #155BDA;
+		}
+		ul, ol {
+			padding-left: 0;
+			margin-left: 1.7em;
+		}
+		li {
+			margin-bottom: .4em;
+		}
+		li p {
+			margin-top: 0.2em;
+			margin-bottom: 0;
+		}
+
+		dt {
+			font-weight: bold;
+			margin-bottom: 0.25em;
+		}
+
+		dd {
+			margin-inline-start: 2.5em;
+			margin-bottom: 0.5em;
+		}
+
+		.resource-icon {
+			display: inline-block;
+			position: relative;
+			top: 0.3em;
+			text-decoration: none;
+			width: 1.2em;
+			height: 1.4em;
+			margin-right: 0.4em;
+			background-color:  #155BDA;
+		}
+    /* These icons are obtained from the wonderful ForkAwesome project by copying the src svgs 
+     * into the css classes below.
+     * svgs are obtained from https://github.com/ForkAwesome/Fork-Awesome/tree/master/src/icons/svg
+     * instead of the svg width, height property you must use a viewbox here, 0 0 1536 1792 is typically the actual size of the icon
+     * each line begins with the pre-amble -webkit-mask: url("data:image/svg+xml;utf8,
+     * and of course finishes with ");
+     * to prevent artifacts it is also necessary to include -webkit-mask-repeat: no-repeat;
+     * on the following line
+     * */
+		.fa-joplin {
+			/* Awesome Font file */
+			-webkit-mask: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1536 1792' xmlns='http://www.w3.org/2000/svg'><path d='M373.834 128C168.227 128 0 296.223 0 501.834v788.336C0 1495.778 168.227 1664 373.834 1664h788.336c205.608 0 373.83-168.222 373.83-373.83V501.834C1536 296.224 1367.778 128 1162.17 128zm397.222 205.431h417.424a7.132 7.132 0 0 1 7.132 7.133v132.552c0 4.461-3.619 8.073-8.077 8.073h-57.23c-24.168 0-43.768 19.338-44.284 43.374v2.377h-.017v136.191h-.053l-.466 509.375c-5.02 77.667-39.222 149.056-96.324 201.046-60.28 54.834-141.948 85.017-229.962 85.017-12.45 0-25.208-.61-37.907-1.785-92.157-8.682-181.494-48.601-251.662-112.438-71.99-65.517-117.147-150.03-127.164-238-11.226-98.763 23.42-192.783 95.045-257.937 81.99-74.637 198.185-101.768 316.613-75.704 5.574 1.227 9.55 6.282 9.55 11.997v199.52c-.199 2.625-1.481 6.599-8.183 2.896-.663-.365-1.194-.511-1.653-.531-21.987-10.587-45.159-17.57-68.559-19.916-.38-.04-.757-.124-1.138-.163-.537-.048-1.034-.033-1.556-.075-4.13-.354-8.183-.517-12.203-.58-.87-.011-1.771-.127-2.641-.127-.486 0-.951.05-1.437.057-1.464.011-2.886.115-4.33.163-2.76.102-5.497.211-8.182.448-.273.024-.547.07-.835.097-25.509 2.4-47.864 11.104-65.012 25.47-.954.802-1.974 1.53-2.9 2.36a1.34 1.34 0 0 1-.168.146c-23.96 21.8-34.881 53.872-30.726 90.316 4.62 40.737 26.94 81.156 62.841 113.823 35.908 32.67 80.335 52.977 125.113 57.186 35.118 3.36 66.547-3.919 89.899-20.461a97.255 97.255 0 0 0 9.365-7.501c2.925-2.661 5.569-5.5 8.086-8.416.3-.348.672-.673.975-1.024 8.253-9.864 14.222-21.067 17.996-33.148.639-2.034 1.051-4.148 1.564-6.227.381-1.563.81-3.106 1.112-4.693.555-2.784.923-5.632 1.253-8.49.086-.709.183-1.414.237-2.128.492-4.893.693-9.858.55-14.91h.013V521.623c-2.01-22.626-20.78-40.434-43.928-40.434h-57.23a8.071 8.071 0 0 1-8.077-8.073V340.564a7.132 7.132 0 0 1 7.136-7.133z'/></svg>");
+		}
+		.fa-file-image {
+			-webkit-mask: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1536 1792' xmlns='http://www.w3.org/2000/svg'><path d='M1468 380c37 37 68 111 68 164v1152c0 53-43 96-96 96H96c-53 0-96-43-96-96V96C0 43 43 0 96 0h896c53 0 127 31 164 68zm-444-244v376h376c-6-17-15-34-22-41l-313-313c-7-7-24-16-41-22zm384 1528V640H992c-53 0-96-43-96-96V128H128v1536h1280zm-128-448v320H256v-192l192-192 128 128 384-384zm-832-192c-106 0-192-86-192-192s86-192 192-192 192 86 192 192-86 192-192 192z'/></svg>");
+      -webkit-mask-repeat: no-repeat;
+		}
+		.fa-file-pdf {
+			-webkit-mask: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1536 1792' xmlns='http://www.w3.org/2000/svg'><path d='M1468 380c37 37 68 111 68 164v1152c0 53-43 96-96 96H96c-53 0-96-43-96-96V96C0 43 43 0 96 0h896c53 0 127 31 164 68zm-444-244v376h376c-6-17-15-34-22-41l-313-313c-7-7-24-16-41-22zm384 1528V640H992c-53 0-96-43-96-96V128H128v1536h1280zm-514-593c25 20 53 38 84 56 42-5 81-7 117-7 67 0 152 8 177 49 7 10 13 28 2 52-1 1-2 3-3 4v1c-3 18-18 38-71 38-64 0-161-29-245-73-139 15-285 46-392 83-103 176-182 262-242 262-10 0-19-2-28-7l-24-12c-3-1-4-3-6-5-5-5-9-16-6-36 10-46 64-123 188-188 8-5 18-2 23 6 1 1 2 3 2 4 31-51 67-116 107-197 45-90 80-178 104-262-32-109-42-221-24-287 7-25 22-40 42-40h22c15 0 27 5 35 15 12 14 15 36 9 68-1 3-2 6-4 8 1 3 1 5 1 8v30c-1 63-2 123-14 192 35 105 87 190 146 238zm-576 411c30-14 73-57 137-158-75 58-122 124-137 158zm398-920c-10 28-10 76-2 132 3-16 5-31 7-44 2-17 5-31 7-43 1-3 2-5 4-8-1-1-1-3-2-5-1-18-7-29-13-36 0 2-1 3-1 4zm-124 661c88-35 186-63 284-81-10-8-20-15-29-23-49-43-93-103-127-176-19 61-47 126-83 197-15 28-30 56-45 83zm646-16c-5-5-31-24-140-24 49 18 94 28 124 28 9 0 14 0 18-1 0-1-1-2-2-3z'/></svg>");
+      -webkit-mask-repeat: no-repeat;
+		}
+		.fa-file-word {
+			-webkit-mask: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1536 1792' xmlns='http://www.w3.org/2000/svg'><path d='M1468 380c37 37 68 111 68 164v1152c0 53-43 96-96 96H96c-53 0-96-43-96-96V96C0 43 43 0 96 0h896c53 0 127 31 164 68zm-444-244v376h376c-6-17-15-34-22-41l-313-313c-7-7-24-16-41-22zm384 1528V640H992c-53 0-96-43-96-96V128H128v1536h1280zM233 768v107h70l164 661h159l128-485c5-15 8-30 10-46 1-8 2-16 2-24h4l3 24c3 14 4 30 9 46l128 485h159l164-661h70V768h-300v107h90l-99 438c-4 16-6 33-7 46l-2 21h-4c0-6-2-14-3-21-3-13-5-30-9-46L825 768H711l-144 545c-4 16-5 33-8 46l-4 21h-4l-2-21c-1-13-3-30-7-46l-99-438h90V768H233z'/></svg>");
+      -webkit-mask-repeat: no-repeat;
+		}
+		.fa-file-powerpoint {
+			-webkit-mask: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1536 1792' xmlns='http://www.w3.org/2000/svg'><path d='M1468 380c37 37 68 111 68 164v1152c0 53-43 96-96 96H96c-53 0-96-43-96-96V96C0 43 43 0 96 0h896c53 0 127 31 164 68zm-444-244v376h376c-6-17-15-34-22-41l-313-313c-7-7-24-16-41-22zm384 1528V640H992c-53 0-96-43-96-96V128H128v1536h1280zm-992-234v106h327v-106h-93v-167h137c43 0 82-2 118-15 90-31 146-124 146-233s-54-193-137-228c-38-15-84-19-130-19H416v107h92v555h-92zm353-280H650V882h120c35 0 62 6 83 18 36 21 56 62 56 115 0 56-20 99-62 120-21 10-47 15-78 15z'/></svg>");
+      -webkit-mask-repeat: no-repeat;
+		}
+		.fa-file-excel {
+			-webkit-mask: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1536 1792' xmlns='http://www.w3.org/2000/svg'><path d='M1468 380c37 37 68 111 68 164v1152c0 53-43 96-96 96H96c-53 0-96-43-96-96V96C0 43 43 0 96 0h896c53 0 127 31 164 68zm-444-244v376h376c-6-17-15-34-22-41l-313-313c-7-7-24-16-41-22zm384 1528V640H992c-53 0-96-43-96-96V128H128v1536h1280zm-979-234v106h281v-106h-75l103-161c12-19 18-34 21-34h2c1 4 3 7 5 10 4 8 10 14 17 24l107 161h-76v106h291v-106h-68l-192-273 195-282h67V768H828v107h74l-103 159c-12 19-21 34-21 33h-2c-1-4-3-7-5-10-4-7-9-14-17-23L648 875h76V768H434v107h68l189 272-194 283h-68z'/></svg>");
+      -webkit-mask-repeat: no-repeat;
+		}
+		.fa-file-audio {
+			-webkit-mask: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1536 1792' xmlns='http://www.w3.org/2000/svg'><path d='M1468 380c37 37 68 111 68 164v1152c0 53-43 96-96 96H96c-53 0-96-43-96-96V96C0 43 43 0 96 0h896c53 0 127 31 164 68zm-444-244v376h376c-6-17-15-34-22-41l-313-313c-7-7-24-16-41-22zm384 1528V640H992c-53 0-96-43-96-96V128H128v1536h1280zM620 850c12 5 20 17 20 30v544c0 13-8 25-20 30-4 1-8 2-12 2-8 0-16-3-23-9l-166-167H288c-18 0-32-14-32-32v-192c0-18 14-32 32-32h131l166-167c10-9 23-12 35-7zm417 689c19 0 37-8 50-24 83-102 129-231 129-363s-46-261-129-363c-22-28-63-32-90-10-28 23-32 63-9 91 65 80 100 178 100 282s-35 202-100 282c-23 28-19 68 9 90 12 10 26 15 40 15zm-211-148c17 0 34-7 47-20 56-60 87-137 87-219s-31-159-87-219c-24-26-65-27-91-3-25 24-27 65-2 91 33 36 52 82 52 131s-19 95-52 131c-25 26-23 67 2 91 13 11 29 17 44 17z'/></svg>");
+      -webkit-mask-repeat: no-repeat;
+		}
+		.fa-file-video {
+			-webkit-mask: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1536 1792' xmlns='http://www.w3.org/2000/svg'><path d='M1468 380c37 37 68 111 68 164v1152c0 53-43 96-96 96H96c-53 0-96-43-96-96V96C0 43 43 0 96 0h896c53 0 127 31 164 68zm-444-244v376h376c-6-17-15-34-22-41l-313-313c-7-7-24-16-41-22zm384 1528V640H992c-53 0-96-43-96-96V128H128v1536h1280zM768 768c70 0 128 58 128 128v384c0 70-58 128-128 128H384c-70 0-128-58-128-128V896c0-70 58-128 128-128h384zm492 2c12 5 20 17 20 30v576c0 13-8 25-20 30-4 1-8 2-12 2-8 0-17-3-23-9l-265-266v-90l265-266c6-6 15-9 23-9 4 0 8 1 12 2z'/></svg>");
+      -webkit-mask-repeat: no-repeat;
+		}
+		.fa-file-archive {
+			-webkit-mask: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1536 1792' xmlns='http://www.w3.org/2000/svg'><path d='M640 384V256H512v128h128zm128 128V384H640v128h128zM640 640V512H512v128h128zm128 128V640H640v128h128zm700-388c37 37 68 111 68 164v1152c0 53-43 96-96 96H96c-53 0-96-43-96-96V96C0 43 43 0 96 0h896c53 0 127 31 164 68zm-444-244v376h376c-6-17-15-34-22-41l-313-313c-7-7-24-16-41-22zm384 1528V640H992c-53 0-96-43-96-96V128H768v128H640V128H128v1536h1280zM781 943c85 287 107 349 107 349 5 17 8 34 8 52 0 111-108 192-256 192s-256-81-256-192c0-18 3-35 8-52 0 0 21-62 120-396V768h128v128h79c29 0 54 19 62 47zm-141 465c71 0 128-29 128-64s-57-64-128-64-128 29-128 64 57 64 128 64z'/></svg>");
+      -webkit-mask-repeat: no-repeat;
+		}
+		.fa-file-code {
+			-webkit-mask: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1536 1792' xmlns='http://www.w3.org/2000/svg'><path d='M1468 380c37 37 68 111 68 164v1152c0 53-43 96-96 96H96c-53 0-96-43-96-96V96C0 43 43 0 96 0h896c53 0 127 31 164 68zm-444-244v376h376c-6-17-15-34-22-41l-313-313c-7-7-24-16-41-22zm384 1528V640H992c-53 0-96-43-96-96V128H128v1536h1280zM480 768c11-14 31-17 45-6l51 38c14 11 17 31 6 45l-182 243 182 243c11 14 8 34-6 45l-51 38c-14 11-34 8-45-6l-226-301c-8-11-8-27 0-38zm802 301c8 11 8 27 0 38l-226 301c-11 14-31 17-45 6l-51-38c-14-11-17-31-6-45l182-243-182-243c-11-14-8-34 6-45l51-38c14-11 34-8 45 6zm-620 461c-18-3-29-20-26-37l138-831c3-18 20-29 37-26l63 10c18 3 29 20 26 37l-138 831c-3 18-20 29-37 26z'/></svg>");
+      -webkit-mask-repeat: no-repeat;
+		}
+		.fa-file-alt, .fa-file-csv {
+      /* fork-awesome doesn't have csv so we use the text icon */
+			-webkit-mask: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1536 1792' xmlns='http://www.w3.org/2000/svg'><path d='M1468 380c37 37 68 111 68 164v1152c0 53-43 96-96 96H96c-53 0-96-43-96-96V96C0 43 43 0 96 0h896c53 0 127 31 164 68zm-444-244v376h376c-6-17-15-34-22-41l-313-313c-7-7-24-16-41-22zm384 1528V640H992c-53 0-96-43-96-96V128H128v1536h1280zM384 800c0-18 14-32 32-32h704c18 0 32 14 32 32v64c0 18-14 32-32 32H416c-18 0-32-14-32-32v-64zm736 224c18 0 32 14 32 32v64c0 18-14 32-32 32H416c-18 0-32-14-32-32v-64c0-18 14-32 32-32h704zm0 256c18 0 32 14 32 32v64c0 18-14 32-32 32H416c-18 0-32-14-32-32v-64c0-18 14-32 32-32h704z'/></svg>");
+      -webkit-mask-repeat: no-repeat;
+		}
+		.fa-file {
+			-webkit-mask: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1536 1792' xmlns='http://www.w3.org/2000/svg'><path d='M1468 380c37 37 68 111 68 164v1152c0 53-43 96-96 96H96c-53 0-96-43-96-96V96C0 43 43 0 96 0h896c53 0 127 31 164 68zm-444-244v376h376c-6-17-15-34-22-41l-313-313c-7-7-24-16-41-22zm384 1528V640H992c-53 0-96-43-96-96V128H128v1536h1280z'/></svg>");
+      -webkit-mask-repeat: no-repeat;
+		}
+		blockquote {
+			border-left: 4px solid rgb(220, 220, 220);
+			padding-left: 1.2em;
+			margin-left: 0;
+			opacity: 0.7;
+		}
+
+		.jop-tinymce table,
+		table {
+			text-align: left;
+			border-collapse: collapse;
+			border: 1px solid rgb(220, 220, 220);
+			background-color: #ffffff;
+		}
+
+		.jop-tinymce table td, .jop-tinymce table th,
+		table td, th {
+			text-align: left;
+			padding: .5em 1em .5em 1em;
+			font-size: 15;
+			color: #32373F;
+			font-family: 'Avenir Next', 'Avenir', 'Arial', sans-serif;
+		}
+
+		.jop-tinymce table td,
+		table td {
+			border: 1px solid rgb(220, 220, 220);
+		}
+
+		.jop-tinymce table th,
+		table th {
+			border: 1px solid rgb(220, 220, 220);
+			border-bottom: 2px solid rgb(220, 220, 220);
+			background-color: rgb(247, 247, 247);
+		}
+
+		.jop-tinymce table tr:nth-child(even),
+		table:has(thead) tr:nth-child(even) {
+			background-color: rgb(247, 247, 247);
+		}
+
+		.jop-tinymce table tr:hover,
+		table tr:hover {
+			background-color: #e5e5e5;
+		}
+
+		hr {
+			border: none;
+			border-bottom: 2px solid #dddddd;
+		}
+		img {
+			max-width: 100%;
+			height: auto;
+		}
+		
+		.inline-code,
+		.mce-content-body code {
+			border: 1px solid rgb(220, 220, 220);
+			background-color: rgb(243, 243, 243);
+			padding-right: .2em;
+			padding-left: .2em;
+			border-radius: .25em;
+			color: rgb(0,0,0);
+			font-size: .9em;
+		}
+
+		.highlighted-keyword {
+			background-color: #F3B717;
+			color: black;
+		}
+
+		
+	.not-loaded-resource img {
+		width: 1.15em;
+		height: 1.15em;
+		background: white;
+		padding: 2px !important;
+		border-radius: 2px;
+		box-shadow: 0 1px 3px #000000aa;
+	}
+
+	a.not-loaded-resource img {
+		margin-right: .2em;
+	}
+
+	a.not-loaded-resource {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+	}
+
+
+		.md-checkbox input[type=checkbox]:checked {
+			opacity: 0.7;
+		}
+
+		.jop-tinymce ul.joplin-checklist .checked,
+		.md-checkbox .checkbox-label-checked {
+			opacity: 0.5;
+		}
+
+		.exported-note {
+			padding: 1em;
+		}
+
+		.joplin-editable .joplin-source {
+			display: none;
+		}
+
+		mark {
+			background: #F7D26E;
+			color: black;
+		}
+
+		/* =============================================== */
+		/* For TinyMCE */
+		/* =============================================== */
+
+		.mce-content-body {
+			/* Note: we give a bit more padding at the bottom, to allow scrolling past the end of the document */
+			padding: 5px 10px 10em 0;
+		}
+
+		/*
+		.mce-content-body code {
+			background-color: transparent;
+		}
+		*/
+
+		.mce-content-body [data-mce-selected=inline-boundary] {
+			background-color: transparent;
+		}
+
+		.mce-content-body .joplin-editable {
+			cursor: pointer !important;
+		}
+
+		.mce-content-body.mce-content-readonly {
+			opacity: 0.5;
+		}
+
+		/* We need that to make sure click events have the A has a target */
+		.katex a span {
+			pointer-events: none;
+		}
+
+		.media-player {
+			width: 100%;
+			margin-top: 10px;
+		}
+
+		.media-player.media-pdf {
+			min-height: 35rem;
+			width: 100%;
+			max-width: 1000px;
+			margin: 0;
+			border: 0;
+			display: block;
+		}
+
+		/* Clear the CODE style if the element is within a joplin-editable block */
+		.mce-content-body .joplin-editable code {
+			border: none;
+			background: none;
+			padding: 0;
+			color: inherit;
+			font-size: inherit;
+		}
+
+		/* To make code blocks horizontally scrollable */
+		/* https://github.com/laurent22/joplin/issues/5740 */
+		pre.hljs {
+			overflow-x: auto;
+		}
+
+		.joplin-table-wrapper{
+			overflow-x: auto;
+			overflow-y: hidden;
+		}
+
+		/* =============================================== */
+		/* For TinyMCE */
+		/* =============================================== */
+
+		@media print {
+			body {
+				height: auto !important;
+			}
+
+			pre {
+				white-space: pre-wrap;
+			}
+
+			.code, .inline-code {
+				border: 1px solid #CBCBCB;
+			}
+
+			#joplin-container-content {
+				/* The height of the content is set dynamically by JavaScript (in updateBodyHeight) to go
+				   around various issues related to scrolling. However when printing we don't want this
+				   fixed size as that would crop the content. So we set it to auto here. "important" is
+				   needed to override the style set by JavaScript at the element-level. */
+				height: auto !important;
+			}
+		}
+	
+
+				.joplin-frontmatter-rendered {
+					margin-bottom: 1em;
+				}
+				.joplin-frontmatter-rendered pre.hljs {
+					margin: 0;
+					border-radius: 0;
+					white-space: pre-wrap;
+					word-break: break-word;
+				}
+				.joplin-frontmatter-marker {
+					margin: 0;
+					border: none;
+					border-top: 2px solid var(--joplin-divider-color, #ccc);
+				}
+			
+
+				/*
+					FOR THE MARKDOWN EDITOR
+				*/
+
+				/* Remove the indentation from the checkboxes at the root of the document
+				   (otherwise they are too far right), but keep it for their children to allow
+				   nested lists. Make sure this value matches the UL margin. */
+
+				li.md-checkbox {
+					list-style-type: none;
+				}
+
+				li.md-checkbox input[type=checkbox] {
+					margin-left: -1.71em;
+					margin-right: 0.7em;
+					position: relative;
+					top: 1px;
+				}
+				
+				ul.joplin-checklist {
+					list-style:none;
+				}
+
+				/*
+					FOR THE RICH TEXT EDITOR
+				*/
+
+				ul.joplin-checklist li::before {
+					content:"\f14a";
+					font-family:"Font Awesome 5 Free";
+					background-size: 16px 16px;
+					pointer-events: all;
+					cursor: pointer;
+					width: 1em;
+					height: 1em;
+					margin-left: -1.3em;
+					position: absolute;
+					color: #32373F;
+				}
+
+				.joplin-checklist li:not(.checked)::before {
+					content:"\f0c8";
+				}
+
+				.fountain {
+					font-family: monospace;
+					line-height: 107%;
+					max-width: 1000px;
+					margin-left: auto;
+					margin-right: auto;
+				}
+
+				.fountain .title-page,
+				.fountain .page {
+					padding: 1em 2em;
+					margin-bottom: 2em;
+				}
+
+				.fountain .title-page {
+					border-bottom: 1px solid #dddddd;
+				}
+
+				@media print {
+					.fountain .title-page,
+					.fountain .page {
+						page-break-after: always;
+					}
+
+					.fountain .title-page {
+						border-bottom: none;
+					}
+				}
+
+				.fountain hr {
+					border: none;
+					border-top: 1px solid #dddddd;
+					margin: 2em 0;
+				}
+
+				.fountain h1,
+				.fountain h2,
+				.fountain h3,
+				.fountain h4,
+				.fountain p {
+					font-weight: normal;
+					line-height: 107%;
+					margin: 1em 0;
+					border: none;
+					font-size: 1em;
+				}
+
+				.fountain .bold {
+					font-weight: bold;
+				}
+
+				.fountain .italic {
+					font-style: italic;
+				}
+
+				.fountain .underline {
+					text-decoration: underline;
+				}
+
+				.fountain .centered {
+					text-align: center;
+				}
+
+				.fountain h2 {
+					text-align: right;
+				}
+
+				.fountain .dialogue p.parenthetical {
+					margin-left: 11%;
+				}
+
+				.fountain .title-page .credit,
+				.fountain .title-page .authors,
+				.fountain .title-page .source {
+					text-align: center;
+				}
+
+				.fountain .title-page h1 {
+					margin-bottom: 1.5em;
+					text-align: center;
+				}
+
+				.fountain .title-page .source {
+					margin-top: 1.5em;
+				}
+
+				.fountain .title-page .notes {
+					text-align: right;
+					margin: 3em 0;
+				}
+
+				.fountain .title-page h1 {
+					margin-bottom: 1.5em;
+					text-align: center;
+				}
+
+				.fountain .dialogue {
+					margin-left: 3em;
+					margin-right: 3em;
+					margin-bottom: 1em;
+				}
+
+				.fountain .dialogue p,
+				.fountain .dialogue h1,
+				.fountain .dialogue h2,
+				.fountain .dialogue h3,
+				.fountain .dialogue h4 {
+					margin: 0;
+				}
+
+				.fountain .dialogue h1,
+				.fountain .dialogue h2,
+				.fountain .dialogue h3,
+				.fountain .dialogue h4 {
+					text-align: center;
+				}
+
+				.abc-notation-block svg {
+					background-color: white;
+				}
+				.joplin-abc-notation-rendered {
+					overflow-x: auto !important;
+					overflow-y: hidden;
+				}
+				@media print {
+					.joplin-abc-notation-rendered {
+						overflow: visible !important;
+					}
+
+					.joplin-abc-notation-rendered svg {
+						max-width: 100% !important;
+						height: auto !important;
+					}
+				}
+			
+.mermaid { width: 640px; }
+pre.mermaid[data-processed=true] { white-space: unset; }
+.mermaid-export-graph {
+					opacity: 0;
+					height: 0;
+					z-index: 1;
+					position: relative;
+				} 
+				.joplin-editable:hover .mermaid-export-graph,
+				.joplin-editable .mermaid-export-graph:has(:focus-visible) {
+					opacity: 1;
+				}
+				.mermaid-export-graph > button:hover {
+					background-color: #CBDAF1 !important;
+				}
+
+				.joplin-youtube-player-rendered {
+					width: 100%;
+					max-width: 100%;
+				}
+				.joplin-youtube-player-rendered iframe {
+					width: 100%;
+					aspect-ratio: 16 / 9;
+				}
+			</style><div id="rendered-md"><h1 id="powershell-variables">PowerShell Variables</h1>
+<p>In PowerShell, variables are used to store and retrieve data, such as text, numbers, dates, objects, and collections of objects.</p>
+<ul>
+<li>Variables start with <code class="inline-code">$</code> in the format <code class="inline-code">$&lt;Variable_Name&gt;</code>.</li>
+<li>PowerShell does not require variables to be declared before they are used.</li>
+<li>PowerShell automatically determines the data type based on the assigned value.</li>
+<li>PowerShell uses .NET data types and objects.</li>
+<li>Assignment is done using the <code class="inline-code">=</code> sign.</li>
+</ul>
+<p>Use the following examples to experiment and learn how variables behave in PowerShell:</p>
+<div class="joplin-editable"><pre class="joplin-source" hidden="" data-joplin-language="Powershell" data-joplin-source-open="```Powershell
+" data-joplin-source-close="
+```"># Store a string
+$message = &quot;Enter Your Text Here&quot;
+
+# Store a decimal number
+$price = 19.99
+
+# Store a Boolean value
+$isEnabled = $true
+
+# Store an integer
+$age = 25
+# Change or re-assign the same variable
+$age = 50
+
+# Get the variable type
+$age.GetType()
+
+# Explicitly define the variable type
+[int]$age = 25
+
+# Execute a command and store output objects in a variable:
+$processes = Get-Process
+$today = Get-Date
+
+# Working with arrays
+$servers = @(&quot;Server01&quot;, &quot;Server02&quot;, &quot;Server03&quot;)
+Write-Output $server
+Write-Output $server[0] # with an index for selecting an element</pre><pre class="hljs"><code><span class="hljs-comment"># Store a string</span>
+<span class="hljs-variable">$message</span> = <span class="hljs-string">&quot;Enter Your Text Here&quot;</span>
+
+<span class="hljs-comment"># Store a decimal number</span>
+<span class="hljs-variable">$price</span> = <span class="hljs-number">19.99</span>
+
+<span class="hljs-comment"># Store a Boolean value</span>
+<span class="hljs-variable">$isEnabled</span> = <span class="hljs-variable">$true</span>
+
+<span class="hljs-comment"># Store an integer</span>
+<span class="hljs-variable">$age</span> = <span class="hljs-number">25</span>
+<span class="hljs-comment"># Change or re-assign the same variable</span>
+<span class="hljs-variable">$age</span> = <span class="hljs-number">50</span>
+
+<span class="hljs-comment"># Get the variable type</span>
+<span class="hljs-variable">$age</span>.GetType()
+
+<span class="hljs-comment"># Explicitly define the variable type</span>
+[<span class="hljs-built_in">int</span>]<span class="hljs-variable">$age</span> = <span class="hljs-number">25</span>
+
+<span class="hljs-comment"># Execute a command and store output objects in a variable:</span>
+<span class="hljs-variable">$processes</span> = <span class="hljs-built_in">Get-Process</span>
+<span class="hljs-variable">$today</span> = <span class="hljs-built_in">Get-Date</span>
+
+<span class="hljs-comment"># Working with arrays</span>
+<span class="hljs-variable">$servers</span> = <span class="hljs-selector-tag">@</span>(<span class="hljs-string">&quot;Server01&quot;</span>, <span class="hljs-string">&quot;Server02&quot;</span>, <span class="hljs-string">&quot;Server03&quot;</span>)
+<span class="hljs-built_in">Write-Output</span> <span class="hljs-variable">$server</span>
+<span class="hljs-built_in">Write-Output</span> <span class="hljs-variable">$server</span>[<span class="hljs-number">0</span>] <span class="hljs-comment"># with an index for selecting an element</span></code></pre></div>
+<h2 id="variable-data-types">Variable Data Types</h2>
+<p>PowerShell uses .NET data types. Common data types include:</p>
+<div class="joplin-table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Data type</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="inline-code">[string]</code></td>
+<td>Text</td>
+<td><code class="inline-code">&quot;Hello&quot;</code></td>
+</tr>
+<tr>
+<td><code class="inline-code">[int]</code></td>
+<td>Integer</td>
+<td><code class="inline-code">100</code></td>
+</tr>
+<tr>
+<td><code class="inline-code">[double]</code></td>
+<td>Floating-point number</td>
+<td><code class="inline-code">3.14</code></td>
+</tr>
+<tr>
+<td><code class="inline-code">[bool]</code></td>
+<td>Boolean</td>
+<td><code class="inline-code">$true</code></td>
+</tr>
+<tr>
+<td><code class="inline-code">[datetime]</code></td>
+<td>Date and time</td>
+<td><code class="inline-code">Get-Date</code></td>
+</tr>
+<tr>
+<td><code class="inline-code">[array]</code></td>
+<td>Collection of values</td>
+<td><code class="inline-code">@(1, 2, 3)</code></td>
+</tr>
+<tr>
+<td><code class="inline-code">[hashtable]</code></td>
+<td>Key-value collection</td>
+<td><code class="inline-code">@{Name=&quot;John&quot;}</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="built-in-powershell-variables">Built-in PowerShell variables</h2>
+<p><strong>Automatic Variables</strong> are pre-defined environmental variables that store current system state information.</p>
+<div class="joplin-table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="inline-code">$PSVersionTable</code></td>
+<td>Information about the PowerShell version</td>
+</tr>
+<tr>
+<td><code class="inline-code">$HOME</code></td>
+<td>Current user&apos;s home directory</td>
+</tr>
+<tr>
+<td><code class="inline-code">$PWD</code></td>
+<td>Current working directory</td>
+</tr>
+<tr>
+<td><code class="inline-code">$PID</code></td>
+<td>Process ID of the current PowerShell session</td>
+</tr>
+<tr>
+<td><code class="inline-code">$?</code></td>
+<td>Success status of the last command</td>
+</tr>
+<tr>
+<td><code class="inline-code">$LASTEXITCODE</code></td>
+<td>Exit code of the last native executable or script that set it</td>
+</tr>
+<tr>
+<td><code class="inline-code">$_</code></td>
+<td>Current pipeline object</td>
+</tr>
+<tr>
+<td><code class="inline-code">$null</code></td>
+<td>Represents a null value</td>
+</tr>
+<tr>
+<td><code class="inline-code">$true</code></td>
+<td>Boolean true</td>
+</tr>
+<tr>
+<td><code class="inline-code">$false</code></td>
+<td>Boolean false</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><img src="data:image/png;base64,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" alt="2e2f5a088e72dc7fef40f54b6c9b4c7e.png"/><br/>
+<img src="data:image/png;base64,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" alt="f7f84fbcc3ae23f592b88bb07d018293.png"/></p>
+<h2 id="variable-scope">Variable Scope</h2>
+<p>PowerShell variables have scopes that determine where they are accessible. Common scopes include:</p>
+<div class="joplin-table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Scope</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Global</td>
+<td>Available throughout the PowerShell session</td>
+</tr>
+<tr>
+<td>Script</td>
+<td>Available within a script and its child scopes</td>
+</tr>
+<tr>
+<td>Local</td>
+<td>Available within the current scope</td>
+</tr>
+<tr>
+<td>Private</td>
+<td>Accessible only within the scope where it is defined</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="environmental-variables">Environmental Variables</h2>
+<p>PowerShell can access operating system environment variables using the <code class="inline-code">$env:</code> prefix to obtain settings.</p>
+<div class="joplin-editable"><pre class="joplin-source" hidden="" data-joplin-language="PowerShell" data-joplin-source-open="```PowerShell
+" data-joplin-source-close="
+```"># Display the computer name
+$env:COMPUTERNAME
+
+# Display the username
+$env:USERNAME
+
+# Display the Windows directory
+$env:WINDIR
+
+# Display the PATH environment variable
+$env:PATH</pre><pre class="hljs"><code><span class="hljs-comment"># Display the computer name</span>
+<span class="hljs-variable">$env:COMPUTERNAME</span>
+
+<span class="hljs-comment"># Display the username</span>
+<span class="hljs-variable">$env:USERNAME</span>
+
+<span class="hljs-comment"># Display the Windows directory</span>
+<span class="hljs-variable">$env:WINDIR</span>
+
+<span class="hljs-comment"># Display the PATH environment variable</span>
+<span class="hljs-variable">$env:PATH</span></code></pre></div>
+<p>Environment variables can be created or modified. The scope of a declared or modified environment variable will be the current process and will be inherited by child processes. This will not permanently change the environment variable in the operating system.</p>
+<div class="joplin-editable"><pre class="joplin-source" hidden="" data-joplin-language="PowerShell" data-joplin-source-open="```PowerShell
+" data-joplin-source-close="
+```">$env:MYAPP = &quot;TestApplication&quot;</pre><pre class="hljs"><code><span class="hljs-variable">$env:MYAPP</span> = <span class="hljs-string">&quot;TestApplication&quot;</span></code></pre></div>
+<h2 id="the-symbol">The <code class="inline-code">.</code> Symbol</h2>
+<p>In most operating systems, the <code class="inline-code">.</code> is used to indicate &quot;here&quot;, as in the current working directory, in a relative path. Here are examples as a review of types of paths:</p>
+<ul>
+<li>Absolute Path: <code class="inline-code">C:\Users\Administrator\myfile.txt</code></li>
+<li>Relative Path: <code class="inline-code">.\myfile.txt</code>, if your current working directory is already at <code class="inline-code">C:\Users\Administrator</code>.</li>
+</ul>
+<p>However, PowerShell is object-oriented, and the <code class="inline-code">.</code> is used as the member-access operator for objects. You will see examples of how an object&apos;s members are accessed later in this document. Here is what that looks like when using this symbol with a variable:</p>
+<div class="joplin-editable"><pre class="joplin-source" hidden="" data-joplin-language="PowerShell" data-joplin-source-open="```PowerShell
+" data-joplin-source-close="
+```"># the `$process` is a variable containing an object
+$process.Name      # Access the object&apos;s `Name` property
+$process.Kill()    # Call the object&apos;s `Kill()` method</pre><pre class="hljs"><code><span class="hljs-comment"># the `$process` is a variable containing an object</span>
+<span class="hljs-variable">$process</span>.Name      <span class="hljs-comment"># Access the object&apos;s `Name` property</span>
+<span class="hljs-variable">$process</span>.Kill()    <span class="hljs-comment"># Call the object&apos;s `Kill()` method</span></code></pre></div>
+<h2 id="the-_-symbol">The <code class="inline-code">$_</code> Symbol</h2>
+<p>In PowerShell, <code class="inline-code">$_</code> is used to access a property of the current object being processed in the pipeline. It is especially common with commands such as <code class="inline-code">Where-Object</code>, <code class="inline-code"> ForEach-Object</code>, and <code class="inline-code">Sort-Object</code>.</p>
+<div class="joplin-table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="inline-code">$_</code></td>
+<td>Current object</td>
+</tr>
+<tr>
+<td><code class="inline-code">.</code></td>
+<td>Member-access operator, used to access an object&apos;s properties or methods.</td>
+</tr>
+<tr>
+<td><code class="inline-code">$_.Name</code></td>
+<td>Retrieves the <code class="inline-code">Name</code> property of the current object.</td>
+</tr>
+<tr>
+<td><code class="inline-code">$_.Length</code></td>
+<td>Retrieves the <code class="inline-code">Length</code> property of the current object.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Here is an example, but you will see an explanation and examples later in this document, where object members and pipes are explained.</p>
+<div class="joplin-editable"><pre class="joplin-source" hidden="" data-joplin-language="PowerShell" data-joplin-source-open="```PowerShell
+" data-joplin-source-close="
+```">Get-Process | ForEach-Object { $_.ProcessName }</pre><pre class="hljs"><code><span class="hljs-built_in">Get-Process</span> | <span class="hljs-built_in">ForEach-Object</span> { <span class="hljs-variable">$_</span>.ProcessName }</code></pre></div>
+<h2 id="the-symbol-2">The <code class="inline-code">@</code> Symbol</h2>
+<p>In PowerShell, the <code class="inline-code">@</code> symbol is used to construct arrays and hashtables, and for parameter splatting.</p>
+<ul>
+<li>The <code class="inline-code">@()</code> syntax creates an array: <code class="inline-code">$numbers = @(10, 20, 30</code>
+<ul>
+<li>Array can be created without the <code class="inline-code">@()</code> syntax, such as <code class="inline-code">$numbers = 10, 20, 30</code></li>
+<li>The <code class="inline-code">@()</code> is used to guarantee an array, even if a command returns only one object or no objects: <code class="inline-code">$services = @(Get-Service -Name W32Time)</code></li>
+</ul>
+</li>
+<li>The <code class="inline-code">@{}</code> syntax creates a hashtable, which stores data as key-value pairs. Refer to the following example:</li>
+</ul>
+<div class="joplin-editable"><pre class="joplin-source" hidden="" data-joplin-language="PowerShell" data-joplin-source-open="```PowerShell
+" data-joplin-source-close="
+```">$student = @{
+    Name = &quot;John&quot;
+    Age = 25
+    Program = &quot;Computer Systems&quot;
+}
+# The key-value pairs can be accessed using the methods below:
+$student.Name
+# In this example, it is &quot;John&quot;
+$student[&quot;Age&quot;]
+# Is set to &quot;25&quot;</pre><pre class="hljs"><code><span class="hljs-variable">$student</span> = <span class="hljs-selector-tag">@</span>{
+    Name = <span class="hljs-string">&quot;John&quot;</span>
+    Age = <span class="hljs-number">25</span>
+    Program = <span class="hljs-string">&quot;Computer Systems&quot;</span>
+}
+<span class="hljs-comment"># The key-value pairs can be accessed using the methods below:</span>
+<span class="hljs-variable">$student</span>.Name
+<span class="hljs-comment"># In this example, it is &quot;John&quot;</span>
+<span class="hljs-variable">$student</span>[<span class="hljs-string">&quot;Age&quot;</span>]
+<span class="hljs-comment"># Is set to &quot;25&quot;</span></code></pre></div>
+<ul>
+<li>PowerShell also uses <code class="inline-code">@</code> for splatting, which allows you to pass multiple parameters to a command using a hashtable or array:</li>
+</ul>
+<div class="joplin-editable"><pre class="joplin-source" hidden="" data-joplin-language="PowerShell" data-joplin-source-open="```PowerShell
+" data-joplin-source-close="
+```">$params = @{
+    Name = &quot;W32Time&quot;
+    ErrorAction = &quot;Stop&quot;
+}
+# Use the variable to fill the command parameters:
+Get-Service @params
+# Notice use of @ instead of the $. 
+
+# This is equivalent to: 
+Get-Service -Name &quot;W32Time&quot; -ErrorAction Stop</pre><pre class="hljs"><code><span class="hljs-variable">$params</span> = <span class="hljs-selector-tag">@</span>{
+    Name = <span class="hljs-string">&quot;W32Time&quot;</span>
+    ErrorAction = <span class="hljs-string">&quot;Stop&quot;</span>
+}
+<span class="hljs-comment"># Use the variable to fill the command parameters:</span>
+<span class="hljs-built_in">Get-Service</span> @params
+<span class="hljs-comment"># Notice use of @ instead of the $. </span>
+
+<span class="hljs-comment"># This is equivalent to: </span>
+<span class="hljs-built_in">Get-Service</span> <span class="hljs-literal">-Name</span> <span class="hljs-string">&quot;W32Time&quot;</span> <span class="hljs-literal">-ErrorAction</span> Stop</code></pre></div>
+<h1 id="powershell-pipeline">PowerShell Pipeline</h1>
+<p>If you are familiar with other OS shells such as bash on Linux, PowerShell uses the pipe <code class="inline-code">|</code> with the same function of passing output from one command to the input of another.</p>
+<div class="joplin-editable"><pre class="joplin-source" hidden="" data-joplin-language="PowerShell" data-joplin-source-open="```PowerShell
+" data-joplin-source-close="
+```"># The `Get-Service` cmdlet gets objects that represent the services on a computer, including running and stopped services.
+
+Get-Service | Where-Object {$_.Status -eq &quot;Running&quot;}
+
+# The `Where-Object` cmdlet selects objects that have particular property values from the collection of objects that are passed to it. </pre><pre class="hljs"><code><span class="hljs-comment"># The `Get-Service` cmdlet gets objects that represent the services on a computer, including running and stopped services.</span>
+
+<span class="hljs-built_in">Get-Service</span> | <span class="hljs-built_in">Where-Object</span> {<span class="hljs-variable">$_</span>.Status <span class="hljs-operator">-eq</span> <span class="hljs-string">&quot;Running&quot;</span>}
+
+<span class="hljs-comment"># The `Where-Object` cmdlet selects objects that have particular property values from the collection of objects that are passed to it. </span></code></pre></div>
+<h1 id="powershell-objects">PowerShell Objects</h1>
+<p>In PowerShell, most commands return objects rather than plain text.  An object contains:</p>
+<ul>
+<li>Properties: Information describing an object.</li>
+<li>Methods: Actions that an object can perform.</li>
+<li>Type: The classification of an object.</li>
+</ul>
+<p>The <code class="inline-code">Get-Member</code> cmdlet gets the members, the properties and methods, of objects.<br/>
+- As an example, to see what object properties, methods, and types are returned by <code class="inline-code">Get-Service</code>, pipe the objects into <code class="inline-code">Get-Member</code>:</p>
+<div class="joplin-editable"><pre class="joplin-source" hidden="" data-joplin-language="PowerShell" data-joplin-source-open="```PowerShell
+" data-joplin-source-close="
+```">PS C:\Users\Administrator&gt; Get-Service | Get-Member
+   TypeName: System.ServiceProcess.ServiceController
+
+Name                      MemberType    Definition
+----                      ----------    ----------
+Name                      AliasProperty Name = ServiceName
+RequiredServices          AliasProperty RequiredServices = ServicesDependedOn
+Disposed                  Event         System.EventHandler Disposed(System.Object, System.EventArgs)
+Close                     Method        void Close()
+Continue                  Method        void Continue()
+CreateObjRef              Method        System.Runtime.Remoting.ObjRef CreateObjRef(type requestedType)
+Dispose                   Method        void Dispose(), void IDisposable.Dispose()
+Equals                    Method        bool Equals(System.Object obj)
+ExecuteCommand            Method        void ExecuteCommand(int command)
+GetHashCode               Method        int GetHashCode()
+GetLifetimeService        Method        System.Object GetLifetimeService()
+GetType                   Method        type GetType()
+InitializeLifetimeService Method        System.Object InitializeLifetimeService()
+Pause                     Method        void Pause()
+Refresh                   Method        void Refresh()
+Start                     Method        void Start(), void Start(string[] args)
+Stop                      Method        void Stop()
+WaitForStatus             Method        void WaitForStatus(System.ServiceProcess.ServiceControllerStatus desiredStatus), void WaitForStatus(System.ServiceProcess.ServiceControllerS...
+CanPauseAndContinue       Property      bool CanPauseAndContinue {get;}
+CanShutdown               Property      bool CanShutdown {get;}
+CanStop                   Property      bool CanStop {get;}
+Container                 Property      System.ComponentModel.IContainer Container {get;}
+DependentServices         Property      System.ServiceProcess.ServiceController[] DependentServices {get;}
+DisplayName               Property      string DisplayName {get;set;}
+MachineName               Property      string MachineName {get;set;}
+ServiceHandle             Property      System.Runtime.InteropServices.SafeHandle ServiceHandle {get;}
+ServiceName               Property      string ServiceName {get;set;}
+ServicesDependedOn        Property      System.ServiceProcess.ServiceController[] ServicesDependedOn {get;}
+ServiceType               Property      System.ServiceProcess.ServiceType ServiceType {get;}
+Site                      Property      System.ComponentModel.ISite Site {get;set;}
+StartType                 Property      System.ServiceProcess.ServiceStartMode StartType {get;}
+Status                    Property      System.ServiceProcess.ServiceControllerStatus Status {get;}
+ToString                  ScriptMethod  System.Object ToString();</pre><pre class="hljs"><code><span class="hljs-built_in">PS</span> C:\Users\Administrator&gt; <span class="hljs-built_in">Get-Service</span> | <span class="hljs-built_in">Get-Member</span>
+   TypeName: System.ServiceProcess.ServiceController
+
+Name                      MemberType    Definition
+<span class="hljs-literal">----</span>                      <span class="hljs-literal">----------</span>    <span class="hljs-literal">----------</span>
+Name                      AliasProperty Name = ServiceName
+RequiredServices          AliasProperty RequiredServices = ServicesDependedOn
+Disposed                  Event         System.EventHandler Disposed(System.Object, System.EventArgs)
+Close                     Method        void Close()
+<span class="hljs-keyword">Continue</span>                  Method        void <span class="hljs-keyword">Continue</span>()
+CreateObjRef              Method        System.Runtime.Remoting.ObjRef CreateObjRef(<span class="hljs-built_in">type</span> requestedType)
+Dispose                   Method        void Dispose(), void IDisposable.Dispose()
+Equals                    Method        bool Equals(System.Object obj)
+ExecuteCommand            Method        void ExecuteCommand(int command)
+GetHashCode               Method        int GetHashCode()
+GetLifetimeService        Method        System.Object GetLifetimeService()
+GetType                   Method        <span class="hljs-built_in">type</span> GetType()
+InitializeLifetimeService Method        System.Object InitializeLifetimeService()
+Pause                     Method        void Pause()
+Refresh                   Method        void Refresh()
+<span class="hljs-built_in">Start</span>                     Method        void <span class="hljs-built_in">Start</span>(), void <span class="hljs-built_in">Start</span>(string[] args)
+Stop                      Method        void Stop()
+WaitForStatus             Method        void WaitForStatus(System.ServiceProcess.ServiceControllerStatus desiredStatus), void WaitForStatus(System.ServiceProcess.ServiceControllerS...
+CanPauseAndContinue       Property      bool CanPauseAndContinue {get;}
+CanShutdown               Property      bool CanShutdown {get;}
+CanStop                   Property      bool CanStop {get;}
+Container                 Property      System.ComponentModel.IContainer Container {get;}
+DependentServices         Property      System.ServiceProcess.ServiceController[] DependentServices {get;}
+DisplayName               Property      string DisplayName {get;<span class="hljs-built_in">set</span>;}
+MachineName               Property      string MachineName {get;<span class="hljs-built_in">set</span>;}
+ServiceHandle             Property      System.Runtime.InteropServices.SafeHandle ServiceHandle {get;}
+ServiceName               Property      string ServiceName {get;<span class="hljs-built_in">set</span>;}
+ServicesDependedOn        Property      System.ServiceProcess.ServiceController[] ServicesDependedOn {get;}
+ServiceType               Property      System.ServiceProcess.ServiceType ServiceType {get;}
+Site                      Property      System.ComponentModel.ISite Site {get;<span class="hljs-built_in">set</span>;}
+StartType                 Property      System.ServiceProcess.ServiceStartMode StartType {get;}
+Status                    Property      System.ServiceProcess.ServiceControllerStatus Status {get;}
+ToString                  ScriptMethod  System.Object ToString();</code></pre></div>
+<p>Consider the following example:</p>
+<div class="joplin-editable"><pre class="joplin-source" hidden="" data-joplin-language="PowerShell" data-joplin-source-open="```PowerShell
+" data-joplin-source-close="
+```">PS C:\Users\Administrator&gt; Get-Service -Name Spooler
+
+Status   Name               DisplayName
+------   ----               -----------
+Running  Spooler            Print Spooler</pre><pre class="hljs"><code><span class="hljs-built_in">PS</span> C:\Users\Administrator&gt; <span class="hljs-built_in">Get-Service</span> <span class="hljs-literal">-Name</span> Spooler
+
+Status   Name               DisplayName
+<span class="hljs-literal">------</span>   <span class="hljs-literal">----</span>               <span class="hljs-literal">-----------</span>
+Running  Spooler            Print Spooler</code></pre></div>
+<p>At this point, it seems that <code class="inline-code">Get-Service</code> only outputs some text into the terminal. However, if we store this output into a variable, we can access each member individually. Attempt the following to see the output for each:</p>
+<div class="joplin-editable"><pre class="joplin-source" hidden="" data-joplin-language="PowerShell" data-joplin-source-open="```PowerShell
+" data-joplin-source-close="
+```"># Store object in a variable
+$service = Get-Service -Name Spooler
+
+# Access the members:
+$service.Name
+$service.Status
+$service.DisplayName</pre><pre class="hljs"><code><span class="hljs-comment"># Store object in a variable</span>
+<span class="hljs-variable">$service</span> = <span class="hljs-built_in">Get-Service</span> <span class="hljs-literal">-Name</span> Spooler
+
+<span class="hljs-comment"># Access the members:</span>
+<span class="hljs-variable">$service</span>.Name
+<span class="hljs-variable">$service</span>.Status
+<span class="hljs-variable">$service</span>.DisplayName</code></pre></div>
+<h1 id="sorting-filtering-and-formatting-outputs-in-powershell">Sorting, Filtering, and Formatting Outputs in PowerShell</h1>
+<h2 id="using-where-object">Using <code class="inline-code">Where-Object</code></h2>
+<p>Look up the documentation for the cmdlet. Here is the TLDR from the <code class="inline-code">Get-Help</code> documentation:</p>
+<ul>
+<li>&quot;The <code class="inline-code">Where-Object</code> cmdlet selects objects that have particular property values from the collection of objects that are passed to it.  For example, you can use the <code class="inline-code">Where-Object</code> cmdlet to select files that were created after a certain date, events with a particular ID, or computers that use a particular version of Windows.&quot;</li>
+</ul>
+<p>Here are some common comparison operators:</p>
+<div class="joplin-table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="inline-code">-eq</code></td>
+<td>Equal to</td>
+<td><code class="inline-code">$_.Status -eq &quot;Running&quot;</code></td>
+</tr>
+<tr>
+<td><code class="inline-code">-ne</code></td>
+<td>Not equal to</td>
+<td><code class="inline-code">$_.Status -ne &quot;Running&quot;</code></td>
+</tr>
+<tr>
+<td><code class="inline-code">-gt</code></td>
+<td>Greater than</td>
+<td><code class="inline-code">$_.CPU -gt 100</code></td>
+</tr>
+<tr>
+<td><code class="inline-code">-lt</code></td>
+<td>Less than</td>
+<td><code class="inline-code">$_.CPU -lt 10</code></td>
+</tr>
+<tr>
+<td><code class="inline-code">-ge</code></td>
+<td>Greater than or equal to</td>
+<td><code class="inline-code">$_.CPU -ge 50</code></td>
+</tr>
+<tr>
+<td><code class="inline-code">-le</code></td>
+<td>Less than or equal to</td>
+<td><code class="inline-code">$_.CPU -le 50</code></td>
+</tr>
+<tr>
+<td><code class="inline-code">-like</code></td>
+<td>Wildcard matching</td>
+<td><code class="inline-code">$_.Name -like &quot;Win*&quot;</code></td>
+</tr>
+<tr>
+<td><code class="inline-code">-match</code></td>
+<td>Regular expression matching</td>
+<td><code class="inline-code">$_.Name -match &quot;^Win&quot;</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Combining the pipe (<code class="inline-code">|</code>) and looking up the object members for output of cmdlets with the <code class="inline-code">Where-Object</code> cmdlet, you should now be able to explain what the following examples do:</p>
+<div class="joplin-editable"><pre class="joplin-source" hidden="" data-joplin-language="PowerShell" data-joplin-source-open="```PowerShell
+" data-joplin-source-close="
+```">Get-Process | Where-Object {$_.PriorityClass -eq &quot;Normal&quot;}
+Get-Service | Where-Object {$_.Status -eq &quot;Stopped&quot;}
+Get-Service | Where-Object {$_.Name -like &quot;Win*&quot;}
+Get-Process | Where-Object {$_.WorkingSet64 -gt 200MB}
+# Note: PowerShell recognizes `KB`, `MB`, and `GB` as numeric size multipliers.
+
+Get-Service | Where-Object {$_.Status -eq &quot;Running&quot; -and $_.Name -like &quot;Win*&quot;}</pre><pre class="hljs"><code><span class="hljs-built_in">Get-Process</span> | <span class="hljs-built_in">Where-Object</span> {<span class="hljs-variable">$_</span>.PriorityClass <span class="hljs-operator">-eq</span> <span class="hljs-string">&quot;Normal&quot;</span>}
+<span class="hljs-built_in">Get-Service</span> | <span class="hljs-built_in">Where-Object</span> {<span class="hljs-variable">$_</span>.Status <span class="hljs-operator">-eq</span> <span class="hljs-string">&quot;Stopped&quot;</span>}
+<span class="hljs-built_in">Get-Service</span> | <span class="hljs-built_in">Where-Object</span> {<span class="hljs-variable">$_</span>.Name <span class="hljs-operator">-like</span> <span class="hljs-string">&quot;Win*&quot;</span>}
+<span class="hljs-built_in">Get-Process</span> | <span class="hljs-built_in">Where-Object</span> {<span class="hljs-variable">$_</span>.WorkingSet64 <span class="hljs-operator">-gt</span> <span class="hljs-number">200</span>MB}
+<span class="hljs-comment"># Note: PowerShell recognizes `KB`, `MB`, and `GB` as numeric size multipliers.</span>
+
+<span class="hljs-built_in">Get-Service</span> | <span class="hljs-built_in">Where-Object</span> {<span class="hljs-variable">$_</span>.Status <span class="hljs-operator">-eq</span> <span class="hljs-string">&quot;Running&quot;</span> <span class="hljs-operator">-and</span> <span class="hljs-variable">$_</span>.Name <span class="hljs-operator">-like</span> <span class="hljs-string">&quot;Win*&quot;</span>}</code></pre></div>
+<h2 id="using-sort-object">Using <code class="inline-code">Sort-Object</code></h2>
+<p>From the documentation:</p>
+<ul>
+<li>
+<p>The <code class="inline-code">Sort-Object</code> cmdlet sorts objects in ascending or descending order based on object property values. If sort properties aren&apos;t included in a command, PowerShell uses default sort properties of the first input object. If the input object&apos;s type has no default sort properties, PowerShell attempts to compare the objects themselves.</p>
+</li>
+<li>
+<p>You can sort objects by a single property or multiple properties. Multiple properties use hash tables to sort in ascending order, descending order, or a combination of sort orders. Properties are sorted as case-sensitive or case-insensitive. Use the <code class="inline-code">-Unique</code> parameter to remove duplicates from the output. &quot;</p>
+</li>
+</ul>
+<p>Use what you have learned so far and the documentation to understand how the following PowerShell examples work:</p>
+<div class="joplin-editable"><pre class="joplin-source" hidden="" data-joplin-language="PowerShell" data-joplin-source-open="```PowerShell
+" data-joplin-source-close="
+```"># Sort Services Alphabetically
+Get-Service | Sort-Object DisplayName
+
+# Sort Processes by Memory Usage
+Get-Process | Sort-Object WorkingSet64 -Descending
+
+# Sort Files by Size
+Get-ChildItem C:\Windows\System32 -File | Sort-Object Length -Descending
+
+# Sort Files by Size, then display the 10 largest files
+Get-ChildItem C:\Windows\System32 -File | Sort-Object Length -Descending | Select-Object -First 10 Name, Length
+
+# Sort Using Multiple Properties. This sorts services first by status and then alphabetically by display name.
+Get-Service | Sort-Object Status, DisplayName</pre><pre class="hljs"><code><span class="hljs-comment"># Sort Services Alphabetically</span>
+<span class="hljs-built_in">Get-Service</span> | <span class="hljs-built_in">Sort-Object</span> DisplayName
+
+<span class="hljs-comment"># Sort Processes by Memory Usage</span>
+<span class="hljs-built_in">Get-Process</span> | <span class="hljs-built_in">Sort-Object</span> WorkingSet64 <span class="hljs-literal">-Descending</span>
+
+<span class="hljs-comment"># Sort Files by Size</span>
+<span class="hljs-built_in">Get-ChildItem</span> C:\Windows\System32 <span class="hljs-operator">-File</span> | <span class="hljs-built_in">Sort-Object</span> Length <span class="hljs-literal">-Descending</span>
+
+<span class="hljs-comment"># Sort Files by Size, then display the 10 largest files</span>
+<span class="hljs-built_in">Get-ChildItem</span> C:\Windows\System32 <span class="hljs-operator">-File</span> | <span class="hljs-built_in">Sort-Object</span> Length <span class="hljs-literal">-Descending</span> | <span class="hljs-built_in">Select-Object</span> <span class="hljs-literal">-First</span> <span class="hljs-number">10</span> Name, Length
+
+<span class="hljs-comment"># Sort Using Multiple Properties. This sorts services first by status and then alphabetically by display name.</span>
+<span class="hljs-built_in">Get-Service</span> | <span class="hljs-built_in">Sort-Object</span> Status, DisplayName</code></pre></div>
+<h2 id="using-select-object">Using <code class="inline-code">Select-Object</code></h2>
+<p>From the documentation:</p>
+<ul>
+<li>The <code class="inline-code">Select-Object</code> cmdlet selects specified properties of an object or set of objects. It can also select unique objects, a specified number of objects, or objects in a specified position in an array.</li>
+</ul>
+<p>Use what you have learned so far and the documentation to understand how the following PowerShell examples work:</p>
+<div class="joplin-editable"><pre class="joplin-source" hidden="" data-joplin-language="PowerShell" data-joplin-source-open="```PowerShell
+" data-joplin-source-close="
+```">Get-Service | Select-Object Name, DisplayName, Status
+
+Get-Service | Select-Object -ExpandProperty Status -Unique
+
+Get-Process | Select-Object -First 5
+
+Get-Service | Select-Object -Last 5
+
+# Can you figure out what this does :) 
+Get-Process |
+    Select-Object Name, Id,
+        @{Name=&quot;MemoryMB&quot;;Expression={
+            [math]::Round($_.WorkingSet64 / 1MB, 2)
+        }}</pre><pre class="hljs"><code><span class="hljs-built_in">Get-Service</span> | <span class="hljs-built_in">Select-Object</span> Name, DisplayName, Status
+
+<span class="hljs-built_in">Get-Service</span> | <span class="hljs-built_in">Select-Object</span> <span class="hljs-literal">-ExpandProperty</span> Status <span class="hljs-literal">-Unique</span>
+
+<span class="hljs-built_in">Get-Process</span> | <span class="hljs-built_in">Select-Object</span> <span class="hljs-literal">-First</span> <span class="hljs-number">5</span>
+
+<span class="hljs-built_in">Get-Service</span> | <span class="hljs-built_in">Select-Object</span> <span class="hljs-literal">-Last</span> <span class="hljs-number">5</span>
+
+<span class="hljs-comment"># Can you figure out what this does :) </span>
+<span class="hljs-built_in">Get-Process</span> |
+    <span class="hljs-built_in">Select-Object</span> Name, Id,
+        <span class="hljs-selector-tag">@</span>{Name=<span class="hljs-string">&quot;MemoryMB&quot;</span>;Expression={
+            [<span class="hljs-type">math</span>]::Round(<span class="hljs-variable">$_</span>.WorkingSet64 / <span class="hljs-number">1</span>MB, <span class="hljs-number">2</span>)
+        }}</code></pre></div>
+<h2 id="formatting-output">Formatting Output</h2>
+<p>PowerShell provides several cmdlets for controlling how information appears on the screen:</p>
+<ul>
+<li><code class="inline-code">Format-Table</code></li>
+<li><code class="inline-code">Format-List</code></li>
+<li><code class="inline-code">Format-Wide</code></li>
+</ul>
+<p>Here are some examples to try out:</p>
+<div class="joplin-editable"><pre class="joplin-source" hidden="" data-joplin-language="PowerShell" data-joplin-source-open="```PowerShell
+" data-joplin-source-close="
+```">Get-Service
+# Compare to the regular `Get-Service` output:
+Get-Service | Format-Table Name, Status, DisplayName
+Get-Service | Format-Table Name, Status, DisplayName -AutoSize
+
+Get-Service -Name Spooler
+Get-Service -Name Spooler | Format-List
+Get-Service -Name Spooler | Format-List *
+# What changed when adding the wildcard `*`?
+
+Get-Process | Format-Wide Name -Column 3</pre><pre class="hljs"><code><span class="hljs-built_in">Get-Service</span>
+<span class="hljs-comment"># Compare to the regular `Get-Service` output:</span>
+<span class="hljs-built_in">Get-Service</span> | <span class="hljs-built_in">Format-Table</span> Name, Status, DisplayName
+<span class="hljs-built_in">Get-Service</span> | <span class="hljs-built_in">Format-Table</span> Name, Status, DisplayName <span class="hljs-literal">-AutoSize</span>
+
+<span class="hljs-built_in">Get-Service</span> <span class="hljs-literal">-Name</span> Spooler
+<span class="hljs-built_in">Get-Service</span> <span class="hljs-literal">-Name</span> Spooler | <span class="hljs-built_in">Format-List</span>
+<span class="hljs-built_in">Get-Service</span> <span class="hljs-literal">-Name</span> Spooler | <span class="hljs-built_in">Format-List</span> *
+<span class="hljs-comment"># What changed when adding the wildcard `*`?</span>
+
+<span class="hljs-built_in">Get-Process</span> | <span class="hljs-built_in">Format-Wide</span> Name <span class="hljs-literal">-Column</span> <span class="hljs-number">3</span></code></pre></div>
+<h2 id="notice-the-order-matters">Notice: The Order Matters</h2>
+<p>This may seem obvious; however, please note that the order of cmdlets and various processing steps that are being used matters. As an example, can you figure out what is wrong with the following code and if you can correct it:</p>
+<div class="joplin-editable"><pre class="joplin-source" hidden="" data-joplin-language="PowerShell" data-joplin-source-open="```PowerShell
+" data-joplin-source-close="
+```"># Note: Something is wrong with the output!
+Get-Service | Sort-Object Name | Format-Table Name, Status | Where-Object {$_.Status -eq &quot;Running&quot;}
+# Can you fix it?</pre><pre class="hljs"><code><span class="hljs-comment"># Note: Something is wrong with the output!</span>
+<span class="hljs-built_in">Get-Service</span> | <span class="hljs-built_in">Sort-Object</span> Name | <span class="hljs-built_in">Format-Table</span> Name, Status | <span class="hljs-built_in">Where-Object</span> {<span class="hljs-variable">$_</span>.Status <span class="hljs-operator">-eq</span> <span class="hljs-string">&quot;Running&quot;</span>}
+<span class="hljs-comment"># Can you fix it?</span></code></pre></div>
+<p><sub class="jop-noMdConv">2026-12-18 v0.1</sub></p>
+</div></div>
+					</body>
+				</html>
+			
