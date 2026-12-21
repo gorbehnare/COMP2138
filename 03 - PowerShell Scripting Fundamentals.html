@@ -755,7 +755,7 @@ pre.mermaid[data-processed=true] { white-space: unset; }
 <li>Variables start with <code class="inline-code">$</code> in the format <code class="inline-code">$&lt;Variable_Name&gt;</code>.</li>
 <li>PowerShell does not require variables to be declared before they are used.</li>
 <li>PowerShell automatically determines the data type based on the assigned value.</li>
-<li>PowerShell uses .NET data types and objects.</li>
+<li>PowerShell uses .NET data types and objects (.NET Core for 7+).</li>
 <li>Assignment is done using the <code class="inline-code">=</code> sign.</li>
 </ul>
 <p>Use the following examples to experiment and learn how variables behave in PowerShell:</p>
@@ -1030,12 +1030,16 @@ $process.Kill()    # Call the object&apos;s `Kill()` method</pre><pre class="hlj
 " data-joplin-source-close="
 ```">Get-Process | ForEach-Object { $_.ProcessName }</pre><pre class="hljs"><code><span class="hljs-built_in">Get-Process</span> | <span class="hljs-built_in">ForEach-Object</span> { <span class="hljs-variable">$_</span>.ProcessName }</code></pre></div>
 <h2 id="the-symbol-2">The <code class="inline-code">@</code> Symbol</h2>
-<p>In PowerShell, the <code class="inline-code">@</code> symbol is used to construct arrays and hashtables, and for parameter splatting.</p>
+<p>In PowerShell, the <code class="inline-code">@</code> symbol is used to construct <strong>arrays</strong> and <strong>hashtables</strong>, and for <strong>parameter splatting</strong>.</p>
 <ul>
 <li>The <code class="inline-code">@()</code> syntax creates an array: <code class="inline-code">$numbers = @(10, 20, 30</code>
 <ul>
 <li>Array can be created without the <code class="inline-code">@()</code> syntax, such as <code class="inline-code">$numbers = 10, 20, 30</code></li>
-<li>The <code class="inline-code">@()</code> is used to guarantee an array, even if a command returns only one object or no objects: <code class="inline-code">$services = @(Get-Service -Name W32Time)</code></li>
+<li>The <code class="inline-code">@()</code> is used to guarantee an array, even if a command returns only one object or no objects:
+<ul>
+<li><code class="inline-code">$services = @(Get-Service -Name W32Time)</code></li>
+</ul>
+</li>
 </ul>
 </li>
 <li>The <code class="inline-code">@{}</code> syntax creates a hashtable, which stores data as key-value pairs. Refer to the following example:</li>
@@ -1045,7 +1049,7 @@ $process.Kill()    # Call the object&apos;s `Kill()` method</pre><pre class="hlj
 ```">$student = @{
     Name = &quot;John&quot;
     Age = 25
-    Program = &quot;Computer Systems&quot;
+    Program = &quot;Computer Studies&quot;
 }
 # The key-value pairs can be accessed using the methods below:
 $student.Name
@@ -1054,7 +1058,7 @@ $student[&quot;Age&quot;]
 # Is set to &quot;25&quot;</pre><pre class="hljs"><code><span class="hljs-variable">$student</span> = <span class="hljs-selector-tag">@</span>{
     Name = <span class="hljs-string">&quot;John&quot;</span>
     Age = <span class="hljs-number">25</span>
-    Program = <span class="hljs-string">&quot;Computer Systems&quot;</span>
+    Program = <span class="hljs-string">&quot;Computer Studies&quot;</span>
 }
 <span class="hljs-comment"># The key-value pairs can be accessed using the methods below:</span>
 <span class="hljs-variable">$student</span>.Name
@@ -1403,7 +1407,7 @@ Get-Service | Sort-Object Name | Format-Table Name, Status | Where-Object {$_.St
 # Can you fix it?</pre><pre class="hljs"><code><span class="hljs-comment"># Note: Something is wrong with the output!</span>
 <span class="hljs-built_in">Get-Service</span> | <span class="hljs-built_in">Sort-Object</span> Name | <span class="hljs-built_in">Format-Table</span> Name, Status | <span class="hljs-built_in">Where-Object</span> {<span class="hljs-variable">$_</span>.Status <span class="hljs-operator">-eq</span> <span class="hljs-string">&quot;Running&quot;</span>}
 <span class="hljs-comment"># Can you fix it?</span></code></pre></div>
-<p><sub class="jop-noMdConv">2026-12-18 v0.1</sub></p>
+<p><sub class="jop-noMdConv">2026-12-21 v0.2</sub></p>
 </div></div>
 					</body>
 				</html>
