@@ -5,7 +5,7 @@
 - [01 - Getting started with PowerShell](./01%20-%20Getting%20started%20with%20PowerShell.html)
 - [02 - Using PowerShell and Getting Help](./02%20-%20Using%20PowerShell%20and%20Getting%20Help.html)
 - [03 - PowerShell Scripting Fundamentals](./03%20-%20PowerShell%20Scripting%20Fundamentals.html)
-- 4 - Configuring Enterprise Networking
+- [4 - Configuring Enterprise Networking](./04%20-%20Configuring%20Enterprise%20Networking.html)
 - 5 - Remoting and Remote Server Administration
 - 6 - Managing Active Directory and Group Policy
 - 7 - Enterprise Security Administration
