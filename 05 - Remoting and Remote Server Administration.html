@@ -1,0 +1,1532 @@
+
+				
+				<html>
+					<head>
+						<meta charset="UTF-8"/>
+						<meta name="viewport" content="width=device-width, initial-scale=1"/>
+						<style>pre code.hljs {
+  display: block;
+  overflow-x: auto;
+  padding: 1em;
+}
+
+code.hljs {
+  padding: 3px 5px;
+}
+
+/*
+
+Atom One Light by Daniel Gamage
+Original One Light Syntax theme from https://github.com/atom/one-light-syntax
+
+base:    #fafafa
+mono-1:  #383a42
+mono-2:  #686b77
+mono-3:  #a0a1a7
+hue-1:   #0184bb
+hue-2:   #4078f2
+hue-3:   #a626a4
+hue-4:   #50a14f
+hue-5:   #e45649
+hue-5-2: #c91243
+hue-6:   #986801
+hue-6-2: #c18401
+
+*/
+
+.hljs {
+  color: #383a42;
+  background: #fafafa;
+}
+
+.hljs-comment,
+.hljs-quote {
+  color: #a0a1a7;
+  font-style: italic;
+}
+
+.hljs-doctag,
+.hljs-keyword,
+.hljs-formula {
+  color: #a626a4;
+}
+
+.hljs-section,
+.hljs-name,
+.hljs-selector-tag,
+.hljs-deletion,
+.hljs-subst {
+  color: #e45649;
+}
+
+.hljs-literal {
+  color: #0184bb;
+}
+
+.hljs-string,
+.hljs-regexp,
+.hljs-addition,
+.hljs-attribute,
+.hljs-meta .hljs-string {
+  color: #50a14f;
+}
+
+.hljs-attr,
+.hljs-variable,
+.hljs-template-variable,
+.hljs-type,
+.hljs-selector-class,
+.hljs-selector-attr,
+.hljs-selector-pseudo,
+.hljs-number {
+  color: #986801;
+}
+
+.hljs-symbol,
+.hljs-bullet,
+.hljs-link,
+.hljs-meta,
+.hljs-selector-id,
+.hljs-title {
+  color: #4078f2;
+}
+
+.hljs-built_in,
+.hljs-title.class_,
+.hljs-class .hljs-title {
+  color: #c18401;
+}
+
+.hljs-emphasis {
+  font-style: italic;
+}
+
+.hljs-strong {
+  font-weight: bold;
+}
+
+.hljs-link {
+  text-decoration: underline;
+}</style>
+						<title>05 - Remoting and Remote Server Administration</title>
+					</head>
+					<body>
+						<div class="exported-note"><div class="exported-note-title">05 - Remoting and Remote Server Administration</div>
+
+<style>
+		/* https://necolas.github.io/normalize.css/ */
+		html{line-height:1.15;-ms-text-size-adjust:100%;-webkit-text-size-adjust:100%}body{margin:0}
+		article,aside,footer,header,nav,section{display:block}h1{font-size:2em;margin:.67em 0}hr{box-sizing:content-box;height:0;overflow:visible}
+		pre{font-family:monospace,monospace;font-size:1em}a{background-color:transparent;-webkit-text-decoration-skip:objects}
+		b,strong{font-weight:bolder}small{font-size:80%}img{border-style:none}
+
+		body {
+			font-size: 15px;
+			color: #32373F;
+			word-wrap: break-word;
+			line-height: 1.6em;
+			background-color: #ffffff;
+			font-family: 'Avenir Next', 'Avenir', 'Arial', sans-serif;
+			padding-bottom: 0px;
+			padding-top: 0px;
+		}
+		kbd {
+			border: 1px solid rgb(220, 220, 220);
+			box-shadow: inset 0 -1px 0 rgb(220, 220, 220);
+			padding: 2px 4px;
+			border-radius: 3px;
+			background-color: rgb(243, 243, 243);
+		}
+
+		:root {
+			--scrollbar-size: 7px;
+		}
+
+		::-webkit-scrollbar {
+			width: var(--scrollbar-size);
+			height: var(--scrollbar-size);
+		}
+		::-webkit-scrollbar-thumb {
+			border-radius: calc(var(--scrollbar-size) / 2);
+		}
+		::-webkit-scrollbar-corner {
+			background: none;
+		}
+		::-webkit-scrollbar-track {
+			border: none;
+		}
+		::-webkit-scrollbar-thumb {
+			background: rgba(50, 55, 63, 0.54); 
+		}
+		::-webkit-scrollbar-track:hover {
+			background: rgba(0, 0, 0, 0.1); 
+		}
+		::-webkit-scrollbar-thumb:hover {
+			background: rgba(50, 55, 63, 0.63); 
+		}
+
+		
+
+		/* Remove top padding and margin from first child so that top of rendered text is aligned to top of text editor text */
+
+		#rendered-md > h1:first-child,
+		#rendered-md > h2:first-child,
+		#rendered-md > h3:first-child,
+		#rendered-md > h4:first-child,
+		#rendered-md > ul:first-child,
+		#rendered-md > ol:first-child,
+		#rendered-md > table:first-child,
+		#rendered-md > blockquote:first-child,
+		#rendered-md > img:first-child,
+		#rendered-md > p:first-child {
+			margin-top: 0;
+			padding-top: 0;
+		}
+		
+		p, h1, h2, h3, h4, h5, h6, ul, table {
+			margin-top: .6em;
+			margin-bottom: 1.35em;
+
+			/*
+				Adds support for RTL text in the note body. It automatically detects the direction using the content.
+				Issue: https://github.com/laurent22/joplin/issues/3991
+			*/
+			unicode-bidi: plaintext;
+		}
+
+		h1, h2, h3, h4, h5, h6, ul, table {
+			margin-bottom: 0.65em;
+		}
+
+		h1, h2, h3, h4, h5, h6 {
+			line-height: 1.5em;
+		}
+		h1 {
+			font-size: 1.5em;
+			font-weight: bold;
+			border-bottom: 1px solid #dddddd;
+			padding-bottom: .3em;
+		}
+		h2 {
+			font-size: 1.3em;
+			font-weight: bold;
+			padding-bottom: .1em; */
+		}
+		h3 {
+			font-size: 1.1em;
+			font-weight: bold;
+		}
+		h4, h5, h6 {
+			font-size: 1em;
+			font-weight: bold;
+		}
+
+		.exported-note-title {
+			font-size: 2em;
+			font-weight: bold;
+			margin-bottom: 0.8em;
+			line-height: 1.5em;
+			padding-bottom: .35em;
+			border-bottom: 1px solid #dddddd;
+		}
+
+		a {
+			color: #155BDA;
+		}
+		ul, ol {
+			padding-left: 0;
+			margin-left: 1.7em;
+		}
+		li {
+			margin-bottom: .4em;
+		}
+		li p {
+			margin-top: 0.2em;
+			margin-bottom: 0;
+		}
+
+		dt {
+			font-weight: bold;
+			margin-bottom: 0.25em;
+		}
+
+		dd {
+			margin-inline-start: 2.5em;
+			margin-bottom: 0.5em;
+		}
+
+		.resource-icon {
+			display: inline-block;
+			position: relative;
+			top: 0.3em;
+			text-decoration: none;
+			width: 1.2em;
+			height: 1.4em;
+			margin-right: 0.4em;
+			background-color:  #155BDA;
+		}
+    /* These icons are obtained from the wonderful ForkAwesome project by copying the src svgs 
+     * into the css classes below.
+     * svgs are obtained from https://github.com/ForkAwesome/Fork-Awesome/tree/master/src/icons/svg
+     * instead of the svg width, height property you must use a viewbox here, 0 0 1536 1792 is typically the actual size of the icon
+     * each line begins with the pre-amble -webkit-mask: url("data:image/svg+xml;utf8,
+     * and of course finishes with ");
+     * to prevent artifacts it is also necessary to include -webkit-mask-repeat: no-repeat;
+     * on the following line
+     * */
+		.fa-joplin {
+			/* Awesome Font file */
+			-webkit-mask: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1536 1792' xmlns='http://www.w3.org/2000/svg'><path d='M373.834 128C168.227 128 0 296.223 0 501.834v788.336C0 1495.778 168.227 1664 373.834 1664h788.336c205.608 0 373.83-168.222 373.83-373.83V501.834C1536 296.224 1367.778 128 1162.17 128zm397.222 205.431h417.424a7.132 7.132 0 0 1 7.132 7.133v132.552c0 4.461-3.619 8.073-8.077 8.073h-57.23c-24.168 0-43.768 19.338-44.284 43.374v2.377h-.017v136.191h-.053l-.466 509.375c-5.02 77.667-39.222 149.056-96.324 201.046-60.28 54.834-141.948 85.017-229.962 85.017-12.45 0-25.208-.61-37.907-1.785-92.157-8.682-181.494-48.601-251.662-112.438-71.99-65.517-117.147-150.03-127.164-238-11.226-98.763 23.42-192.783 95.045-257.937 81.99-74.637 198.185-101.768 316.613-75.704 5.574 1.227 9.55 6.282 9.55 11.997v199.52c-.199 2.625-1.481 6.599-8.183 2.896-.663-.365-1.194-.511-1.653-.531-21.987-10.587-45.159-17.57-68.559-19.916-.38-.04-.757-.124-1.138-.163-.537-.048-1.034-.033-1.556-.075-4.13-.354-8.183-.517-12.203-.58-.87-.011-1.771-.127-2.641-.127-.486 0-.951.05-1.437.057-1.464.011-2.886.115-4.33.163-2.76.102-5.497.211-8.182.448-.273.024-.547.07-.835.097-25.509 2.4-47.864 11.104-65.012 25.47-.954.802-1.974 1.53-2.9 2.36a1.34 1.34 0 0 1-.168.146c-23.96 21.8-34.881 53.872-30.726 90.316 4.62 40.737 26.94 81.156 62.841 113.823 35.908 32.67 80.335 52.977 125.113 57.186 35.118 3.36 66.547-3.919 89.899-20.461a97.255 97.255 0 0 0 9.365-7.501c2.925-2.661 5.569-5.5 8.086-8.416.3-.348.672-.673.975-1.024 8.253-9.864 14.222-21.067 17.996-33.148.639-2.034 1.051-4.148 1.564-6.227.381-1.563.81-3.106 1.112-4.693.555-2.784.923-5.632 1.253-8.49.086-.709.183-1.414.237-2.128.492-4.893.693-9.858.55-14.91h.013V521.623c-2.01-22.626-20.78-40.434-43.928-40.434h-57.23a8.071 8.071 0 0 1-8.077-8.073V340.564a7.132 7.132 0 0 1 7.136-7.133z'/></svg>");
+		}
+		.fa-file-image {
+			-webkit-mask: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1536 1792' xmlns='http://www.w3.org/2000/svg'><path d='M1468 380c37 37 68 111 68 164v1152c0 53-43 96-96 96H96c-53 0-96-43-96-96V96C0 43 43 0 96 0h896c53 0 127 31 164 68zm-444-244v376h376c-6-17-15-34-22-41l-313-313c-7-7-24-16-41-22zm384 1528V640H992c-53 0-96-43-96-96V128H128v1536h1280zm-128-448v320H256v-192l192-192 128 128 384-384zm-832-192c-106 0-192-86-192-192s86-192 192-192 192 86 192 192-86 192-192 192z'/></svg>");
+      -webkit-mask-repeat: no-repeat;
+		}
+		.fa-file-pdf {
+			-webkit-mask: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1536 1792' xmlns='http://www.w3.org/2000/svg'><path d='M1468 380c37 37 68 111 68 164v1152c0 53-43 96-96 96H96c-53 0-96-43-96-96V96C0 43 43 0 96 0h896c53 0 127 31 164 68zm-444-244v376h376c-6-17-15-34-22-41l-313-313c-7-7-24-16-41-22zm384 1528V640H992c-53 0-96-43-96-96V128H128v1536h1280zm-514-593c25 20 53 38 84 56 42-5 81-7 117-7 67 0 152 8 177 49 7 10 13 28 2 52-1 1-2 3-3 4v1c-3 18-18 38-71 38-64 0-161-29-245-73-139 15-285 46-392 83-103 176-182 262-242 262-10 0-19-2-28-7l-24-12c-3-1-4-3-6-5-5-5-9-16-6-36 10-46 64-123 188-188 8-5 18-2 23 6 1 1 2 3 2 4 31-51 67-116 107-197 45-90 80-178 104-262-32-109-42-221-24-287 7-25 22-40 42-40h22c15 0 27 5 35 15 12 14 15 36 9 68-1 3-2 6-4 8 1 3 1 5 1 8v30c-1 63-2 123-14 192 35 105 87 190 146 238zm-576 411c30-14 73-57 137-158-75 58-122 124-137 158zm398-920c-10 28-10 76-2 132 3-16 5-31 7-44 2-17 5-31 7-43 1-3 2-5 4-8-1-1-1-3-2-5-1-18-7-29-13-36 0 2-1 3-1 4zm-124 661c88-35 186-63 284-81-10-8-20-15-29-23-49-43-93-103-127-176-19 61-47 126-83 197-15 28-30 56-45 83zm646-16c-5-5-31-24-140-24 49 18 94 28 124 28 9 0 14 0 18-1 0-1-1-2-2-3z'/></svg>");
+      -webkit-mask-repeat: no-repeat;
+		}
+		.fa-file-word {
+			-webkit-mask: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1536 1792' xmlns='http://www.w3.org/2000/svg'><path d='M1468 380c37 37 68 111 68 164v1152c0 53-43 96-96 96H96c-53 0-96-43-96-96V96C0 43 43 0 96 0h896c53 0 127 31 164 68zm-444-244v376h376c-6-17-15-34-22-41l-313-313c-7-7-24-16-41-22zm384 1528V640H992c-53 0-96-43-96-96V128H128v1536h1280zM233 768v107h70l164 661h159l128-485c5-15 8-30 10-46 1-8 2-16 2-24h4l3 24c3 14 4 30 9 46l128 485h159l164-661h70V768h-300v107h90l-99 438c-4 16-6 33-7 46l-2 21h-4c0-6-2-14-3-21-3-13-5-30-9-46L825 768H711l-144 545c-4 16-5 33-8 46l-4 21h-4l-2-21c-1-13-3-30-7-46l-99-438h90V768H233z'/></svg>");
+      -webkit-mask-repeat: no-repeat;
+		}
+		.fa-file-powerpoint {
+			-webkit-mask: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1536 1792' xmlns='http://www.w3.org/2000/svg'><path d='M1468 380c37 37 68 111 68 164v1152c0 53-43 96-96 96H96c-53 0-96-43-96-96V96C0 43 43 0 96 0h896c53 0 127 31 164 68zm-444-244v376h376c-6-17-15-34-22-41l-313-313c-7-7-24-16-41-22zm384 1528V640H992c-53 0-96-43-96-96V128H128v1536h1280zm-992-234v106h327v-106h-93v-167h137c43 0 82-2 118-15 90-31 146-124 146-233s-54-193-137-228c-38-15-84-19-130-19H416v107h92v555h-92zm353-280H650V882h120c35 0 62 6 83 18 36 21 56 62 56 115 0 56-20 99-62 120-21 10-47 15-78 15z'/></svg>");
+      -webkit-mask-repeat: no-repeat;
+		}
+		.fa-file-excel {
+			-webkit-mask: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1536 1792' xmlns='http://www.w3.org/2000/svg'><path d='M1468 380c37 37 68 111 68 164v1152c0 53-43 96-96 96H96c-53 0-96-43-96-96V96C0 43 43 0 96 0h896c53 0 127 31 164 68zm-444-244v376h376c-6-17-15-34-22-41l-313-313c-7-7-24-16-41-22zm384 1528V640H992c-53 0-96-43-96-96V128H128v1536h1280zm-979-234v106h281v-106h-75l103-161c12-19 18-34 21-34h2c1 4 3 7 5 10 4 8 10 14 17 24l107 161h-76v106h291v-106h-68l-192-273 195-282h67V768H828v107h74l-103 159c-12 19-21 34-21 33h-2c-1-4-3-7-5-10-4-7-9-14-17-23L648 875h76V768H434v107h68l189 272-194 283h-68z'/></svg>");
+      -webkit-mask-repeat: no-repeat;
+		}
+		.fa-file-audio {
+			-webkit-mask: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1536 1792' xmlns='http://www.w3.org/2000/svg'><path d='M1468 380c37 37 68 111 68 164v1152c0 53-43 96-96 96H96c-53 0-96-43-96-96V96C0 43 43 0 96 0h896c53 0 127 31 164 68zm-444-244v376h376c-6-17-15-34-22-41l-313-313c-7-7-24-16-41-22zm384 1528V640H992c-53 0-96-43-96-96V128H128v1536h1280zM620 850c12 5 20 17 20 30v544c0 13-8 25-20 30-4 1-8 2-12 2-8 0-16-3-23-9l-166-167H288c-18 0-32-14-32-32v-192c0-18 14-32 32-32h131l166-167c10-9 23-12 35-7zm417 689c19 0 37-8 50-24 83-102 129-231 129-363s-46-261-129-363c-22-28-63-32-90-10-28 23-32 63-9 91 65 80 100 178 100 282s-35 202-100 282c-23 28-19 68 9 90 12 10 26 15 40 15zm-211-148c17 0 34-7 47-20 56-60 87-137 87-219s-31-159-87-219c-24-26-65-27-91-3-25 24-27 65-2 91 33 36 52 82 52 131s-19 95-52 131c-25 26-23 67 2 91 13 11 29 17 44 17z'/></svg>");
+      -webkit-mask-repeat: no-repeat;
+		}
+		.fa-file-video {
+			-webkit-mask: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1536 1792' xmlns='http://www.w3.org/2000/svg'><path d='M1468 380c37 37 68 111 68 164v1152c0 53-43 96-96 96H96c-53 0-96-43-96-96V96C0 43 43 0 96 0h896c53 0 127 31 164 68zm-444-244v376h376c-6-17-15-34-22-41l-313-313c-7-7-24-16-41-22zm384 1528V640H992c-53 0-96-43-96-96V128H128v1536h1280zM768 768c70 0 128 58 128 128v384c0 70-58 128-128 128H384c-70 0-128-58-128-128V896c0-70 58-128 128-128h384zm492 2c12 5 20 17 20 30v576c0 13-8 25-20 30-4 1-8 2-12 2-8 0-17-3-23-9l-265-266v-90l265-266c6-6 15-9 23-9 4 0 8 1 12 2z'/></svg>");
+      -webkit-mask-repeat: no-repeat;
+		}
+		.fa-file-archive {
+			-webkit-mask: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1536 1792' xmlns='http://www.w3.org/2000/svg'><path d='M640 384V256H512v128h128zm128 128V384H640v128h128zM640 640V512H512v128h128zm128 128V640H640v128h128zm700-388c37 37 68 111 68 164v1152c0 53-43 96-96 96H96c-53 0-96-43-96-96V96C0 43 43 0 96 0h896c53 0 127 31 164 68zm-444-244v376h376c-6-17-15-34-22-41l-313-313c-7-7-24-16-41-22zm384 1528V640H992c-53 0-96-43-96-96V128H768v128H640V128H128v1536h1280zM781 943c85 287 107 349 107 349 5 17 8 34 8 52 0 111-108 192-256 192s-256-81-256-192c0-18 3-35 8-52 0 0 21-62 120-396V768h128v128h79c29 0 54 19 62 47zm-141 465c71 0 128-29 128-64s-57-64-128-64-128 29-128 64 57 64 128 64z'/></svg>");
+      -webkit-mask-repeat: no-repeat;
+		}
+		.fa-file-code {
+			-webkit-mask: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1536 1792' xmlns='http://www.w3.org/2000/svg'><path d='M1468 380c37 37 68 111 68 164v1152c0 53-43 96-96 96H96c-53 0-96-43-96-96V96C0 43 43 0 96 0h896c53 0 127 31 164 68zm-444-244v376h376c-6-17-15-34-22-41l-313-313c-7-7-24-16-41-22zm384 1528V640H992c-53 0-96-43-96-96V128H128v1536h1280zM480 768c11-14 31-17 45-6l51 38c14 11 17 31 6 45l-182 243 182 243c11 14 8 34-6 45l-51 38c-14 11-34 8-45-6l-226-301c-8-11-8-27 0-38zm802 301c8 11 8 27 0 38l-226 301c-11 14-31 17-45 6l-51-38c-14-11-17-31-6-45l182-243-182-243c-11-14-8-34 6-45l51-38c14-11 34-8 45 6zm-620 461c-18-3-29-20-26-37l138-831c3-18 20-29 37-26l63 10c18 3 29 20 26 37l-138 831c-3 18-20 29-37 26z'/></svg>");
+      -webkit-mask-repeat: no-repeat;
+		}
+		.fa-file-alt, .fa-file-csv {
+      /* fork-awesome doesn't have csv so we use the text icon */
+			-webkit-mask: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1536 1792' xmlns='http://www.w3.org/2000/svg'><path d='M1468 380c37 37 68 111 68 164v1152c0 53-43 96-96 96H96c-53 0-96-43-96-96V96C0 43 43 0 96 0h896c53 0 127 31 164 68zm-444-244v376h376c-6-17-15-34-22-41l-313-313c-7-7-24-16-41-22zm384 1528V640H992c-53 0-96-43-96-96V128H128v1536h1280zM384 800c0-18 14-32 32-32h704c18 0 32 14 32 32v64c0 18-14 32-32 32H416c-18 0-32-14-32-32v-64zm736 224c18 0 32 14 32 32v64c0 18-14 32-32 32H416c-18 0-32-14-32-32v-64c0-18 14-32 32-32h704zm0 256c18 0 32 14 32 32v64c0 18-14 32-32 32H416c-18 0-32-14-32-32v-64c0-18 14-32 32-32h704z'/></svg>");
+      -webkit-mask-repeat: no-repeat;
+		}
+		.fa-file {
+			-webkit-mask: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1536 1792' xmlns='http://www.w3.org/2000/svg'><path d='M1468 380c37 37 68 111 68 164v1152c0 53-43 96-96 96H96c-53 0-96-43-96-96V96C0 43 43 0 96 0h896c53 0 127 31 164 68zm-444-244v376h376c-6-17-15-34-22-41l-313-313c-7-7-24-16-41-22zm384 1528V640H992c-53 0-96-43-96-96V128H128v1536h1280z'/></svg>");
+      -webkit-mask-repeat: no-repeat;
+		}
+		blockquote {
+			border-left: 4px solid rgb(220, 220, 220);
+			padding-left: 1.2em;
+			margin-left: 0;
+			opacity: 0.7;
+		}
+
+		.jop-tinymce table,
+		table {
+			text-align: left;
+			border-collapse: collapse;
+			border: 1px solid rgb(220, 220, 220);
+			background-color: #ffffff;
+		}
+
+		.jop-tinymce table td, .jop-tinymce table th,
+		table td, th {
+			text-align: left;
+			padding: .5em 1em .5em 1em;
+			font-size: 15;
+			color: #32373F;
+			font-family: 'Avenir Next', 'Avenir', 'Arial', sans-serif;
+		}
+
+		.jop-tinymce table td,
+		table td {
+			border: 1px solid rgb(220, 220, 220);
+		}
+
+		.jop-tinymce table th,
+		table th {
+			border: 1px solid rgb(220, 220, 220);
+			border-bottom: 2px solid rgb(220, 220, 220);
+			background-color: rgb(247, 247, 247);
+		}
+
+		.jop-tinymce table tr:nth-child(even),
+		table:has(thead) tr:nth-child(even) {
+			background-color: rgb(247, 247, 247);
+		}
+
+		.jop-tinymce table tr:hover,
+		table tr:hover {
+			background-color: #e5e5e5;
+		}
+
+		hr {
+			border: none;
+			border-bottom: 2px solid #dddddd;
+		}
+		img {
+			max-width: 100%;
+			height: auto;
+		}
+		
+		.inline-code,
+		.mce-content-body code {
+			border: 1px solid rgb(220, 220, 220);
+			background-color: rgb(243, 243, 243);
+			padding-right: .2em;
+			padding-left: .2em;
+			border-radius: .25em;
+			color: rgb(0,0,0);
+			font-size: .9em;
+		}
+
+		.highlighted-keyword {
+			background-color: #F3B717;
+			color: black;
+		}
+
+		
+	.not-loaded-resource img {
+		width: 1.15em;
+		height: 1.15em;
+		background: white;
+		padding: 2px !important;
+		border-radius: 2px;
+		box-shadow: 0 1px 3px #000000aa;
+	}
+
+	a.not-loaded-resource img {
+		margin-right: .2em;
+	}
+
+	a.not-loaded-resource {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+	}
+
+
+		.md-checkbox input[type=checkbox]:checked {
+			opacity: 0.7;
+		}
+
+		.jop-tinymce ul.joplin-checklist .checked,
+		.md-checkbox .checkbox-label-checked {
+			opacity: 0.5;
+		}
+
+		.exported-note {
+			padding: 1em;
+		}
+
+		.joplin-editable .joplin-source {
+			display: none;
+		}
+
+		mark {
+			background: #F7D26E;
+			color: black;
+		}
+
+		/* =============================================== */
+		/* For TinyMCE */
+		/* =============================================== */
+
+		.mce-content-body {
+			/* Note: we give a bit more padding at the bottom, to allow scrolling past the end of the document */
+			padding: 5px 10px 10em 0;
+		}
+
+		/*
+		.mce-content-body code {
+			background-color: transparent;
+		}
+		*/
+
+		.mce-content-body [data-mce-selected=inline-boundary] {
+			background-color: transparent;
+		}
+
+		.mce-content-body .joplin-editable {
+			cursor: pointer !important;
+		}
+
+		.mce-content-body.mce-content-readonly {
+			opacity: 0.5;
+		}
+
+		/* We need that to make sure click events have the A has a target */
+		.katex a span {
+			pointer-events: none;
+		}
+
+		.media-player {
+			width: 100%;
+			margin-top: 10px;
+		}
+
+		.media-player.media-pdf {
+			min-height: 35rem;
+			width: 100%;
+			max-width: 1000px;
+			margin: 0;
+			border: 0;
+			display: block;
+		}
+
+		/* Clear the CODE style if the element is within a joplin-editable block */
+		.mce-content-body .joplin-editable code {
+			border: none;
+			background: none;
+			padding: 0;
+			color: inherit;
+			font-size: inherit;
+		}
+
+		/* To make code blocks horizontally scrollable */
+		/* https://github.com/laurent22/joplin/issues/5740 */
+		pre.hljs {
+			overflow-x: auto;
+		}
+
+		.joplin-table-wrapper{
+			overflow-x: auto;
+			overflow-y: hidden;
+		}
+
+		/* =============================================== */
+		/* For TinyMCE */
+		/* =============================================== */
+
+		@media print {
+			body {
+				height: auto !important;
+			}
+
+			pre {
+				white-space: pre-wrap;
+			}
+
+			.code, .inline-code {
+				border: 1px solid #CBCBCB;
+			}
+
+			#joplin-container-content {
+				/* The height of the content is set dynamically by JavaScript (in updateBodyHeight) to go
+				   around various issues related to scrolling. However when printing we don't want this
+				   fixed size as that would crop the content. So we set it to auto here. "important" is
+				   needed to override the style set by JavaScript at the element-level. */
+				height: auto !important;
+			}
+		}
+	
+
+				.joplin-frontmatter-rendered {
+					margin-bottom: 1em;
+				}
+				.joplin-frontmatter-rendered pre.hljs {
+					margin: 0;
+					border-radius: 0;
+					white-space: pre-wrap;
+					word-break: break-word;
+				}
+				.joplin-frontmatter-marker {
+					margin: 0;
+					border: none;
+					border-top: 2px solid var(--joplin-divider-color, #ccc);
+				}
+			
+
+				/*
+					FOR THE MARKDOWN EDITOR
+				*/
+
+				/* Remove the indentation from the checkboxes at the root of the document
+				   (otherwise they are too far right), but keep it for their children to allow
+				   nested lists. Make sure this value matches the UL margin. */
+
+				li.md-checkbox {
+					list-style-type: none;
+				}
+
+				li.md-checkbox input[type=checkbox] {
+					margin-left: -1.71em;
+					margin-right: 0.7em;
+					position: relative;
+					top: 1px;
+				}
+				
+				ul.joplin-checklist {
+					list-style:none;
+				}
+
+				/*
+					FOR THE RICH TEXT EDITOR
+				*/
+
+				ul.joplin-checklist li::before {
+					content:"\f14a";
+					font-family:"Font Awesome 5 Free";
+					background-size: 16px 16px;
+					pointer-events: all;
+					cursor: pointer;
+					width: 1em;
+					height: 1em;
+					margin-left: -1.3em;
+					position: absolute;
+					color: #32373F;
+				}
+
+				.joplin-checklist li:not(.checked)::before {
+					content:"\f0c8";
+				}
+
+				.fountain {
+					font-family: monospace;
+					line-height: 107%;
+					max-width: 1000px;
+					margin-left: auto;
+					margin-right: auto;
+				}
+
+				.fountain .title-page,
+				.fountain .page {
+					padding: 1em 2em;
+					margin-bottom: 2em;
+				}
+
+				.fountain .title-page {
+					border-bottom: 1px solid #dddddd;
+				}
+
+				@media print {
+					.fountain .title-page,
+					.fountain .page {
+						page-break-after: always;
+					}
+
+					.fountain .title-page {
+						border-bottom: none;
+					}
+				}
+
+				.fountain hr {
+					border: none;
+					border-top: 1px solid #dddddd;
+					margin: 2em 0;
+				}
+
+				.fountain h1,
+				.fountain h2,
+				.fountain h3,
+				.fountain h4,
+				.fountain p {
+					font-weight: normal;
+					line-height: 107%;
+					margin: 1em 0;
+					border: none;
+					font-size: 1em;
+				}
+
+				.fountain .bold {
+					font-weight: bold;
+				}
+
+				.fountain .italic {
+					font-style: italic;
+				}
+
+				.fountain .underline {
+					text-decoration: underline;
+				}
+
+				.fountain .centered {
+					text-align: center;
+				}
+
+				.fountain h2 {
+					text-align: right;
+				}
+
+				.fountain .dialogue p.parenthetical {
+					margin-left: 11%;
+				}
+
+				.fountain .title-page .credit,
+				.fountain .title-page .authors,
+				.fountain .title-page .source {
+					text-align: center;
+				}
+
+				.fountain .title-page h1 {
+					margin-bottom: 1.5em;
+					text-align: center;
+				}
+
+				.fountain .title-page .source {
+					margin-top: 1.5em;
+				}
+
+				.fountain .title-page .notes {
+					text-align: right;
+					margin: 3em 0;
+				}
+
+				.fountain .title-page h1 {
+					margin-bottom: 1.5em;
+					text-align: center;
+				}
+
+				.fountain .dialogue {
+					margin-left: 3em;
+					margin-right: 3em;
+					margin-bottom: 1em;
+				}
+
+				.fountain .dialogue p,
+				.fountain .dialogue h1,
+				.fountain .dialogue h2,
+				.fountain .dialogue h3,
+				.fountain .dialogue h4 {
+					margin: 0;
+				}
+
+				.fountain .dialogue h1,
+				.fountain .dialogue h2,
+				.fountain .dialogue h3,
+				.fountain .dialogue h4 {
+					text-align: center;
+				}
+
+				.abc-notation-block svg {
+					background-color: white;
+				}
+				.joplin-abc-notation-rendered {
+					overflow-x: auto !important;
+					overflow-y: hidden;
+				}
+				@media print {
+					.joplin-abc-notation-rendered {
+						overflow: visible !important;
+					}
+
+					.joplin-abc-notation-rendered svg {
+						max-width: 100% !important;
+						height: auto !important;
+					}
+				}
+			
+.mermaid { width: 640px; }
+pre.mermaid[data-processed=true] { white-space: unset; }
+.mermaid-export-graph {
+					opacity: 0;
+					height: 0;
+					z-index: 1;
+					position: relative;
+				} 
+				.joplin-editable:hover .mermaid-export-graph,
+				.joplin-editable .mermaid-export-graph:has(:focus-visible) {
+					opacity: 1;
+				}
+				.mermaid-export-graph > button:hover {
+					background-color: #CBDAF1 !important;
+				}
+
+				.joplin-youtube-player-rendered {
+					width: 100%;
+					max-width: 100%;
+				}
+				.joplin-youtube-player-rendered iframe {
+					width: 100%;
+					aspect-ratio: 16 / 9;
+				}
+			</style><div id="rendered-md"><p>When enabling remote access to a server, security is of utmost importance. System security should never depend solely on a particular communication protocol or authentication mechanism. Effective security must be incorporated into the system&apos;s design and implemented at multiple layers, from network architecture and segmentation to network exposure, access controls, and the security configuration of individual services, applications, and operating system components. This layered approach is known as defence in depth.</p>
+<h1 id="enterprise-management-networks-and-remote-access">Enterprise Management Networks and Remote Access</h1>
+<p>In production environments, it is generally desirable to isolate systems and restrict network access according to the principle of least privilege and a layered security (defence-in-depth) approach. For example:</p>
+<ul>
+<li>Only explicitly permitted network traffic should be allowed to reach the server&apos;s network interface or services (ports).</li>
+<li>Where applicable, clients should be authenticated and authorized before accessing services</li>
+<li>The services on the system should be hardened to only allow access from specific sources.</li>
+<li>Administrative connections from untrusted networks should be blocked using firewalls, network security groups, or other network access controls.
+<ul>
+<li>On the other hand, system administrators are only left with physical console access to the system, given they have physical security clearance to reach the system in the first place.</li>
+<li>How to allow secure management. logging. and monitoring without exposing the management traffic on networks?</li>
+</ul>
+</li>
+</ul>
+<p>A common enterprise network design pattern is to separate production or customer networks from a dedicated management network. The objective is to reduce the attack surface, prevent unauthorized access, and limit lateral movement between systems while maintaining the connectivity required for normal operations.</p>
+<ul>
+<li>In data centers, one method for this separation is to use dedicated physical switches
+<ul>
+<li>For example, a dedicated top-of-rack (TOR) switch is designated as the &quot;Management Switch&quot; to enable the &quot;Management Network&quot;</li>
+<li>Dedicated NICs on servers, and management computers and other infrastructure management systems are connected to this network</li>
+<li>Remote Desktop Protocol (RDP), PowerShell Remoting (WinRM), and Secure Shell (SSH) are accessible only through the designated management network.</li>
+<li>All other infrastructure management activities are also limited to the management network. Some examples of infrastructure systems outside of the servers&apos; OS and software:
+<ul>
+<li>Baseboard Management Controller (BMC) such as systems with IPMI (Intelligent Platform Management Interface) interfaces, iLO (HP servers) and iDRAC (Dell servers), that provide hardware-level management capabilities.
+<ul>
+<li>This may be the only way to have console access to some high-density servers such as blade systems and other headless systems</li>
+</ul>
+</li>
+<li>UPS and smart PDU (Power Distribution Unit) management ports, and other power management and monitoring systems</li>
+<li>IoT systems such as temperature monitoring sensors, smoke/fire monitoring systems</li>
+<li>Out-of-band management for switches and routers and other network devices</li>
+<li>Logging and monitoring traffic, such as syslog, SNMP, and SNMP Traps, monitoring and security agents (EDR, XDR, Endpoint protection)</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p>In general, exposing any of these systems and services to any production network is a very bad idea. Therefore, these types of management network implementations are not meant to be connected to the Internet or any other network by design. In the datacenter scenario:</p>
+<ul>
+<li>A system administrator or maintenance technician must physically connect to the management network to access the systems.</li>
+<li>Physical controls are also implemented to limit access to the site, the racks, and the servers and systems.</li>
+</ul>
+<p>On the other hand, having remote management and administration capabilities is a common requirement. Typically, system administrators rarely or never visit a datacenter. Even if the organization owns the datacenter and the systems, the system admins may not live near a datacenter. Additionally, outsourcing is quite common in the IT industry. An organization may not own any part of the ecosystem, or some may not even directly employ their system administrators.</p>
+<p>A bastion host (or jump server) is one method of providing remote access to the management network.</p>
+<ul>
+<li>A Bastion host is a hardened system that provides a secure, controlled entry point to a dedicated management network.</li>
+<li>System administrators connect to the bastion host, either via its public interface or using a secure connection; then they can access the management network from the bastion host itself.</li>
+<li>Advantages:
+<ul>
+<li>Reduced attack surface: Administrative services such as RDP, SSH, and PowerShell Remoting on internal servers do not need to be directly exposed to the internet. Remote access is centralized through a hardened and controlled management entry point.</li>
+<li>Enables centralized monitoring and auditing, and makes it easier to identify suspicious administrative activity
+<ul>
+<li>Connections can be monitored through a common access point</li>
+<li>Login attempts, session activity, and access to destination systems can be logged.</li>
+</ul>
+</li>
+<li>The management network itself can be further segregated for different roles and purposes using VLANs or other methods.
+<ul>
+<li>For example, under correct implementation, a technician visiting a site may need temporary access to the management back-end of a specific device, without ever seeing any other services.</li>
+<li>Dedicated consoles can be installed explicitly for this purpose (some vendors provide this as an option for their enterprise systems).</li>
+</ul>
+</li>
+<li>Access to the bastion host itself can be used as an additional layer of security design, if implemented correctly. An attacker must compromise the bastion host before they can get to any other services.
+<ul>
+<li>Example architecture: An administrator must connect to the bastion host via WireGuard VPN, before being able to authenticate to the bastion host itself via SSH, RDP, or other method, and then remote to destination system on the management network and authenticate again using SSH, RDP, etc. MFA can be introduced at any point if feasible.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Disadvantages:
+<ul>
+<li>Bastion host must be hardened and secured.
+<ul>
+<li>High-value attack target: compromising the bastion host may lead to stolen tokens and credentials and lateral movement</li>
+<li>Additional administrative and maintenance overhead</li>
+</ul>
+</li>
+<li>May create a performance bottleneck and add complexity
+<ul>
+<li>Example: <code class="inline-code">(Client: VPN) -&gt; (Bastion Host: RDP/SSH) -&gt; (Managed system: RDP)</code> vs. <code class="inline-code">(Client: RDP) -&gt; (Managed system: RDP)</code>; one has a lot less overhead!</li>
+</ul>
+</li>
+<li>May create a single point of failure:
+<ul>
+<li>Mitigate using redundant consoles and HA</li>
+<li>Require planning and implementing an additional secure emergency access mechanism and policies</li>
+</ul>
+</li>
+<li>Additional Infrastructure Costs</li>
+</ul>
+</li>
+</ul>
+<p>While physical access in cloud deployments is not possible, the same design patterns of segregated management networks and bastion hosts can be applied to cloud environments using virtual networks, dedicated management subnets, security groups, ACLs, firewall rules, IAM, and specific dedicated services (such as AWS Systems Manager and Session Manager, Azure Bastion, etc.). Cloud computing services and cloud security are outside the scope of this course.</p>
+<h1 id="windows-server-remote-management">Windows Server Remote Management</h1>
+<p>Servers are meant to be connected to networks and should have remote management capabilities. Traditionally, remote access to Windows systems was provided through RDP (Remote Desktop Protocol) to access the graphical desktop.</p>
+<h2 id="a-brief-history-of-windows-server-remote-management">A Brief History of Windows Server Remote Management</h2>
+<p>RDP was Introduced with Windows NT 4.0 Terminal Server Edition (1998):</p>
+<ul>
+<li>Administrators could remotely access the server&apos;s desktop and graphical management tools.</li>
+<li>RDP typically uses TCP port 3389.</li>
+</ul>
+<p>Windows Server 2003 and earlier, server administration was primarily GUI-oriented.</p>
+<ul>
+<li>Microsoft Management Console (MMC) and administrative tools such as Computer Management, Event Viewer, and Services could also manage remote systems without requiring an RDP session.</li>
+<li>Windows Management Instrumentation (WMI) provided programmatic access to system management information.</li>
+</ul>
+<p>Windows Server 2008 / 2008 R2: Windows PowerShell became an important command-line administration tool.</p>
+<ul>
+<li>PowerShell 2.0 introduced PowerShell Remoting, built on Windows Remote Management (WinRM).</li>
+<li>Administrators could execute commands remotely without accessing the graphical desktop.</li>
+<li>WinRM commonly uses TCP ports 5985 (HTTP) and 5986 (HTTPS).</li>
+<li>Server Core installations encouraged remote administration without a full graphical desktop.</li>
+</ul>
+<p>Windows Server 2012 / 2012 R2: PowerShell Remoting became enabled by default on Windows Server.</p>
+<ul>
+<li>Server Manager supported managing multiple remote servers from a centralized interface.</li>
+<li>PowerShell automation became increasingly important for enterprise administration.</li>
+</ul>
+<p>Windows Server 2016 / 2019: Increased emphasis on Server Core, PowerShell automation, and remote administration.</p>
+<ul>
+<li>Windows Admin Center emerged as a browser-based management platform (initially released in 2018).</li>
+<li>Administrators could manage servers through a web interface without establishing traditional RDP desktop sessions.</li>
+</ul>
+<p>Windows Server 2022 / 2025: Continued support for RDP, PowerShell Remoting, WinRM, and Windows Admin Center.</p>
+<ul>
+<li>PowerShell Remoting remains a primary mechanism for command-line administration and automation.</li>
+<li>OpenSSH provides an alternative for secure remote command-line access.</li>
+<li>Modern administration emphasizes centralized management, automation, secure authentication, and minimizing unnecessary GUI access.</li>
+</ul>
+<h2 id="windows-server-remote-management-protocols">Windows Server Remote Management Protocols</h2>
+<p>The following table summarizes the network protocols used for remote connection to Windows Server.</p>
+<div class="joplin-table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Connection Method</th>
+<th>Protocol</th>
+<th>Default Port</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PowerShell Remoting via WinRM (Default)</td>
+<td>WS-Management (HTTP/HTTPS)</td>
+<td><code class="inline-code">TCP 5985 / 5986</code></td>
+</tr>
+<tr>
+<td>WMI (Traditional)</td>
+<td>DCOM/RPC</td>
+<td>TCP 135 + dynamic RPC ports</td>
+</tr>
+<tr>
+<td>CIM Cmdlets (Default)</td>
+<td>WS-Management (HTTP/HTTPS)</td>
+<td><code class="inline-code">TCP 5985 / 5986</code></td>
+</tr>
+<tr>
+<td>CIM Cmdlets (Alternative)</td>
+<td>DCOM/RPC</td>
+<td><code class="inline-code">TCP 135 + dynamic RPC ports</code></td>
+</tr>
+<tr>
+<td>PowerShell 7+ Remoting via SSH</td>
+<td>SSH</td>
+<td><code class="inline-code">TCP 22</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>Connection Method Terminology:
+<ul>
+<li>WMI: Windows Management Instrumentation (<a data-from-md="" title="https://en.wikipedia.org/wiki/Windows_Management_Instrumentation" href="https://en.wikipedia.org/wiki/Windows_Management_Instrumentation">Wikipedia Article on Windows Management Instrumentation</a>)</li>
+<li>DCOM: Distributed Component Object Model (<a data-from-md="" title="https://en.wikipedia.org/wiki/Distributed_Component_Object_Model" href="https://en.wikipedia.org/wiki/Distributed_Component_Object_Model">Wikipedia Article on DCOM</a>)</li>
+<li>RPC: remote procedure call (<a data-from-md="" title="https://en.wikipedia.org/wiki/Microsoft_RPC" href="https://en.wikipedia.org/wiki/Microsoft_RPC">Wikipedia Article on Microsoft RPC</a>)</li>
+<li>WS-Management, or WS-MAN: Web Services for Management (<a data-from-md="" title="https://en.wikipedia.org/wiki/WS-Management" href="https://en.wikipedia.org/wiki/WS-Management">Wikipedia Article on WS-Management</a>)</li>
+<li>SSH: Secure Shell (<a data-from-md="" title="https://en.wikipedia.org/wiki/SSH" href="https://en.wikipedia.org/wiki/SSH">Wikipedia Article on SSH</a>)</li>
+<li>WinRM: Windows Remote Management service (<a data-from-md="" title="https://en.wikipedia.org/wiki/Windows_Remote_Management" href="https://en.wikipedia.org/wiki/Windows_Remote_Management">Wikipedia Article on Windows Remote Management</a>)</li>
+</ul>
+</li>
+</ul>
+<h2 id="remoting-versus-remote-connection">Remoting Versus Remote Connection</h2>
+<ul>
+<li>Remoting is the name of a specific Windows PowerShell feature.
+<ul>
+<li>A generalized way to transmit any command to a remote computer so it runs locally on that computer.</li>
+<li>The command doesn&apos;t have to be available on the computer that initiates the connection.</li>
+</ul>
+</li>
+<li>According to Microsoft (<a data-from-md="" title="https://learn.microsoft.com/en-us/training/modules/manage-single-multiple-computers-use-windows-powershell-remoting/3-compare-remoting-remote-connectivity" href="https://learn.microsoft.com/en-us/training/modules/manage-single-multiple-computers-use-windows-powershell-remoting/3-compare-remoting-remote-connectivity">Source</a>):
+<ul>
+<li>The purpose of remoting is to reduce or eliminate the need for individual command authors to code their own communications protocols.</li>
+<li>Many different protocols and technologies are currently in use, for example:
+<ul>
+<li>The <code class="inline-code">Get-WmiObject</code> cmdlet uses DCOM/RPC and has been superseded by <code class="inline-code">Get-CimInstance</code></li>
+<li><code class="inline-code">Get-CimInstance</code> uses CIM over WS-Management by default.
+<ul>
+<li><code class="inline-code">Get-CimInstance New-CimSessionOption -Protocol Dcom</code> to use DCOM/RPC instead</li>
+</ul>
+</li>
+<li><code class="inline-code">Get-Process -ComputerName</code> communicates with the computer&apos;s Remote Registry service using DCOM/RPC.
+<ul>
+<li>Does not work in PowerShell 7+; has been superseded by <code class="inline-code">Invoke-Command</code>.</li>
+</ul>
+</li>
+<li><code class="inline-code">Enter-PSSession</code>, <code class="inline-code">New-PSSession</code>, and <code class="inline-code">Invoke-Command</code> use WS-Management by default.
+<ul>
+<li>PowerShell Remoting via SSH is available in PowerShell 7+, using parameters such as <code class="inline-code">-HostName</code> and <code class="inline-code">-UserName</code>, given that an SSH server and appropriate PowerShell subsystem configuration are applied.</li>
+</ul>
+</li>
+<li>Microsoft Exchange Server commands have their own communication channels.</li>
+<li>Active Directory commands communicate with a specific web service gateway by using their own protocol.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h2 id="windows-remote-authentication-methods">Windows Remote Authentication Methods</h2>
+<p>You may already be familiar with authentication methods in Windows from your previous Windows Server course. The following table summarizes the authentication methods in the context of remote connection.</p>
+<div class="joplin-table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Connection Method</th>
+<th>Protocol</th>
+<th>Default Authentication</th>
+<th>Alternative Authentication</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PowerShell Remoting via WinRM</td>
+<td>WS-Management</td>
+<td>Kerberos (domain) / NTLM (workgroup)</td>
+<td>Basic, CredSSP, certificate</td>
+</tr>
+<tr>
+<td>WMI (Traditional)</td>
+<td>DCOM/RPC</td>
+<td>Kerberos (domain) / NTLM (workgroup)</td>
+<td>Explicit NTLM or Kerberos</td>
+</tr>
+<tr>
+<td>CIM Cmdlets (Default)</td>
+<td>WS-Management</td>
+<td>Kerberos (domain) / NTLM (workgroup)</td>
+<td>Basic, CredSSP, certificate</td>
+</tr>
+<tr>
+<td>CIM Cmdlets (Alternative)</td>
+<td>DCOM/RPC</td>
+<td>Kerberos (domain) / NTLM (workgroup)</td>
+<td>Explicit NTLM or Kerberos</td>
+</tr>
+<tr>
+<td>PowerShell Remoting via SSH</td>
+<td>SSH</td>
+<td>Public-key or password authentication</td>
+<td>Other SSH-supported methods, depending on configuration</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><strong>Basic</strong> authentication uses a username and password to authenticate the user.
+<ul>
+<li>Credentials are transmitted using Base64 encoding, not encryption; therefore, they must be protected using HTTPS (TLS) to prevent credential exposure.</li>
+<li>Thankfully, it is disabled by default in WinRM.</li>
+</ul>
+</li>
+</ul>
+<div class="joplin-editable"><pre class="joplin-source" hidden="" data-joplin-language="PowerShell" data-joplin-source-open="```PowerShell
+" data-joplin-source-close="
+```"># Basic authentication, and wrapping in SSL
+Enter-PSSession -ComputerName SERVER01 `
+    -Authentication Basic `
+    -UseSSL `
+    -Credential (Get-Credential)</pre><pre class="hljs"><code><span class="hljs-comment"># Basic authentication, and wrapping in SSL</span>
+<span class="hljs-built_in">Enter-PSSession</span> <span class="hljs-literal">-ComputerName</span> SERVER01 `
+    <span class="hljs-literal">-Authentication</span> Basic `
+    <span class="hljs-literal">-UseSSL</span> `
+    <span class="hljs-literal">-Credential</span> (<span class="hljs-built_in">Get-Credential</span>)</code></pre></div>
+<ul>
+<li><strong>CredSSP</strong> (Credential Security Support Provider) allows credentials to be delegated from the client to the remote server, enabling the remote server to authenticate to additional network resources on behalf of the user.
+<ul>
+<li>Commonly used to address the PowerShell Remoting second-hop problem.</li>
+<li>Uses TLS to protect the authentication exchange.</li>
+<li>Requires explicit configuration on both the client and server.</li>
+<li>The remote server receives delegated credentials that could be stolen if it is compromised.</li>
+<li>Should only be enabled when credential delegation is necessary.</li>
+</ul>
+</li>
+</ul>
+<div class="joplin-editable"><pre class="joplin-source" hidden="" data-joplin-language="PowerShell" data-joplin-source-open="```PowerShell
+" data-joplin-source-close="
+```"># Using CredSSP
+Enter-PSSession -ComputerName SERVER01 `
+    -Authentication CredSSP `
+    -Credential (Get-Credential)</pre><pre class="hljs"><code><span class="hljs-comment"># Using CredSSP</span>
+<span class="hljs-built_in">Enter-PSSession</span> <span class="hljs-literal">-ComputerName</span> SERVER01 `
+    <span class="hljs-literal">-Authentication</span> CredSSP `
+    <span class="hljs-literal">-Credential</span> (<span class="hljs-built_in">Get-Credential</span>)</code></pre></div>
+<ul>
+<li><strong>Certificate</strong> authentication uses an X.509 digital certificate to authenticate the client rather than relying on a traditional username and password.
+<ul>
+<li>The server must be configured to trust the certificate issuer and map the certificate to a local Windows account. It does not require AD.</li>
+<li>Requires a client certificate containing an appropriate private key.
+<ul>
+<li>Client authentication certificate: Authenticates the connecting user or client (not the same as an HTTPS certificate for web servers, which authenticates the remote server)</li>
+</ul>
+</li>
+<li>Requires certificate issuance, deployment, renewal, and revocation management.</li>
+</ul>
+</li>
+</ul>
+<div class="joplin-editable"><pre class="joplin-source" hidden="" data-joplin-language="PowerShell" data-joplin-source-open="```PowerShell
+" data-joplin-source-close="
+```"># Using a client certificate, and using SSL to authenticate the server
+Enter-PSSession -ComputerName SERVER01 `
+    -UseSSL `
+    -CertificateThumbprint &quot;CERTIFICATE_THUMBPRINT&quot;</pre><pre class="hljs"><code><span class="hljs-comment"># Using a client certificate, and using SSL to authenticate the server</span>
+<span class="hljs-built_in">Enter-PSSession</span> <span class="hljs-literal">-ComputerName</span> SERVER01 `
+    <span class="hljs-literal">-UseSSL</span> `
+    <span class="hljs-literal">-CertificateThumbprint</span> <span class="hljs-string">&quot;CERTIFICATE_THUMBPRINT&quot;</span></code></pre></div>
+<ul>
+<li>
+<p><strong>NTLM</strong> (NT LAN Manager) is an older Windows authentication protocol that uses a challenge-response mechanism to verify user credentials.</p>
+<ul>
+<li>Can authenticate users using local accounts or Active Directory accounts.</li>
+<li>Commonly used in workgroup environments or when Kerberos is unavailable.</li>
+<li>Does not provide mutual authentication equivalent to Kerberos.</li>
+<li>More vulnerable to attacks such as NTLM relay and pass-the-hash.</li>
+<li>Considered a legacy authentication protocol and generally discouraged for new deployments.</li>
+</ul>
+</li>
+<li>
+<p><strong>Kerberos</strong> is a modern, platform-independent, ticket-based authentication protocol (RFC 4120) supported by Linux, Unix, macOS, and other operating systems.</p>
+<ul>
+<li>It requires an AD Domain in Windows environments (Workgroups use NTLM)</li>
+<li>Relies on a trusted Key Distribution Center (KDC), typically hosted on an Active Directory domain controller.</li>
+<li>Users authenticate to the KDC and obtain tickets to access network services.</li>
+<li>Supports mutual authentication, allowing both the client and server to verify each other&apos;s identities.</li>
+<li>Supports Single Sign-On (SSO), reducing repeated authentication requests.</li>
+<li>Generally more secure than NTLM and preferred for Windows enterprise environments.</li>
+</ul>
+</li>
+</ul>
+<h2 id="which-authentication-protocol-is-used-by-default">Which Authentication Protocol is Used by Default</h2>
+<ul>
+<li>
+<p>For traditional PowerShell Remoting over WinRM, the default authentication mechanism is <strong>Negotiate</strong>, which selects an available authentication protocol.</p>
+<ul>
+<li>Domain-joined computers: Negotiate typically selects Kerberos if domain authentication is available and correctly configured.
+<ul>
+<li>Negotiate may fall back to NTLM.</li>
+</ul>
+</li>
+<li>Workgroup computers (no AD domain): Negotiate falls back to NTLM authentication.</li>
+</ul>
+</li>
+<li>
+<p>SSH on Windows is comparable to other OS in terms of security.</p>
+<ul>
+<li>Uses <strong>SSH authentication</strong> via OpenSSH Server (<code class="inline-code">sshd</code>) rather than WinRM&apos;s Negotiate mechanism.
+<ul>
+<li>Supports both Windows local accounts and AD domain accounts</li>
+<li>Does NOT normally use Kerberos or NTLM negotiation.</li>
+</ul>
+</li>
+<li>Two primary methods in Windows: <strong>password authentication</strong> and <strong>public-key authentication</strong>
+<ul>
+<li>Public-key authentication is generally preferred over passwords.</li>
+</ul>
+</li>
+<li>SSH host keys authenticate the server, while user credentials or keys authenticate the client.</li>
+<li>SSH-based PowerShell Remoting requires PowerShell 7+ and appropriate OpenSSH configuration.</li>
+</ul>
+</li>
+</ul>
+<h1 id="remote-connection-via-openssh">Remote Connection via OpenSSH</h1>
+<p>Source: <a data-from-md="" title="https://learn.microsoft.com/en-us/windows-server/administration/OpenSSH/openssh-overview" href="https://learn.microsoft.com/en-us/windows-server/administration/OpenSSH/openssh-overview">https://learn.microsoft.com/en-us/windows-server/administration/OpenSSH/openssh-overview</a></p>
+<p>Windows includes a port of <code class="inline-code">OpenSSH</code> client and server in Windows since Windows Server 2019 as a supported feature. OpenSSH client has been pre-installed on current versions of Windows since Windows 10 1803. <a data-from-md="" title="https://github.com/PowerShell/openssh-portable" href="https://github.com/PowerShell/openssh-portable">OpenSSH-Portable</a> is released under a BSD licence.</p>
+<p>OpenSSH has the following commands built into Windows:</p>
+<ul>
+<li>
+<p><code class="inline-code">ssh</code> is the SSH client component that runs on the user&apos;s local system</p>
+</li>
+<li>
+<p><code class="inline-code">sshd</code> is the SSH server component that must be running on the system being managed remotely</p>
+</li>
+<li>
+<p><code class="inline-code">ssh-keygen</code> generates, manages and converts authentication keys for SSH</p>
+</li>
+<li>
+<p><code class="inline-code">ssh-agent</code> stores private keys used for public key authentication</p>
+</li>
+<li>
+<p><code class="inline-code">ssh-add</code> adds private keys to the list allowed by the server</p>
+</li>
+<li>
+<p><code class="inline-code">ssh-keyscan</code> aids in collecting the public SSH host keys from hosts</p>
+</li>
+<li>
+<p><code class="inline-code">sftp</code> is the service that provides the Secure File Transfer Protocol, and runs over SSH</p>
+</li>
+<li>
+<p><code class="inline-code">scp</code> is a file copy utility that runs over SSH</p>
+</li>
+<li>
+<p>Any clients from any OS that have an SSH client installed can connect to an SSH server running on Windows.</p>
+</li>
+<li>
+<p>Enabling the SSH service is relatively simple:</p>
+<ul>
+<li>Start the <code class="inline-code">sshd</code> service</li>
+<li>Ensure the firewall rules allow incoming SSH connections from desired network sources</li>
+</ul>
+</li>
+</ul>
+<div class="joplin-editable"><pre class="joplin-source" hidden="" data-joplin-language="PowerShell" data-joplin-source-open="```PowerShell
+" data-joplin-source-close="
+```"># Set the sshd service to start automatically.
+Get-Service -Name sshd | Set-Service -StartupType Automatic
+# Start the sshd service.
+Start-Service sshd</pre><pre class="hljs"><code><span class="hljs-comment"># Set the sshd service to start automatically.</span>
+<span class="hljs-built_in">Get-Service</span> <span class="hljs-literal">-Name</span> sshd | <span class="hljs-built_in">Set-Service</span> <span class="hljs-literal">-StartupType</span> Automatic
+<span class="hljs-comment"># Start the sshd service.</span>
+<span class="hljs-built_in">Start-Service</span> sshd</code></pre></div>
+<p>In Windows Server 2025, SSH connections use the traditional Windows Command Prompt (<code class="inline-code">cmd.exe</code>) as the default shell, unless configured otherwise.</p>
+<ul>
+<li>The default shell supports traditional Windows commands, such as <code class="inline-code">dir</code>, <code class="inline-code">ipconfig</code>, and <code class="inline-code">netstat</code>.</li>
+<li>Launch Windows PowerShell 5.1 or PowerShell 7+ directly from an existing SSH session:
+<ul>
+<li><code class="inline-code">powershell.exe</code> launches Windows PowerShell 5.1.</li>
+<li><code class="inline-code">pwsh.exe</code> launches PowerShell 7+, if installed.</li>
+</ul>
+</li>
+<li>The default SSH shell can be changed to PowerShell by configuring the <code class="inline-code">DefaultShell</code> registry value under <code class="inline-code">HKLM:\SOFTWARE\OpenSSH</code>.
+<ul>
+<li>Can use the <code class="inline-code">ItemProperty</code> cmdlet to work with registry values. See <code class="inline-code">get-help ItemProperty</code> for more information and to find appropriate verbs.</li>
+</ul>
+</li>
+</ul>
+<p><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA8gAAAGDCAYAAAD3UjmEAAAQAElEQVR4nOydBXwURxvGXwgWpGhxbUv5ipRCaSnu7u5QaNECBYq2xQsUKFCgUFyKu7trcHd3d9fw7TPJHneXk93LhSTw/PPb3+V292Z3Zmdn55n3nXcjCiGEEEIIIYQQQiSiEEIIIYQQQgghhAKZEEIIIYQQQggBFMiEEEIIIYQQQohGJHl/iCCEEEIIIYQQQkKDN/IeEJZFJQUvIYQQQgghhLyfhElBHZZEKAUxIYQQQgghhHyYhAnBHBZEKYUxIYQQQgghhBAQqkI5NMWpmWNTRBNCCCGEEEJI+MaM+A0VoRwawjOCl/bx5u8IIYQQQgghhHiGp2L2jZf28RrvWlBG8GAbRS8hhBBCCCGEvB+8Mbne3Tav8i7FZ4RgrHO1nhBCCCGEEEJI2MaMMDa6zuu8K9FpRAi7++5sHSGEEEIIIYSQsIsRwevuu7N1XuVdCE5XwtfTbUaOQwghhBBCCCHk3fDG5PY3XtjmdUJaVBoRwBHcbHeUjrN1hBBCCCGEEEJCH3cWYHf/h4pIDimR6akwNiOaxcB6QgghhBBCCCHvBiPzjF2J4VAXyiEhLJ2JY3eC2KhgdvTd3XpCCCGEEEIIISGD0QBc7gSxWcHs6Huw8LagdCeOHQlis5/2/4uB9YQQQgghhBBCQgYzlmMzn+72ESffPSaSeAczwlj/dPW/KwFt/78YWE8IIYQQQgghJGTwVCBbLxHEvNDV949g991jvCEojYhjRwLYfltEMSaUHR3T2TpCCCGEEEIIISGP0aBc9sJYX+dvt12c7Bei1uTgWJDNulM7E7/WS0SrfSI6+b2rYxNCCCGEEEIICR3cva7JWuD62/0fQRyLZxFj1mWvWJM9FcieWo0dCWL7/3VhbP8Zwc2xCSGEEEIIIYSELu4Cc/k7+IwobwXzG7v/34hrF+4I4thF2xOXbY8EslFx7G6JaLdYi2SRoOJZrNY7OxdCCCGEEEIIIaGLtTD1t/vfWgSL2Apif3lrTXYkkh0JZq+KZLMC2ZU4NmMxxqePOBfJ1tZjR+7WhBBCCCGEEELCPo7cqq2tx/biWF9eO9jfyLGCJZLNCGRPxbG9JdhHbMWxj9WC84kc+Gn/W0fiOKIQQgghhBBCCAlL2Atae+uvLnxfacvLwM/XVovudq1/FwlqebZPP4Ld/x6JZKMC2Z1btf6/K2Gsi+FIYiuMIYij4bPIV+XHR40R63+RokWOGtEnkkSIGJH2YkIIIYQQQgh5X9Bk6ht/f/F//UpePXv5/Pnjh8dW7ZtfXwKE8rPAT10Y65pSF826cHYklK2DdHksko3KzwgO/jdqNdatxZGs/o8c+L9v+oTpv0rzyVf/Rv0oZqzXb/zl9avX8vq1VmBaob15E6wI3YQQQgghhBBCwhgRIkSQiJox1MdHWyL5iE+EiPL8waOHZ8/sa3rkxpF92i5PJUAUQyzr7tavrP53FczL1WugvCKQ3blWGwnApYvjSPLWjTp6sa8rLogRP0GqV69fy4sXL5UoJoQQQgghhBDy4QCxHCVKZInk4yOPb986v2L33HLa6ify1v1ad8HWRbL14i6Ql6n3JJsVyK7mHdsH2XImjuFO7Vs6Vx2/SDGiRX3+7IVmMX4thBBCCCGEEEI+XHw0gRw1WhR59fjZ88VbJuWQAEsy3K6NiGRrsSziXCQHSyCbsR7bC2TrwFv6XOOo2hK9XL56OyVyZJ+nT58JIYQQQgghhBCi4+ur2VRfvny9YMPEbyTAkvxc3s5Ntg7o5Uwge2xFNhMF2pH12P67s1c5WazHsBxTHBNCCCGEEEIIcYTSippmVNoxwANZ15PWGtNae4q416mGcCWQjViXnVmUrV2sdStyNMw5hls1xTEhhBBCCCGEEGdAM0I7QkPKW5Fs/bpgZ68EdvR6YHucbjf7HuEILtbpwlhP11ogR0a0agTkwpxjQgghhBBCCCHEFdCO0JDQkvL2TUjWWlMkqBXZHlMvDjYqkF2971js/nc0FzlKmk++Go5o1QzI5Zi8Bb6V2g0qiKcULp5bFqweIxWqFjf8m5/bN5A5y0dK+kxphdiSNl0aWbF5kvQe2F6IeXr0a6PK74uMnwmxJbTrVqIkCaRMhcKSJVsGIaFHzjxfS636nrf57zOYd1akRB4pXjqfhBTRY/hKiTL5pVgpz49h9hkaOXIkGT7+Dxk//S+JGTO6EEIIcQ+0IzQktKT2NYrYCmRrA60r72axWu8WsxZkRzgSz/bzkKPiPcd4lRNxTKsOP0j1OmXFUz75LKVEixZVPvs8leHffP6/NOohnTxlEiG2nDx+Vq5dvSlffZ1ePoodU4g5Nq3bqT7zFsguxJbQrlvZc2aR5r/Uk4xfphMSerTu+KPU/aGikKBgEKftb42kkDbwG1IkSZpQPXfzFvS8jTL7DI2mCf/UnySXJMkSSiw+VwghxDDQkNCSEhDw2dH8Y9Mi2BWRnKw3mrCz4Fw27tWFvyo35vUb/w/mPcexPoopk+f+rQRrr85DZeO6HRLS/Ddmjhw9fEr27jps+DfdO/0tn2qCevuWfW73/XNwR8nydQZpXLeTnDtzSYJLzXrlpF7DyjJs0H+ycM4qeVckTBRfqtUuI9/myCzx4seRhw8fy+mT52XO9GWyZ+chm303r98plWuUVJae5Ys3WNY3/KmGWr9s4Tr5u984l8fr0utnyZUvmwzoPUpWLt0k/4ztoSyIrRp3V9erUfMaUql6SZk+aZGMHznT5rewMuKeKZG3nvpetmJhqaQdN27c2BIpso88evhEzp+9JJs37JIlC9bKq5evbH6P+of98xfKrnXIEsmTJ0/l+OHTMnfGctm7O6Ce+EaPJvOWj5IIESNIzfIt5fatu07zkubTFDJiYm+5ce2W1KncWqUPC1g+rYMZP0EcuXP7npw9c1GmTlggfpt2y6tXryVPgW9k1D9T5c0bt+9kDzberqOugPW1Ss1SynKE9/ZdPH9FXcNNgfc61pWuUEhKli0gSZMnkvv3HqoyGTdipjx79txp3XpfWLZxoqqfVUo1FULeV8w8Q8HDB49U24/3fF69fMPt/t6+j0KyjYwQIYJ8lzuLZvXPL/9L/6nEjBVD5ffEsTOyYslG2bpxt8PnQLLkiaXbn63UIIP+rNPTq1C1mFSsVlziaM88lNfcGctk2aL1aru7NtbVedaoW1bq/lhJ9ZumTlwQZJ+MX34upcoXkgyZPtfyEV0qFm8shJDQBf1haEloytX7FtSUt1Gsdc3pH/ipR62OIG5e5RSIw/08iWJt/z2Ci/2x+ESL8VG6168+HNdqNNoQDwCd6HcBHgjonD/SBJ9Rbly/rT1Q9nwwAxcQpv9qAg/XJ3acj+TSxWtqfbbsX6oHrD262MlT4Fub9SeOnVWfsNrroMMzYeYAGT35TyU2dT5JG7DPsSOnxRXV65Rx606YOOnHkjjJx1pH4IEmrk/Lc+2aZ8r8P2nWqo4MHd3dxmUPlskh2jpYqJJq4vjShavy8vlL+TbnV6qTVLVWQL18+uSZVg5Xg+QH4m3KvCFSQut8WPLymW1eftEsPEgHHYhjR8/I06fP5ZvvMkuUqFHk0aMnsk8T4R8njC/pvvhE3jc+/98nyhJ0aP9xOaYNdHz6WSr5rUdzNYgASpcvKD+1rqvVs1hy+MAJia4NRJSrXFS+b1RZbXdWtwgh4QdPnqF4fhzS2oT3CQy09uj3i3Tr01oJ43kzl8uQ/uO1zxVa2+erBoqxHe811YmhPa8gVIeO6S4pUycLkma12qWlcYtaSghv27xHMzzEUBb/oiXzqO3u2lhHQPj++XdHNTgPoeyIJi1ryYDhnaVA4RzqWbtbGzjHOZAPE7yPF1M+0KeKGy+2Mqxgwf9Yh23Yh+f0bs4JWhKaUgIMsK6CcDnTqIYty5EM7GNkorMj12qLQI4ULXLU5y8/DIGMOUblKhWRmzduy8nj55SFCI2y/QMRc4XLVymqKs+50xclqiYqrIcv4H6XPmNaiadZ5rAND4CNa7dLEe3h8GnaVGpkdvG8NZbRz7LaMfGwmDxunkwaN1dVTKSRIlUSdQyM3OJ8/v17kpw5dUH9pvMfLSV3/m+kXYvecmDvUW3fpCoNWMVgjbx65YZ07TBQbt18a1Uc+V8f9Yl1tSq0lM818VO7fnlJ80kKdcwnmuDq+dtguagJsj/+aqsEXVRtsACjv9MnLZQ1K7bYlAOOhwXUr95Wrly6rkaSGzevKZm++p9mhXwlO/z2KyvkvbsP1H7OjvmxZh1u0fZ7mTZxocyYvMjmOLgxO3ZrpkTkqmWbZNjA/0SPpo4R7Lt37yuRO2hEF4kRI7q0atJdCUF0gL7SRtzx0NcHH44HCsTUmhjCgxOdo680iyJc9kAG7brhemOOG/IPsXjx/FVxR4tfvtcswpeVZdkVi+evteQPguzX7s2VeG3UoqYM7DNGrW/SsrakSpNMpQUrx90799X6fIW+kw5dmkiDJtVk945Dynp+XBO3uPafamJ+57b9lv0SfBxX+8yuLOUA9Q7o55cjd1b12fzHLuq6AdQ1/VgQgRh8yFvw2yADBBgQwEAFrOEo+yUL1qn6MWPhMNXhqV62uSUd3erR/IcuSsw3a1VXO3YWJcRvatdnxJAplvMG9nUUqDqldba+zPI/eaENFKDDNVKrU/o1NXu/zZq6RGZOWWyxiLTv3EQKFcslyVIklrPa/bxUK7Pn2nFWL9+s5s7AFXPomB6qLgFndUsn6zcZpU6DiurYz5+/kC0bdlq8FTDIUUez3KfSBPqD+w9lpWadmaJZ7fX4Dm06/ShfZNDyEj+2uvdwbSaPn6fyY00prYNZuWZJZemH98TQv8Zr6T2ybHd3HLhq129cRVJoZYs6fvTQKenWaZDl93gowgsCrF25Vfr2+FfswT3yY9PqkrvAN6rckcaIIZOVdQudZszXvK/d9z/W6qDu10rVS0gjrW2Ypl2HCaNnu/y9J6DsMmZOp9X9eGo8GR4RqJcQQehQz1is1c/YsaRyyaaqTnyXK4t079tGencdJhvWbFPty+xlI+T2rXuq7rkrI/DfrEGq3l3T2luU77pVWx2eG45fsVoJra0vrNo9DHrhum7ZsMtQWbn6fUjiqgzclU/az1PLzCXDJVrUqHLqJJ5fk9UUBUdgsA7PQVgbMXi4e8dB5aEEyyKAOGvcvJaqK1EiR1ZeH9boz8yUqZOqdgn1HJ4eeJYV0wYvEyVOoJ5j40bOUPUB2D9DM2dNrwYl0e7HjvuRPNOuw67tB+Qf7Xmj3+Ozlvyr7o1iuesYKgNH91HBojmVhTOZNrCL7be1tq6RZhX+IsNn6nmaIGE8tf+pE+dlxOCgZeaojXR3v9dvXFV5XsELCwaAnVq+unUMOE8MDiLvf3QeKndv35Mff6qhnklPHj9VzzQ8v39oWk2V75/dhqvfYED4+0ZVVHuZXLt3fXxsRSjiJLzxfyMtG3WTWzfuqLYQdRx1GN5Y7tpYMC8hEQAAEABJREFUeyJpfbOumoCHkEYfyHpAWAf9MiyoO8O1vhLuEfJhEiD4oqp+hiPQnkaKFEktGCB6oT2nYSQIyThLPCfMRfbX2vLIuou1I+3pyHLsyELs1rrsSRRrdz7e9pOjfSL6RPpgrJSYzwSRsFTr8M+ftVKtw6imNeiYYpQSHS10TNFwY7EGwhoPaliozmqNOeYrtmxXX+LFi6M9iI8pN26MguKB5Qg8NLHtI22/vTsPq07yl5rgRGcuUiTHozi/dv9JuY7u33NUtm7aLS81kayLUh10DCAw9c42XKnwgAfbt+6TC1qn46b2MEPnEeJhv9ZpQAcBFtp2vzUOMlIMoYD0sOBhClH2tyZS8bA+reUbaUF49B/6qxKwro6ZSevYYpQqc9YvguQNnd7kmnjBg3bQn2PF+lVjly9dU8dGmX2mdcgwPwwLgDBBeeXMk9WyP+aPQryhQw4Rqq6XJhb1Op5Du3YAFms0DkcPnXTrYrxutZ+6U3/r2dzUvFR0Lgb1DRDFBYrkVPUInZd8gfPq+vccaRGaAJ14dHxwXkVKBMzvO6KdH/g80NKLa5A2XWqVH1iodcs0OiDg8MGA/fV0i5bMa7k21sdCHUIjmDufrZUUdRudLYAOHzpxT588VZ2h7Vv2qvX6NUTZp9fEHurhqRPnVJ2HBeH6tVuyXiszuITbi0v7OorO4qB/uwTW7SNaJ/e6FC2VVzp1+8nmnMzcbygbiKimP9dR1hEMKKBTtdMvQKhDdK5YssHyEICQAxBOOo7qFsBgQO8B7VVnF+6JGMR49jwg+j+O30O7h9NonbuD+45p1zGicnNv1b6B5fc5cgfk5YjW0T5y8IQ2OJBYftXyinXWoE6ibXigCQgECWzRtr5lm7vjxNE6/116tVT3yab1O2Tf7iNquoI1aD/0extp2IPBpV5/tVPtIQaQUM647rDwwLp04dxlmagJO1y/eppVCPNS4RaJzi2EnbvfewLKDgNmaAMP7j+m2gNYxXB99fIC+r3wRcaA4ExfZPhUfabT2ibcW7t3HDBURuD69VvK2wJtJAav4JngiAZNqqopGRi8xIAQhErnni3VgKa7snL3+5DCVRkYKR9c4xPaAN6Z0xeUu2u3P1sHeVbq4J67cO6KbN24S7VDuGYYTNP5pVNDVVfQQcMUk7jaAJI1+jMTA1a7tOv38MFj1U5A2KF9wkAi7iG0G87aaDwP8KxBMBmUMTy70C5jzr/Z8tFxdB/lyptNDbzfunlHtmlt5gWt/sMbCJFe72n38w7tuXhSs1RjH5SZvQXUvo000q7AlRmiEs/sXVpbpw/6YqAUnkOjh01Tgw5/Du4k8RPElakT5su5s5dUW4o0MbgIq6zuZYPjQ2A3rf+buib2xNQsxq+1dvbRg4DyQDuI5wDuD3TKjbSx1qDe9+0xXOpV+0UJbHvQFmPgHeWNqWo4V/Q90KcgHxYYTMNAvTPR5wjsi99Ye0nwnLx/Tuh7QVNKUAuyO2OuK2uzQ4xYkN3hKsK1UvQRtMb5XcxBDAvgAYwGG/MKMScTI5A5tYeZtWWtYmCk6d9+6a+JjQDL8tzlIx1WMlhwwd8ju6oOc++u/6gHFOatorPzP23dDr/9Ts8HIlMfjcboKjp2n2qdvuMOXH5hAcUkeMyXtRfGOhNGz3JoncEDB5Zra2DxA7gRMOr7vSYwMmf5QnXmdGBRtp6DjDxBjCyYvVKN4MJdud+QX5W4x+ADRoudHXPimDnKbdqRRUTvdKK8nY1cYTQd1lY8aDGKDxBsCiPKeQpkt3moHtSEFEQFyh+dgO+0TgLmAqf73yeq84LOQrovAgWlAXe640fOyH6tcwQXMoyy4zyMcuzwafXwh0hNoHVMMEqHTiTyA/FvDzr/cJ1OliIgsMzBfcfVJwYeAEQCOvmzpy1VUwSya1aytZpV6zNNNKPDd1oTqgCWDFhQ4CZXpmJh2bB6m5ojpruuwxoJ0QJhCvGNji7QBx9QtiOHTrE5t62bd6tO6bc5vtIE8DYlQFB/NmtiEm2IbqWHp4Tf5j0Oy8O+juJ+Q4cWx1q3yk+tQ2cwW/ZMygUc3h46Zu63uPE+Ul4gOo+1QRZH4N7/uV0D1fGaqJ2bjrO69b1mTVL1vueIIB4XED24Nn26DVP1HGmPnNRHWbonaUII88N1Orf7S33qc+Zh7YSA0MEgHu4fCIIZi4Zpg05fqeNioMLdcTDwhjp2Suu0/tVrlOqs2oMOO7Y5A51yiDN4GsDSBxCoEGWKc0XeZ09fqgYvylcqqtqASFrHGOWC42Efd7+35veeLZSlVgfnpns+2KOXHTrJ8Dyp06CCGlyC6Mlf+DvJoAkPDIig8w8yfRUwoANxBHZtO6AGUNyVEWjXvJfNdcLgn30bi/qLeozBuU6t+6q69KXWlmJQE1GYj2iDVq7KysjvrenQxbM5r8ePnrYMDANXZWCkfI5rA0S/tw24FvrzC1ZlR142iK2ABWlG1qwV0xYMtURqh3UYzw+0SY3r/iqPNUutbpG0B4MKPX4drJ4DMxcPF3/NYtGiYVd1XyA6P64PhCLErDNWL9tsc29BROJ+su8HGSkDV/fRqH+mKcu1Dp5vvzTrqe5jlAEGxOGNAg8a6+eufRtppl1Bv8UaWLNRrksXrFXPLnjRwZKMPgYGa7MEWnSXzF+rvGLQzmBgF79x1oYDtLN4xqIthsBGWWKwFueJZ8ITq/bWWRtrz67tB51uS4uAa9oxwI/NqlvWw2vgZ82Kff/+QyHvPxgQQR/KU+CBqIkeGyNMcOE5vQVtaISAAT9H7z6216PBEp7BEchGlHmEIHu+x0CEYZR7+9a9ShwDBKfACDReWQGXTIxSwg0TlUIXx0aAmxI67HjQB3wPeLjB7csoePCjgxE/fhyH25cuXKuEwMRZA5VlD26kzjqQ7oCQaf7L95I+42eqo6GLUnc3VLovAkSaHtgMnZJN2ig3Onw4d2uBbA8GICDqHGF0gAZWT2tgXYXQzKp1tPBwhgscgCUSD2+45WLUHA9oBCG5qVmDUIboQP0vfcArjlx1pKxB8BG4lWPUGq8fMcMby+cb5YIS8OWNk31t16PjhLLDqH9CrT7BZRDCGkGnIODwHXUHDSI6GHonDtbW77XReP11LBgcgiviwD6jLeIE4gWd1Dz5v7UIZJQTAqUh+ApcnhdoAyToUGJkcLeWPsoY4gn3SpZAAaJflxXawBO2de3dSnZs2ydzpi9X18IVurUPLtZYrPk4UTwbgaxj5H7DXMKS+b5Xgh/iGfXhsjY4MGHU2w4arHR9NYsKLHqw5uvz14GjugXLCAZZMFCFe9AabPssbWo1GKK7eOK6HdAGPDCXGVZ/646sjj6lIp52fR0BCzxc1ZGPGNF9lfuTu+Ns27xXDRxgUGXirEHK3XH+rBVKeBhFvy5I034uNsoN4P6HOBg1+U8laDAwgs610d9bg7nwCa2unxHL0Pq126RVxx/UFAR0yiGQcU4Qxgjsh3PAYBrKAQN7X2VNr+4PWNhgzTNTRvp1srdsgjSfplRCCq67k+b8bbqsjPzeGogeT8AgnbVAxvGdlYGrbY7Qn19oax2B9gQu1okTf2xZ5xPoLQXLrvLmOXzScB2FAIPHkX5f4P5EuwCBnNDgc9fm3orha3l+iIHy8YSvv82kPAVSpUmuhKrFuuriuetpu6LziVbXUK6o97g+KDdHA/BIE/lPmMhY2f3dd6wqPwwuwHqNwR3UYYhgDBrouGpjzaCmVUjAs2ZA4IDET23qqXuhnDbohoBe5P0GbXxwRJ8O0vB/46+eATwn8f45RXDwn+1Wa3HssVD2hgXZGR+ILH5L8UBRgweoPmfo7bZ8SiDrRI4cWTX29pGHnaE/6PQHvv49cmTjl9A+DXswGg23zEqatRcPJAi1X5r9ETB/KbB6OQtsYU+bXxsqUYsRfbgbokzQedF/b6m59unp373scYD5fQAWSXQIjM5/gLCGyx7OHVZiXaDrrpawiGOeGR7aGBiB+y4EMtzqYE1CR8fMA/ufgRPV63fshZwrYM1CPYB1F3PRMNcD9QruluiY2UdLxVwxYG1dhosnzhkRryFaZ05ZojonWA/3OT0Pe3fZRvpGRwUeAFgwZwyuhBh91wUyLL9Yh2jWY/+drtZhbnuzBr9rFq1iKuIpXB+/yf6l9OryjxKGcPtD/fv62y+V9RqDSbrrMjovGM2HpQ2dN9SrfwZMlEXzVjutoxED57bh+GdOXbTZhg6vI4zeb1gPLxFETsW5oD7ooPwH/ttZzWfs1fkf2bLR1rPBUd2KENi0Iw/2Fid9m9k7w5IXFwEyrPcxchzs375lb+06FVQWW8y7LFI8tzT9/jd1vdQor5umQnf7xECAvbXXeu5f2v+ltkwLgQv1lAkB8/6N/l4HkdfNAtH5TBswgCUMo92Yz3pEEwMQNHm0gSNcI3iL4Drje7r0nygPDd265aqM7HF1nSIGBv6DoBozfLrNNn2OLXBeVsZ+r6PPjw0u7uqJs23O0gKOnl+whqPNRFv3Z4/hWrv7VNp1bqwCRCkCK7Plu4nzV8cMvCZ6sFGPnrsOrqs37iMdDPh07tVSHWfU0Cla+35dqtctq57DljbRQRvpabuiE0uzut6/G1CH8Ox56aJPA6u20Wcvnp2D+41TC4BnEZ4VCIqot4vu2lgzvAx8DSk8BvSBDLhwQyCnTJVUyPsN7htYNb0F0nr18nWw5v/ynAwRYlozpELzufMLf+9Ap6SgJjDQGdHnC+kL5kliXhvmA2GUFa5N2L+wJkDDGghK0rppD/lv7Fw1xxavKAL6PE9H0Z4dgYAjeIjBmgaro32QkMeB6SWzS+/ksQArY+5AixAe5LBgqm3Hz7k6pJrPBXEKK4k9mFMEly6MNv/Upq7N/Ae4VeG3AKPVheyui6OIwxCXsK5j1BoWVLhUolOsgi9po+1lVKTsWCoCppkbH2n81XuURPONamh/WIpaaxYuADdd1C8I5Q2Bc8va/d7Ykjc9D8W0jgauzSort96d2vmDmvXKK+Ghz01DOugMVqtVWn23dueH2551xG7d7RGWNB10vmFphkcB5nPqwDKDARlYoLEPrnHUwCkGK5duVJ816pVVv8Ecu+dWc9Qg1hEUqX3LgEAzurXLWR09FVhvMP8dbrGYE48FdcJTS43uiqeDTqg6h8D0UIZwP4dVAufqrONmX7dw/SDaUeYYmLAG22BFwza4EAPUsS81IYTreSrQ9T24GD0ORn0RrbZB9XaqXDEY80XGzyzlgDKyn6uJ97RDCEBwngxMB+vgTWN9XWAtApgP37JtfXWvLZy7WnlYILotMPL74IL6h/sHAdV0UQvXeHQS4JaKeZ44NqYV1NHEDdZbB0NzVUbuj/22rHA98GxB3YbHg3Ve9bbVVVkZ+X1I4aoMglM+1iAYJcA8XkzNgKX/+dO3r/rBHGYVyOmLT5zO8Q4tPLmPHAGxCJGMa43rj7Su290HjiuGF8wAABAASURBVNrI4LYreH2g/k5nzKfHb3XrkrXohuUfz11H037cgQGQhs1qqP8RGRsYaWMdPc+dcfpkgAcH7hvduwRxRIDeniAP6GNYexDg2iAgnnWZwiMIHg2OonO/S2CosV+MbPsQ8TXY53qXafKcXGIf78rrBNeC7G5StNdAYAc8/CEIXE3uxsMG0S6H/jXB4l72LvgmR2b1YIAYtJ8vhGAXamS4ZF4V3RhBU9CwIwgQ5kUhqi4Ekb9/6M3ThhAdM6WvCniF+cewYgLduoA5t+jEt+7wgxKEcNNu1aSH0/RQ9pj71HtgeyWc9AjIOkgPIJIxXM7RCRyjWfjmag8/BH0qX7moilIN92y4bcEiZB+F1x7McS6hLI8Z5dc2/Wy2YVR70J9j5Pc/WkipcgXVQxPWBnQK0CHBQxedlK59WqmyuKJZgvV5yAcPHFfuYXBfw/no1iEINzwE0RlYaxV5FgG34EKs9nExx8oZmFOGOezO3KzhzpzlmwxK7CdNmkiJVMwhHGtlGUIkX7iUwuV/8tzBqvzwOibMuQV45zKCnuhA+KIDibxgnqq+DfPREF0b62H51eexwfsBga/gro20NXun5RojQIw1EIHo4CCaNTpb6PTnL5xDBXmJHCWSen0HhKpueUC5w0UPLs4AQcV0MB8Uwe0QpEufj+yujuLawvqAdZizivOFOzmC7uBVJJ7QR6vXkaNEVmIE81phUURnUp9PDxdcrEO+IP71QR697CG41Dk7qFvT/1uo8tm1z89qcAGRWqNGjawGBOA2izrasWszFWgI9wjKA9bn61dvibdwdxyINwQrQoA1DMjoHUn9Whzad1wNrg0Z1V0NCD5+/ET6/zFSfu3RXA0W4n7HdAg9muzEmQPV9YArKMpBtyJimgYCbvX4bbCqF9/l/Epqa+0pOsMI6Obu954yatKfWqf4hqUdtI6TsGndduVSjzqE6OsA71/FfH14bmwOjIHgrozcYV1WmO6Ad53DS+OfsT2VKId1G/cc8opBWFdlhXva3e9DAldlENzysUZ/1pcuX0hZJKxFm54m5sDCW2Pg8M4qeGQsu0Gu0MDT+8gRGJhFe4N2B2ne0MSqHldCx1kbGZx2Be04ntFqYHXNdjXnGG9JmDVlsYqJATBFAR5KuD8wxcYI6POh/kJk6gEGEZFdF8Lu2lgMCDl6njsDA0d4VuUJnPeMZx0CbsKrCW8wAA0aV1XPEhxbj1OAc0QgVojxtoHxBKpoA8p4U0OhYufkpwadJTSx9gaxF8Gutr0rjB7XW14tjsDApplAU0ZBmj4eRmwOj+fkKM6CkW3BOSfrQzhZ57Gw8lQgu3vvlJF9TfFz+wZKICHg1ANESHYgJiEUEDwG4gcBG/CqnndFkeJ51Ofm9TuCbFu/yk8JZMxRHP73f8pKiyBM1bQGFB0wuIAiCrM+RzM0QMcKwhgPNwxA3Ll1T82xU66rGuhcpdIeVBA5EL6YawnB5QyIUbxqCFFdIUrgiotOgP5qDXRohg2cqB4kmLd3S+ugwYKIh3ybZj1VwBq4DsOlDRYBCL7nz13PU0B05QKaNdFRxFwA91x0BtCRhTUfD13Mt4S4xLnBwowON8ri2pW3I++oa3ioY44tRtj1uaF4UEMgQ9RYC+HVy7cogYwHtKsAaq4Y++8MyZn3a5tO3O1bAXO4MFKNdyLjfNGZwX2Bue7WkeKxDQ/mqpoFCfN/MQgBV1FYjSAY8WkNoo4jWBce/GtXvnVXRecDAwGou9Z5xMACvCMQcAXvBMZNjjqMoCv2c7U2afUd0WRxHnBFhsUC0aHRqYJrDdz6x4+YYXP+s7W6h1eHYOQeVi4dDIB9mi2VOk+cGzo0qBvAWR2FsMdUAbxKBS72GCSAK7qzaKdGgBUbgxSIto5OH+YTz5qyxPK6qUSBXgyoS/bzOSEMdYHsqG4FRDR/o+op5rHjVWcYWMADBnUYbUet+uVVHnGdIZ4mjfXu/Dh3x4kaNaoa0EAdjag6oDe0azvDMrCCdg6DfmjfMHCIaP0A8xrjxPlIBaVDPejwcx/5oWl1Na8cc7ERgVe3aGLuOjqdGKTR5/HDnfm3ni2kcYva8tsv/Vz+PjhAYGXJFpDvWdr1so5tgHnjuM5wqUckcoA6juuFewX3kpEycod1WakyHTRJtcsQNihXnOPlC9e0zkVkQ2Xl6vchhasywOCds21mrbxow4f8NV4J5MLFc6tXBuH1cWjXdf4dPFm1UYiT8O13meWldl/BW8M6yNW7xtP7yBF4PiIqNDwbMEiMtgf1F4NseoApZ21kcNoVTBPB/Yd2btni9Wpgs2zFwmrBOaHNxmvwkM8hmuFCb/vcAXd4eNFg8AZCHeduHUzOXRuLvoaj57kr+vcaqdWbB2q6BALendH6KXj9nW5BxsBS3kLZtWfl2zoD4Q3RbF2Pjh05pfo87uJjkJAVvkbR38IRUmk/fWpe+Lk7JwQhdEWNci3kXZ4T+icI+oi2RA+GqlOgSA51P8HTw6lINn9OZvSmR0LZiNC1N2Pbv3NKX3wCl0iBC4YZUJpxK5Vo4qd3Gjxl8brxUr3MT0GCXDgC7i3TFv4jZQo2EEK8AQYO8D5eBDGxf48pcc8AzWqDQYlm9X83JBAwIt+sVR01bxjzod9nWLfCDvbvqCWEuAZWpX/G9lCeWOgAw4MILsgffxxPzmtWWAxWJE+RRHnuMBL0uwXWWXsrsf7d1bYPDbT5mD8fEmCAGwNOZnF3ThDIzkSwq20heU54wwOMWxNGzVYGFGfrgntOmMY3Z9mIHNq/cH1C8ABYz14FLq8DF3+r5Y3Vp76I2IrmIAI6JIN0eRVYrB4ZnC+I/UJyRIh8eMAlDw/3r7NnUu7G1lE0iXs2a5ZeCGSMzDsTyBiB/OOvdtoIo7+yYsBSt2juGnnfYd0ihIRX4BYJd2O8Uqpnv1/kwL5jKiYHLL8p0yRTbtaYvvTIw3gPJHi4cmH+0Ocd67gKYBlaaYfHc4K3J4AgBi9fvjQkjo2kHRo4EsjvbF6xN/iQR73IuwPuv1s37FJznL/LmUW5wRLjbNqwUxq3rCV5CmaXCaNnO9wHLoRwrYyjfZ4+cV4G9R3r1ff2hVVYtwgh4RkMZuLtAphnnK9QdqlQtZiy8mBeNaZNrV6xmQI5FHDVNw4r/eawMAfZ6NtZ3mXa4fWcIJKxn/4ucbw1wd7l2tO0vYgjl+sg68KNBZmQ0ObvfuPUQsyDqNXF89R1uQ/mwNeq0FI+RFi3wgZVSjUVQoh5EFNAf3MHIUahgYuEVcKtQLYPVw94oxFCCCGEkA8dR9ZZ6znIzrZ9aAS8bzxkLJjOglIZ+V14PCfMOYb1GG7Vuos15i27Gzjz9JxCknArkJ0FGiCEEEIIIeRDJ6y/5iksgHn07gJiucJVQCxPX13k7pyCQ0idk7OAXPqcZFciOZiveAoR6GJNCCGEEEIIeaeEhTnIL1+8cin8XAlgI2l7+jt3AtmdcHeVtqe/c3ZOsCznzJstyJxjfU4yXvOE17U5sxR7ek4hSbgXyLQeE0IIIYQQEr4IC334Fy9eqjdIhFTanv7O1TkFR7SHxDlB+PZx8p5jCGYIZVdu1J6eU0gSLgSyp64fdL8mhBBCCCEfInzNk3vg3vvi+QuJEjWKeBOkGRx35vB2Tq4EsEtxHIxzCknChUD2RORSGBNCCCGEkA+R8PCap7DC06fPvS5GkWZwf89zCj0iCiGEEBJMfHx8pGjJPFKxWnHJmDmdRIwYUTJ99T/1fmtCCCEkrAIL5uPH3ntXN9IKrlWU5xS6UCATQggJNvE/jivnzlyShXNXi69vNKlco4Qk+DiePLj/SAghhJCwzPNnL+Tpk2cSXJAG0vIGPKfQg1GsCSGEBJsb126pBezctl8thBBCSHjh6dNn4v/GX2LEiC6eAIuot0Ufzyl0oEAmhBBCCCGEfPBAuL16+Vp8faManm+LQFOYSxtS7sI8p3cPBTIhhBBCCCGESMBc20ePnogPglJFiSyRo0RScTbwTl+AqMzYB+/vxSuK3oXg4zm9WyiQCSGEEEIIIcQKCLqnT7FImIHn9G5gkC5CCCGEEEIIIUQokAkhhBBCCCGEEAUFMiGEEEIIIYQQIhTIhBBCCCGEEEKIggKZEEIIIYQQQggRCmRCCCGEEEIIIURBgUwIIYQQQgghhAgFMiGEEEIIIYQQoqBAJoQQQgghhBBChAKZEEIIIYQQQghRRJJ3wLl9m+XenfvyRvsjhBBCCCGEEEKMEkH7ixMvtrwL3olA9o0QRZ5HjER5TAghhBBCCCHEFBEkQFO+C96JQI4QIUD1R1DfKJMJIYQQQgghhBghQEVGiCDvhHcjkPFnydE7yhkhhBBCCCGEkPeCCO9IR74TgQwoiwkhhBBCCCGEhGXekQX53Sl+QgghhBBCCCHvF+9KTfI1T4QQQgghhBBCiFAgE0IIIYQQQgghCgpkQgghhBBCCCFEKJAJIYQQQgghhBBFqArkwhWKy97HJ2X9pV3iE8nHsr5Y5VJq/dYbBxz+bszyKTJoxr/yoZCvZEGZs3uZ7Lx3VJVLgTJFguxTqFxRqdSgugQHXIfO//zhdPu2WwelXb/fg6wPqeuRt0QBld8Un6aS8EbZ2hXVuWPZdHWPzbbKP9ZQ6zN8/WWQ33X4q7Psun9MYn4US8IKYfF+ixItqvz8R3sZt2qabL99SJVn0lTJHO6b+vNPZMTiieJ384CsPusnbfp0lChRPX/RvDfTy5Ynu/T9b7AsO7ZB3V+4z+u0/EEiRQ4aP9E3hq+06tVB7bvj7hFZcmS9/Ni+mc0+IVEu3syv0fPDcfT7x36p2qiWw7Qj+vjItK0LHLaRZspZb3f0xfrZRAghhJD3n3f2midX+PhElG/z5RC/NZvV9yIVSsijBw+19Y5P7/L5S/L4wSP5EEDnrNe4AbJ11Sbp3uxXefXylVw8fT7IfgXLFZM0Wkd2zrjp4ikXTp2TxMmTONwWJ35cieobTS6cPhdk24d0PcxSNXsZeXj/gc26LSs3qs9v8+eQw7ttB4GyF8wl+7fvVfU/rBAWr2/0GNGl8g/V5YBWVvu271HthyNixIopI5f8p65B50btJUmKZNKi+y8SzddXerfqKmbxdnr12zaWWLE/kpmjp8rt6zcla+5vlQBNm/Fz6dKog2U/vEf+71kjJVO2r2TGqMly5ugp+ThJQon3cXyb9LxdLt7Or9Hz66G1dRDT1uQvVUhK1SivtYUbHf4GwjlJSseDAUbLGWxf7yel0ueX0jUrSNPffxZCCCGEfFiECYG8YckaZU2GQIaVJFfRvLJm4UopWKaow/27Nu4gHwqJkiVWndQl0xeoTmVIAvH7xVcZHG7ThTNEtD0f0vUwy7WLV4II5KsXLsu5E2fku4I5ZfyAkZb1EDxp0n0qi6cOkLBEWLy+9+/ck3zJsom/v7/Uav69U6FV4fsqkjBpIvmpXAM5deSEWhf343hSV7MwHZIdAAAQAElEQVQejuzzjxJLZvB2en+26W4z4LVw8lxNfEZT4uzv3/rJnZu31Xq0j8hjoxJ1ZOfGbU7T83a5eDu/Rs9v47J1QdbVadFA9m7dJZfOXgyyLX7CBNLkt5Yy+s9/pG3f34JsN1rO4PnTZ3Ll/GV5cPe+EEIIIeTDI0zMQV41d5kULFtUucjlKV5ATh89qUSEPdZub65cPmFtqda4tszcsVi23zms3PX+nDAoiHX0s/SfW9zx2vfvLGvPb1fud1O3zLdxvcteIKdM2jBHuQTCDRkWXXvLDciaK5uMXTlNudRuub5fpvstlOJVSwfZz0h69X9prM4NbpTg75kjLHm3dh9E/rCuZLWy8kWWjDZlBIuJGSB+EwWWUeIUSVUaI5f+Z/kOzp86a9nfyPVAPnCOuYrmk1k7lwSU7+Z5ku7LL4LsW75uZVl0aK3af9SySZI0VXKHaborv+UnNikrlzPstxu9bt5k84oN8tV3X9tYybIXyKU+7S1kqKeDZ4+Szdf2KjfXIXNGS7LUQcvGaH02ml+j95vR+my0HhjhzZs3SmS5I0fhPHL+5FmLuANr5q9QnhnZ8+cQs3g7PUfeIEf3HlJtWNwE8SzrilYsKQd37HMpjoG3y8Xb+TV6fvbAzfvL7Fm0waP5Dre31qzBaxeskOP7jzrcbrScCSGEEELChEA+efi4sixgnhjcq1fPW+5wP7i9YTm4c7/L9Nr06SQdBnSR3Ru3S5vqzaR/uz/ktdYpS5sxncP9IZaix4ohras1lfpFasi2tVtUxwlAdA6bP065vLat1VwGdeojOQrlln/mjZGIEd8WH1yQh8wdo1kd7knbms214zaVFbMWS9KUtkLGaHqzRk9Vef2xeMB8u+5NO1nyr7uig/JfFVXr1i1apcpR3wfL44fm3GLPawI5RswYav4rLMkvnr9QnygLDC68fPFSs4hetexv9HpAnNVv00g61WstVbKXVh3kP8b+ZbMPRFbXf/vI/u17pHXVJnJIS/Pnnu2CpGWk/PZv2yMZs33p8FziJ/pYWeWxDzB63bzNlpUblDiGSNaBRRkWueMH3nbyIQwmrJuprHhdm3SUTvXbaOIzngxfMN7p3EhX9dlMfo1cX6P1GRipB94m1Wdp5NzJgEEdeKfgnM4Hfk+VNo2YxdvpOQJlivK8eOatqPs80//k6L7D0lK7JzZe2a3mIGMQKW2GdOIJRvPxLvJrhHLa4NmLZ89l5ZylQbZlzf2Ncr8e1n2QmMFRORNCCCGEhAkXa7Bq3jIpW7uC5C6WTwZ37qc6RPbA7Q2go+QMBHyp+VM9mfj3GBn8ez/L+hWzlzgVFDeuXJdumvjQgWVBp3aL+vL40SNppYk2uN6Bx48eS//JQ5Wo08UqrHcQl6P7Dpcjew6qddvXbQ1yLKPpoeOm5mFHCrhEcAHU82+Nbml/+uSpvNIErKN9jKK7TyfRrMXoPK5dsFIKlisqyT9JqSzLl85esLH+GLkeAJ3qAZpw0q1Qk4aOVxZ9uBTfvHpDrfteE044fucf2ykr09bVm5Q4tA+2Y6T8ILIxdxCiEGnBOwEWJAwgZPoms/rN/kB3daPXzdvs2bJTnmnXLHuBHLJjfcDxvs2fU7as2qTOWeenLq3VdW1Sqq7cD3T5xLxleBaUqFpWs6jNC5K2q/psJr9Grq/R+gyM1ANv81Hcj9R9lCDxx7Jg/2ptsGCzGhhQ2+KY87AIifTsgZW0SMUS8k/XAWqASie2NrCBe+H65WvyW4NfJHKUKNKiR1sZqg1ElMtcxFL23s5HSOfXCPAsKl2jvKxbvDrI3Hy06b/+3V3GaPX59o1baoqCEZyVMyGEEEJImHnNE9ysS1Yvp6wVjuaYGeWbvN+pjvgSB654r1+9dvib1Zo4d0aGrJlk75ZdNh1QP03EAGsr5bmTZ5SQaNO7oxQqX8xpsCuj6YUGukCGGE6fJYPs3rJDWTPTa2I5ibZOtxyZBYLv5KFjlu83r15XnwkSJ7Ssg6sthJq1OHQUjMdI+e3ftldZwWHhghjsN2mI/NC+qWUf1DF4LACj183boFO+c+N2JSIBOvYQivZ5zq5ZlTctX2cRxwBiEq7uzuaLu6rP3s6vmfpspB6EFLj34VFhPa/UqqqFenoAIhSRlmHxxwCfNREjRlDW/9bVmmj1Yb2sXbhSujRqr7wh4H7tKUbzERL5NUruonlV2Thyr67dvL5EjRZNpg6fKEZxVc6EEEIIIWHGgnzi4DFZPmuxbLOyOHlC7Hhx1ectE8FjYJVxRszYseReoJjSgYUM0aRjWVlQbl27KU3L1ZcGvzSWHiP7SfSY0eXs8dPSrWknm+BaRtMLDdABhhUmcfLEAa6z3QfJJ+k+k/RZMyrRfGCHZ0HC4JqN/Om88Q/oWevzYjGggc7/3Vt3bH5n/x0YKb9j+w8r62zGbJnl4b37ylr8Tb6AgROs2+e32/Jbo9ctJICbdfu/Oqu54ohe7f/6tU39h+UM2zC/vGilUja/jRwlspw/4XjAwlV99nZ+zdRnd/UgJHh476EaLEFdKvpZwBxv/RVa9sHTQiM9HQTig6v6vdt3pX2tFkHm6T66/1BdV1w/HXgAYL/Un5t3dTaaj5DKrxngTYR2CV4l1mCee6NOLVQ0bdQhLIi0DzB9IVp0X9UOWOOunAkhhBBCwoxABr/WbyPB5d7tAFH1sWaVQifICK9fO+8koWMaJ14cm3WwSqIz9vCebQdxz+adaoGwyZLza/ltcA/pM36QmsfpSXqhAazImb/Lqs7phGbtO7hzn1SoX1VZGp0FyAku6KSiA47OqzWOgowZKT9Yuw7vPqgsmG+0tJfNXChla1VUoh9iHwMx1hi5biEBBHLEiF2VeP9OsyRjrq+1pRiCGS6lmHc5aci4IL9/oglRR7iqz8Cb+Q3r9RkW89R2c2X1ubOeeER4Oz0AMTd41kjx1QRd/cLV1QCDPRfPXlCRmq3R55W/8cCUazQfIZFfM2DgLG+JgjLt3//U/WANAgdigOePMf21b/1ttsF1H9NPSn6R37LOSDkTQgghhIQZF2tvsWvTdiW4ytSuEGSbJ5aqw5qVBkFgYI3QyVUsn/o8tOuAw9+gI7d70w5ZNGWeCq4EIRKc9IwAoeKrCZPgcuH0ecmjdUgREAhCEwIZLtYfJ0kUoh3iY9rxMnydyWZdxsD5wtYYLT/MQ4ZA/q5QbuW2vFkTo9Wb1FaiWw/QZY+r6xYSYCoBBiQQKfjrPN/KFgcu5dvX+Slhj+uCV0NZL5hrHBy8kd+Qqs/ewk+zOkLQffpFWss6uJYj73jfrT0fxYktFb6vKvlLF34n6WEOLaYApPg0lTQpU09ZSh2xc/02FTDL2iX+y2+/Ul4ReCeyWYzmw9v5NUvpmuVVu+1orv25E6elQZEaNkvftj3VtqFdB0hbzUKsY7ScCSGEEELClAXZFbE1K1WMWAECULnPvfRVAbnAo/uP5MG9AMsbAgtNHTZRardoINF8fWXzivXiGyO6CnCzZNp8NX/PDEireOVSMnj2SPU/rDgte7SVY/uP2HQQ0SEsW7uirF24Sr37NknKZFKzWT0V1Mba8mE0PbPARb1Kw5qqcwpX2dfaMSG+zLoQQgTHjhvbErkYIg7zZWHdxXuSdYxeD6NMHDRGRiyZKFUb1ZKl0xdKtrzZpWS1ckH2M1p+EMH1WjVUEWpRJ7as3CgT185UFlqISx2j1y2kwHlV1Cz0cA3F//YM7zFIvUJpxOIJMnf8DLl36656/VWe4vll6YyFau6+GYzm1+j1Dan6bITcxfJrwjyafJ4p4FVReIUUPBHgeo6AbGD+xNlSp+UP0nfSYBnRa4gkSZFMzVudM26Gw3f4YqCgy7BeKrDZ+sWrg2z3dnqdBnWTfCULyvCef0v6rJnUooO53bqQmzNuunpv8JA5o2RMv39VkC4Eort87pIKcBhS5eLt/Bo9P52ydSqpeeto3+x58uiJei+yNT6BgzyYNqAHoTNTzoQQQggh4UYgt/qjvZSvV8Vmnf6O4PEDR8mQzm9d7AZ26qMiLlf6obqavwY31Z1aZ91RJ8sdiBjcomJDadallbJAPH/2TL3DdkCH3jaCAsLS3/+NNO/WRs2NQ9Tp9UvWyD/dBniUnlkWTp6j3Id/6tpaHR/ul3mTfm16nqAugnGeOrAEfqMJVutIw2auhxF2bPBTr7Jq2LG5tO37m3atjmrpjJRmnVvZ7Ge0/CCQI/pE1KzHAfMW0VmGqMPvrV1SjV63kAKW7RrN6iqBYB1tWufMsVNSN39lld+OA7uJryakr126Kju0+uxof3cYza/R6xtS9dkInf/5QwkyHUQzBpOGjNXagD/V/7j3G5eqqwmkrvLH6P7y5PETmT5iksfX19vpZfrmK/VpX8/BT+V/sARtQ/1oVKKOtPmzk3T7NyBvuzdvl/7te6m53dZ4s1y8nV+j5wfgOYHXWFmv8xSj5UwIIYQQEsHAughW6/T/I1p96otP4BIpcImiLZG1JW6+ZF/7Wc+tJOR9B1ba7iP7ejRIQQgJfao3qSMdBnSRbLH/5/QNCIQQQgh5d8DLdcPl3Tm0fxFoChYCvKvxVeDyOnDxt1reWH3qFjLr/8VqnYVwY0EmJDyy4uRmJZCLpc0thJCwT84ieeWvKf+EaHR1QgghhIRd2AMgJARYM3+F7A18ndS7mMtMCPEOe7bslGo5yli+03pMCCGEfFhQIBMSAuAVMnyNDCHhD7w7+eLp80IIIYSQD5P37jVPhBBCCCGEEEKIJ1AgE0IIIYQQQgghQoFMCCGEEEIIIYQowpxA7jKsl/SfPFSCQ5z4cWXL9f2SNfc3EhwKVyguex+flPWXdolPJB/L+mKVS6n1W28ccPi7McunyKAZ/8qHQr6SBWXO7mWy895RVS4FyhQJsk+hckWlUoPq4i0q1q8m0/0Wyvbbh2T1WT9V3p9+kVY+dMyU8/tQT/MUz6/q3Nrz2yVixKDNGfKI7friDKP7hSTeuB71f2ks2+8cNry/t+9L4j3yliig6mKKT1MJIYQQQt4dYUogQ+CUrV1JRvYOnkC+d/uuzBw9Rdr07ijewMcnonybL4fle5EKJeTRg4dO9798/pJcvXBFPgQwcNBr3AA5feSk/FCsptTKU1F2bdweZL+C5YppHfFq4g3a9Okkvw/tKUf3HpLfG7aTsf3/lY/ixJYvs2eRDx0z5fw+1NO8JQqqz7gJ4knGbzIH2d6hXisplT6/jP5zmMt0jO4XkoTG9fDmfUkIIYQQ8j4QpqJY1/n5BzmwY6+cOnJCgsuccdPl+9YN5Zu838nOjdskOGxYskZZk/3WbBbfGL6Sq2heWbNwpRQsU9Th/l0bd5APhUTJEkuMWDFlyfQFcmD7XglpMnz9pdRuUV+J4mHdB1nWTxv+n8T8KJYQ47wP9TR3sXyydfUmyZ4/p7K42dfB29dvqs/7d++5TMfofiHJh9RuEEIIIYSEVcKMBTlGF7hI5gAAEABJREFUzBhSrFJJWT5rsdN9IkSIINUa15aZOxYrN0K41v45YZAkTp4kyL6XzlyQI3sOKlfc4LJq7jIpWLaoRPTxkTzFC8jpoyc1S8/lIPtZu2i6cpU0mo/P0n9ucVlu37+zciPdduugTN0yXyJFfju2kb1ATpm0YY5yN4Y7OCy68T6OH+S4WXNlk7Erp8mmq3uUCzpclItXLR1kPyPpwZUT57bkyHr1/e+ZIyx5t3axRv6wrmS1svJFlow2ZRQr9kdiljK1Ksgbf3+ZPGRckG32Vn2j5WKknH/q2lqVW/WmdWXFyc0qzVHLJknqtGnEk/IzetzkaVJIz9H9VDmjLLEPvsdP9LFNWmbK2Wg9NVoPcOxcRfPJrJ1LAs5/8zxJ9+UXEtJ8nul/kjhFUnV/YmANAjksYfT+NXo9ytSqKIsPr1PXY+TS/6Rqo1pOXXAzffuVOo6z62GmvhhtN7xdLthv8OxRsvnaXvG7eUCGzBktyVInD5Ke0fMzmp6784sdN7aaTlKnZYMgv52xbZEMnD7co+OWr1tZFh1aq64N2pakqZILIYQQQt49YUYgY75wtOi+snfLLqf7wLW2w4AusnvjdmlTvZn0b/eHvNbEUtqM6Rzuv3vzTslROLcSpMHh5OHjcv/OPcmWJ7tyr149b7nD/eCiieXgzv0u0zObjxbdf5HosWJI62pNpX6RGrJt7RZLntC5HTZ/nBKHbWs1l0Gd+kiOQrnln3ljbOZkYl72kLlj5IFmIWtbs7l23KayQhuMSJrSthNmNL1Zo6eqvP5YvJb63r1pJ0v+YWnXKf9VUbVu3aJVqhz1fbA8fvhIzJIx25dy4fR5zdJ33+V+RvNhjatyBrCUl6lZXhqXrCPltHy9fvVahs4bazM/3dvHTZoqhbzSjvNPtwHSrFx96d2qq3yWIZ0MnTvaJg0z5WyknprJB0RD/TaNpFO91lIle2nx1+ryH2P/kpBGd6/eptU3P82KnDbj/xwOloU27uqVkeuBtqfHqL5yaOc+aa21Gfu27paWPds53NdHG8jrNKib8qro2qSjcj+3vx5G64vRdsMTXJVL6s8/kQnrZkrCpIlUHjrVb6MNzsST4QvG29xvRs/PaHpGzg9tD9q4IhVL2uyf8rPUatBmxewlpo+Lwaiu//aR/dv3SOuqTbTrvF9+dnJ9CSGEEBKyhBkX60zfZpFXL1/J6WOnHG5PmiqZ1Pypnkz8e4wM/r2fZT06I846OMf2HVaj/Oi4nD95VoLDqnnLpGztCsqlc3DnflJOG+2358r5AKvyi2fPnabjST5uXLku3Zq8nU+Nubc6cDd+/OiRtNI6Vc+fPlPrHj96rAKdodOli1VYMWClH913uLKsg+3rtgY5ltH0IJyw+EQKqEJ3bt625N8a3dL+9MlTefXipcN9zBA/YQJDaRjNhzWuyhmgc9y/fS85F1iXIFYXHlgthcsXt3SKvX3cHeu3qsWaOzduKYtZWk0oQ9wAM+VspJ6ayQcE8wBNQOtTIyYNHa88Ij5OklBuXr0hIQUsxmePn5Zrl67KllWbpFmX1pJHW4fBm7CEu3pl5Hp836ahXDh1TgmsN2/eyNZVGyVV2jQqYKA9aEf+/rWv7Njgp777xoguXYf3trkeRuuL0XbDE1yVy0/atcR5NSlV1zIYdnj3AeVJUaJqWVk8dZ6p8zOantHzWz5zkfKoSJIymaUs4QH19PFT2bB0renjfq8NMOH6dv6xXcD11QZ8IK4dBTwkhBBCSMgSZizI6Lxh/p//69cOt2MuMTriS6bOD7INljxH3L11JyDtxAkluMCNs2T1ckocXTp7UTzFk3ys1sS5MzJkzaSs7rqIAX6aWACwtuqcO3lGdcARuKxQ+WJOLW1G0wtN0IF0hyf5cFXO+nEP7Xpr5bsYaMlOlzl9iB0XdaXyjzVk8sY5su7CDuV+OWLxf2pbvITxJaQwkw+Uy8lDxyzfb169rj4TeOG+cwYshxm089gaeE4QLwjOF9bcrIG7emUEWPQxKGFd950JVeyzb9tuy3dMNwGeXA+j7YYnuCqX7AVzyqbl62w8RSDuz586K198lcH0+RlNz+j5rV+yWt0b8CjSKaoNViBexTNt0MHsceECj+tpfX0xCEIIIYSQd0+YEchRo0WVl89fON0eO15c9XkrMJiOEZ4/C+jcR/WNJsHlxMFjan70tOETJTh4ko/rl6853RYzdiy5d8c2sBAsfbDGx4rzdi7hrWs3pWm5+vLs6VPpMbKfLDu+UebuWR4k8rPR9EILWKrjJ0rgdj9P8uGqnAE64vi9NY/uP1RW7ZA6boO2TaTTwK6ybtFqaVmpoVT7rox0qPuz2qZb70MCM/l4qVnIrMvljX9AJ996Pqm3QSwADB7s2rRdomhtR+SoUTRLu5+KNo+pGmEJd/XKHcgn3KQf2E0reOAkoBiuxwurtvR14KCjJ9fDaLvhCc7KBbEeMA8a86MxIGS94E0HCAxo5vzMpGfk/MCTR09k47J1UrRSgECGtRfW7OWzFpk+Lq4vBnz0AV0d+++EEEIIeTeEGRfr+5r1x5UAu3f7rTUYliIjfBQ3TuBvje3vjl/rt5Hg4kk+Xr/2d7oNAi1OvDg26+ByiM7ww3sPbNbv2bxTLei4Zcn5tfw2uIf0GT9IzTv0JL3Q4PDug+q1NAiU42oesif5cFXOAAMtEF/WFqI4CeIq0R5Sxy1Vo5wsmjpfRe3WSZ4mpYQ0Yb0e6JZiR0GtsufPYePmCox4HZjZzwzu6pU7MKcbYukjrc5bo7dvIY2RdsMTnJULvIgwfWPlnKUyyUEwvifaQI2Z8zObnrvz01kxe7H8NXWYmjYDV/eH9x8o12iz+dCvL2IcWONJEENCCCGEBJ8wY0E+e+KM6iDEjue40wdLEToSZWpXCLLNmWUkxScp1W8wtyus4Ek+XHF4z0FLgDOdXMXyqc9Duw44/A06brs37ZBFU+ap4DHoWAYnPSNAcPlqAiu4LJo6T51vbQcRZK1f8xRS+chZOI/lf0QKhmg8fuBIiB0X6dgPpOQrWdDp/t4q55AqP7yvusL3VSV/6cLiKbhPEHwPLsd1C1SxLA2L11bTFPI4cLO+fzvA2uqsfTG737sG82uzF8xlsw4DAcHFTH1x1W54m+3r/JRbOQLyndOeDdYL5gabPT9P0nPHphUbVECzohVLapbkkrJm/gplvfckH4iXkeHrTDa/dfRebx1v3EeEEEIIcUyYsSDDAgDwnltHc68QRGbqsIlSu0UDiebrK5tXrFfBZxDEZMm0+bJp+fogv8mYLbOcPHRcjeyHNOhQx4gV0NGEy2e0l77KsgAe3X8kD+7d9zgfrkBaxTXrxeDZI9X/cPdt2aOtHNt/RLav97Psh45U2doVZe3CVXLt4hUVXKZms3qybe1mm3nfRtMzC1zUqzSsqTp1eFct3D4xcIHBAjMc3LFPpo+YJD+0a6rODSIJnwiUhXcxz5swM8TyAfHV/q/OaiAH7vvNu7ZR19M6qrm3j4t7oUTVMrJY6/RfuXBJilcpI0UqlXS6v7tyNlpPQ6oeQLh0GdZLzRlev3i1eELWXN+qa4BASagP1uz126Xcr+3BeriBt+rVQRb8N1uVC0Sn/bx/o/t5C6PXY+KgMTJ6+WQVjXrhpLmSOftX8p3VYI2nuKsvRtsNbzO8xyD1irERiyfI3PEz5N6tu+q1R3mK55elMxaqmBBmzs9oembAlAtEAa/VvL4kSPyx9Gvb0+N84PqOWDJRvbpr6fSFki1vdilZrZzTY3vjPiKEEEKIY8KMQEYEXETkhXXMWXCSgZ36yKWzF6TSD9VVFGm4r+3UOuvo5NkTOUpkZWUa13+EvAta/dFeyterYrNOf0fw+IGjZEjn/pb1ZvLhDkREbVGxoTTr0kr6TRqihNtmzbIxoENvmw4ionj7+7+R5t3aqHfZwi14/ZI16vVBnqRnloWT50j6rBnV+4RxfESEzpv0a48GL9ARPXPslFT5sYaUql5OReLdt22P7NeWkMzH0ydPZNCvf2pCsZ3qEOPdu71adrGZf+vt4w7s9KdmMY0sY1ZM0ep0FNmzZYeKrOvsfbnuytloPQ2peuANIC4g4BwNJkEstO37m/wvc3ol5nUwkNG5UTv5qUsbKVenkiqXAim/DWKdN7qftzB6PeB50rVxB2n8a0sVGGqfJuT/7fm3dBzYNcjcZDO4qy9G2w1vg/u7bv7Kqv51HNhNfH2jqWjlmGduHU3a6PkZTc8sy2YultI1K8jtG7dk58btHucDEcfxqryGHZur+nvi4FHt+o+UZp1bCSGEEELeLREMrItgtU7/P6LVp774BC6RApco2hJZW+LmS/a1330DnThE68VrMYqlzW0TZMYTCpUrKr3HDZTi6fIy2AkJNhAQ1ZvUkTxJsgohYQG8e7qetuRPnk0IIYQQQt53EINow+XdmGMGywXmNUEwvgpcXgcu/lbLG6tPPdCM9f9itc5CmJmDDODSiDlxcPcLLvVaN5LJ/4ynOCaEhHt8Y/jKL3/+KrmK5lOvBILnRN1WP8qUoeOEEEIIIYR4jzDjYg0Q4KRL4w6SJt2nEhzwyowtKzfI5KHjhRBCwjtwI079eRopWb2sCkZ35fwlmThotPw3hAKZEEIIIcSbhCkXa0IIIYQQQgghxJ4P0sWaEEIIIYQQQggJLSiQCSGEEEIIIYQQoUAmhBBCCCGEEEIUFMiEEEIIIYQQQohQIBNCCCGEEEIIIQoKZEIIIYQQQgghRCiQCSGEEEIIIYQQBQUyIYQQQgghhBAiFMiEEEIIIYQQQoiCApkQQgghhBBCCBEKZEIIIYQQQgghREGBTAghhBBCCCGECAUyIYQQQgghhBCioEAmhBBCCCGEEEKEApkQQgghhBBCCFFQIBNCCCGEEEIIIUKBTAghhBBCCCGEKCiQCSGEEEIIIYQQoUAmhBBCCCGEEEIUFMiEEEIIIYQQQohQIBNCCCGEEEIIIQoKZEIIIYQQQgghRMK5QM5booDsfXxSUnyaSoLDmOVTZNCMf8VbeDO9QuWKSqUG1eVdE1rHdcX6S7uk8z9/ON2+7dZBadfvd/V/9SZ1VN1wtESPGd3ym9Vn/dS63MXy26S1/c5hadOno5jFaHrrL+5U++1+cEzWnNum6kuWnNmCpLf06HrLee+4e0Tm71sprXt3kFixP/LouEbTM1p+OhXrV5Ppfgtl++1D6lyQn0+/SKu2Fa5QXP0O188nko/lN8Uql1Lrt944YJNW9gI5ZeyKqbLxym61TNowR+r/0jjIMWPEjKHOfcmR9eq4yEuzzq0s59djVF+nedAXHMsTXOXXKL4xfFU9aNmjrdt952l5G7lkos26+Ik+Vnlo2KGZhAfM5FcnT/H8Ko9rz2+XiBGNPa74XAg5wuJz4UME7SHadm+BumndLgZ3P0IICe9EEiKXz1+Sxw8eibfwZnoFyxWTNJ9/InPGTZd3SWgcN0mGfDUAABAASURBVOZHsaRe6x8lX6lCkjBpYrlz45bMHT9DJg8dr7ZfOHVOEidP4vC3ceLHlai+0eTC6XPq++aVG+RW7Rbq/77/DZZdG7fJrDHT1PdnT58H+X3lH6rL5hXrxVsYSW/Pll0yachYLa+JpETVMjJmxRT5/Ye2smzmIpv9Du8+IKP6/CORo0aRr3N9K7VbNJCs2me9AlXE39/f9HGNpGem/Nr06aSlUV8W/Ddbxvb/VxIk/lgKlysuX2bPIqePvu1E+fhElG/z5RC/NZvV9yIVSsijBw+19W+bIXTA/5o6TDYsXSt9f+mpfpPh6y+lQr0qMn7ASMt+UaJFldHLJ0vKz1LLxL/HyBntOMlSp5RqjWur9Pdu3SXTR0yWjcvWWX7TZ/wg2bdtt8wYOdmy7uSh42IWo/l1x9PHT2Xq8IlS9+cfZNxfI1VZvM94kt+8JQqqz7gJ4knGbzLLge175V3B50LYOS4JWTrUayVRo0WR8nWrSMOOPwV7P0IICe9QIGt0bdxBvIm30/sQSJwiqYxeNlmunL8ow7oNlMvnLsknX3wmP/dsLxEiRFRCEuL3i68yOP59oHCGiAaXzlxQi+LNGy3dy7J63nKHvz1/8qyyVH2cJKHcvHpDgovR9G5evS7rF69W/8/WxOfQeWPk18HdNXG4Rp48emLZ787NOxaht2b+CokcJbJU/rGGJhwzycGd+00f10h6RssP4hViEUJxWPdBlvXThv+nBjys2bBkjbImQ8DCmpiraF5Zs3ClFCxT1LJPvVYN5eCOfdK6ahPtsG/UuoWT5waxWtdr9aN8kSWj/Fi8luzetMOyfs7YaRItuq/6/8ieg2rR6TV2gFy94LweGMFMfo0w/d9JKs9VG9XSROMIed8xm9/cxfLJ1tWbJHv+nMoy/C4FMp8L5EPh9vWb6vP+3Xte2Y8QQsI7oe5inTxNCuk5ul+Am+Sdw8qVDt/hPmhP+bqVZdGhtWq/UcsmSdJUyW22w6UObj/t+3dW7pzjVk1TbpxIE7/7PNP/bPa3dhVy5vqmuzLlKppPZu1cotx4p26eJ+m+/CLIvkbSA1lzZZOxK6fJpqt7ZMv1/cpVs3jV0jb74JhIp2S1skoIWKdt7w77WfrP1foCZYqovCO/6jy3zJdIkSOZKmczx4V7Ktxf4WaK8u41boDE+zh+kPwaOb/e2m8P7NgrTUp/r6yHp46ckJVzlkrbWs2l8W8tlHslxG+iQCEMQY00Ry79z/IdnD91VswCa+OF0+elvGal9AaepAfL7fR/A0RWnuIFXO67P1AkJEicMNjHdZWeEcrUqiBvtHOfPGRckG32FsJVc5dJwbJFJaKPj8ojrK0QrNagPmJwRBfHOtYDBgAWDAhpa3EMHj96LLdv3JKQwkx+Ae6ZsrUrKnHniAf37mvWuGlSq/n3ygPCGxhpXwDuy8GzR8nma3vF7+YBGTJntGaFT+5wP3f3r9Hjmskv2mvc16g3aBuclSGfC+/ncyFn4TzqXBxNPbHnp66tVblVb1pXVpzcrI6NupA6bZog+7o7v+UnNkmL7r84PZb99tC4j3QyffuV+r2r+mf0/AghhLwl1AVy0lQp5NWr1/JPtwHSrFx96d2qq3yWIZ0MnTvaZj881Lr+20frzO9R1qVDmqXr557tHKYZLXo06dWys2T+Lqv81KW1dPq+tTzQRjwbtG1is1+p9PnVYm2FcwQeXvXbNJJO9VpLleyllZj5Y+xfQfYzkh5cgYfMHaPOp23N5tKmelNZMWuxJE1p+8Aq/1VRlda6Ravk5OHjlrSxPH7o2E0PD+3osWJI62pNpX6RGrJt7RbN+hpBbTNazkaPi07SsPnjlCiAiB3UqY/kKJRb/tGsoM7mCjo7v2/yfidpM6aT3j93VcKoWJXSMmf3MtWB+E677hG0v6Spkmni95yadwoRCUvyi+cv1CfSgAX55YuXcu3iVfEEuHLDjdfoPMeQSO/EwWPq01EnxxpYiMHZY6e8clxX6bkjY7YvlSi/f/e+231Rn+7fuSfZ8mRX7tWOLLlH9x2W/KULSanq5ZwKKLjboj4c0ATyu8ZMfkGiZIml+8i+0uS3lk73maSJbdRpCL3gYrR9Sf35JzJh3Uzl3t+1SUfpVL+NJhLiyfAF423miVvjqn0xelwz+dXdq7et2Sx+mhU5bcb/BZliwefC+/tcuHbpqqT6LI0a0Ji7Z7ny3IgdL444I0asmFKmZnlpXLKOlNPO97WWr6HzxtrUZyPnt3/bHnWfOwIDB7insQ8IzfvIRxto7DSom/JewbHRLtrXP0/OjxBCSBhwsd6xfqtarMHcU4ygptUe1HgYg++1jggsiJ1/bKdEFNzu0PhjNNaeeRNmqs5Iy+5tZcuqjbJ93VblUgrrlTVwGwUvnj13eY54cA7QHqSwaoJJQ8fLnxMGBXFlNZIeRnMh8kb3HW5x/8T52aNb1p4+eSqvNOGnp+2KG1euS7cmbwMyHd17yPK/0XI2elx0Vh4/eiSttE7p86fP1DpY7/pPHqo6rfo8UyPnl0ezDMH9Fh0tdF7/GN1f+rf/Q47tPyJNf/9Zudd+FDeOxX06iWZVQkdn7YKVUrBcUUn+SUplWb509kKQOblGgRtv826/SA7NarFl5QYJLp6kp4sudHSswTxclEGkSJGVGzSsb/8NHiPnTp716Lhm0nNH/IQJDNVNnVXzlmkW1QrKdXZw535Szk4kDezUW1J8MkJ19LoM6yUHdu5TngTzJ85SAyAgQaB1687N25bfwU0cC3j18pUaPAkJzObXCGhDFk2Zq9zGZ4+dpjr2nmK0fYFAxP3dpFRdS73D3HRYEktULSuLp84L8htX7YvR45rJLyzGZ4+fVkJpy6pN0kw7Z7QVs0ZPtezD58L7+1w4ow3Y1S1QRVmBy9apJHVa/qCJy7aybuFKbSBwpuzcuM3G0wQis3/7XpZ2DGJ/4YHVUrh8cVkxe4nh88NgC547SA/po35c1AbFUBaZvsmsfqN73YTmfQSB+/evfWXHBj/13TdGdOk6vLdN/fPk/AghhIQBCzI6GZj/OHnjHFl3YYdy5RqxOMBtNl7Ct25PsKrhQWH9QNyqdXIc8SgwEMojTXDpo9tPtIdg9BjRxRNwzJOHjlm+Y+4o8MQl9dzJM6qj1KZ3RylUvpjToFOesFoTH84wWs5GyZA1k+zdssvSyQB+WicWOBt9d3Z+n/zvUzl+4Kj6v1KDarJizhKZOWqKmm/4e2DHF+gCGWI4fZYMsnvLDvW79JpYTqKtO++BwNOBZROCG8d3BlyD4U6oL+jIBCc9e+zdinVyFsmrXO02XN4lwxeOl6XTF8ggrWPk6XHNpBec83YE3GVLatZhdGIvnb0YZDs63jVyaVagUvVkhlYHYDH69e/uMn71dIsAdnTcX/78VeUJy+9De0pIYia/EE9ZYqSVmrkruNxvwqDRyjJVvEoZCQ5G25fsBXPKpuXrbCzh6FRjioKzef6u2hez7Zq7/MKSlkFrR7YGtikQEfdu3w3iZs3ngnvC63NBB23FkC5/SYl0eZXVNYJ2zojXANd2a3A9Du16a6W/GOjpkS5zelPnt3/bXuXhkEoT5mjj+00aIj+0b2rZB+eDdhaE5n2E/CLooI4eM8K6/nlyfoQQQsKAQIZ7W6eBXWXdotXSslJDqfZdGelQ92e1zSdSgIEbD3F0mO7eumPzW/vvOnpnCXMF9f9hWfTUpQiWK1ilLOn7B6RpPW/IKLeu3ZSm5erLs6dPpcfIfrLs+EblPoYIuMHl+uVrTrcZKWczxIwdS+7dsQ3UgZF4lFOsOB+ZOr/oWifk4f2A+ZuYc3j68AnLNgQFeRD4cEenFvNLEydPrCzIh3cdUC6V6bNmVKJZj2DtKYjMCrdORCV2BKyt+quHsGBuWHDSsyd23Njq864mBKyBO1+DIjWkWdn6slaznsCSAhdkT49rNj1XwIobP1ECw/vDjXz5rMUybfhEp/v4v36trFoDNetc1W9LS/dmv6rgWPo56nOM4yaIa/nN5KHjVJ70IDIhhdn8GgWdWwweNGjb2OJuaQ3KxBn+/m/FoZH2RR/owXxSCCLrBa+qgnB1hKv2xWy75i6/mKOOdn/Xpu0qYjkiru9Y76eioOtB2PhcMEZ4fS7YE0kbIEMaOAbK2D4iOISl9fUAj7TnCrw+zJzfsf2H5ZlmKc+YLbNky5tdWYu/yfedqm9Yt88vQJSG9n2E+mftKfM6sI3Q65+n50cIISQMuFiXqlFOFk2dr6LC6iRPk9JmH3Ri0OnBHCNr7IODhBf2bN6pFjzAsuT8Wn4b3EO9ggbzuYLD69fO3YuNlLMZ0PGIYzcfDKPteDg/vPdAzJwf3PZixAqwxt7QOg96wC0AV+BYsd9GB4YVGW7YONYJzXpzcOc+qVC/qhppX6zlLzigM37x7AUVAMoRZ46cVCJM55mVFcKT9OzR5x6fOHjUZv0DrTwRgAts10TCtC3zpWXPdrJq/nKHbpvujms2PVcc3n1QWash7o3Oy/21fhsxA9yr0YlPne5T9R0i9drFK5o16K1FCtZoLCHlWq3jSX6NMm7ASJmxbZF6zZke3VwHFq8IdnM44Sqvtj2zrYfu2heIbczBhOv6JAfBxmBVdYSr9sXIcc3kV7cUOwpqlT1/DhXIj88FY4TX54IOxCEC3SGwGu6BZTMWSe28lWxckwFiFmDwBOJWJ442iGY9FcPI+cHlH/c5rMUYTFk2c6GUrVVRDcpiMBYDfCCs3EfO8OT8jHrHmPGiIYSQ8EioW5DxQLtnZzHLV7JgkP2O7TusLHjWZAycDxRewQMMUXgXTZmngmjggWgPHui+Llx5jWK0nI0e9/Ceg5I19zcWaw7IVSyf+jykWXbNcO74GYs4nDthpuq0IXIpxHHrXh1tygUBkvJo1lEEc0JHBgIZLtYfJ0kULBdrnXnjZ0qF76s6tGrB0gBhqS/2HTSz6VkD6wQisMJKvmnpOqf7oc7A3RD1paKWbnCPazQ9ZyyaOk9dn9otGwTZ5slrjxBV1x5EIYYV8b5V/cVc6yy5smkd1kzyLjGb34/ixFbXIX/pwuIOWNc3LV8fJGgUQGTv5KlT2NwLKT9NrT4duaoDV+3L9nV+qsOP++nciTM2C+ZIBgcj7Rpwll+IlRyFc6v5oJiDqi8Ni9dW93weKzdrPheCR1h+LuCZMG/fSpm4dqZ8nukLGdChtxT5JIcKtOas7UXkax1EeIb4PX7giOnzwzxkCOTvCuVWLvt4L3z1JrXV4IseoAuEhfvIFWbP7/7tAOu6q2BoZvYjhJDwSqhbkPHwKVG1jCzWHgJXLlxSc9KKVCoZZL+Jg8bIiCUT1fszl05fqFyfSlbzzC0UoGHXrZbofEd76asi44JH9x+p15GERHroKGM0fO3CVcoKliRlMqnZrJ5sW7vZoRslOpFVGtZUnWzMyYUbFayoZoNRGS1no8edOmyiFNdG9AfPHqk2DdZFAAAQAElEQVT+hxtbyx5tVWAtWCXNgDlS/acM1cqvpxo5/7NND+k+4k8V6XPl7KWqA6ePWEMEw3pneV9voNUQViRrF2sE7vqfPvcsQkAUbLyDF6DsnbmsLpw8R5p3axNkvqunuEoPoh7WM3R+cG1gGe/SqIMS4q5A8C0EcKnXuqFyp9aDVxk9rpH0jJYfXrU0fcQk+aFdU1UHIGrwicA4S6YvUIGRzNBjVD959eqVOsbNKwHeBDWa1lMDB8tmLrLsN2HQKClQprAMXzBOaxtGq2v/yf8+U8cOSSuy2fzi2iLYGDr09lZSR+DdwJhvjcjuCEKkM/+/2ar8EV0Y7V/seLGlfpvGas42AlPpGG1fhvcYpF51M2LxBBX5/N6tu+r1SHiP9tIZC5X7sxnMtmuu8ps117fqfl6uXe+DdpHK9/rtsnkNGp8L7+9zIXbcOLJNq9vta7WwBAtzBQZP2v/VWdUdeFU079omyPvbjZ4fRDDe133xzHmVxpaVG5VQh9cIxKVOWLmPnGH2/HB/wd28Va8OskBrc3B98WywD6RndD9CCAmvhLpAHtjpT81iEFnGrJiideajyJ4tO1SER3vXOkRq7N60kzTs2Fza9v1NuaGOHzhSmnVuJZ7Q6o/2Qd4Xi8iOYPzAUTKkc38xg9H0IPAwZxDiBe9ehPvX+iVr1Gs2HAGhA7cuvOcR+8MimDfp1/Lw/gMxg9FyNnpcRMJsUbGhNOvSSgUxQYdk84oNapTf7IMcr7k4c/SU/D6kp/z2wy8qsqZ1dM1+7d4GXdJFMI6vg5H/b7SOsXXk2NxF80mHAV0s37/Nn1MtIFeizEHeq6sDMb52wQr1qilv4Co9vO/yqxxZVcAXvLKoUck6Qd7r6wxEOcW1K1Orour4mDmukfTMlF+/tj1VxNkqP9ZQ84ThMr9P62BaW1qMAldARLbG63MQzRvzjZHOyN5DVTRjnaePn8oPRWup1ydVa1JHdXRvXbshM0ZNlpG9hkpI4s382oP5jXu27JIG7ZrYCGQMYvxU/gdp1PEn6fR3N3ny8LHqNA/tOsDGLd5o+6IiBOevrO7fjgO7ia9vNFW+mOdrxDPCHrPtmqv8ovMOwQXrsj0YZED7j8EbiBo+F97f5wKurR6h2QhPnzyRQb/+qQnedir+At6d3atlF5t5yUbPD/dyRJ+IliBxEH8YzMDvrd2Lw8p95Ayz54fBgM6N2slPXdpIuTqV1PUtkPLbIF4GRvcjhJDwSgQD6yJYrdP/j2j1qS8+gUukwCWKtsB8FTdfsq/9vD1fj7xfYKR81NJJcvncRSWGEI0Uo9EIvqW/YoSQD4Fc2uAE3suKyNeedLLDGx9afon3gWCvrg2U5UmSVQghhLy/wIt0w+XdObR/MSIHF0q4Db4KXF4HLv5WyxurT32E0/p/sVpnIdQtyIQAiODaeStKww4/yV9T/1Gj57AiwbW2xOd53bodE/K+AGsxXg31ofCh5ZcQQgghYRsKZBJmgKvxXx16yYCOvSVewgQSNVoUFUjE/tUdhBBCCCGEEBIS0MWaEEIIIYQQQkiY5l25WIf6a54IIYQQQgghhJCwAAUyIYQQQgghhBAiFMiEEEIIIYQQQogiVAXy+ku7pPM/fzjdvu3WQWnX7/cg68csn+L0PY3BIW+JArL38UlJ8WkqCS/U/flHdc76sv7iThm/errkK1lQwhvZC+SUsSumysYru9UyacMcqf9LY5t98H37ncPiLVCXrMsvuPsRQgghhBBCwi+hKpAvnDoniZMncbgtTvy4EtU3mlw4fS7ItsvnL8nVC1eEvKV7007yc+VG8vdvfVW5/T1rpBSrUlrCC4XKFZURiyfKwwcPpe8vPeWv9r3kyJ6DUqFeFQlJOtRrJaXS55fRfw7zyn6EEEIIIYSQ8EuovuYJ4veLrzI43KYLZ4hoe7o27iDElh0b/OTK+cvq/7ULV8mSo+ukZtO6smLWYgkP1GvVUA7u2CetqzaRN28CAsktnDxXoseMLiHJ7es31ef9u/e8sh8hhBBCCCEk/BLqFuREgUI4cYqkynV15NL/LN/B+VNnLftbu7g6c7HWXXBzFc0ns3YuUW7aUzfPk3RffhFk3/J1K8uiQ2vV/qOWTZKkqZI7TBOuv3D33X77kHIL7zVugMT7OL5l+/ITm6RF91/EGfbbs+bKJmNXTpNNV/fIluv7ZbrfQile1XvW3gf37suZo6eC5Mfb+fgs/ecyePYo2Xxtr/jdPCBD5oyWZKmDliH2wzUrUKaItO/fWdae3x5wXbbMl0iRA8Zo4if6WC6fu2QRxzpPHj1xeC6Zvv1K/d7V9TV6foQQQgghhBACQlUgn9cEcoyYMSTmR7GUJfnF8xfqM0KECMqC/PLFS7l28aplf7i4Yjm4c7/LdCG66rdpJJ3qtZYq2UuLv7+//DH2L5t9IBa7/ttH9m/fo6yWh7Q0f+7ZLkhaX2TJKMPmj5NHDx5K21rNZVCnPpKjUG75Z94YiRgxoPj2b9sjGbN96fBcIPwSJUus9gFwHR8yd4w80CyRbWs2lzbVmyorb9KU3hNuEX181ADDvTt3QywfqT//RCasmykJkyaSrk06Sqf6bTSxHU+GLxgvPpF8HKYBcR09VgxpXa2p1C9SQ7at3aKuNTi677DkL11ISlUvp1zEXeGj5a/ToG4ybfh/6thxE8QLcn09OT9CCCGEEELIh03oulgHuk8n0cQcBNzaBSulYLmikvyTlMqyfOnsBSVudXQX4hfPnrtMF4JvgCYATx05ob5PGjpe/pwwSD5OklBuXr2h1n2vCWgcv/OP7ZTVcuvqTUpUwcppTe0W9eXxo0fSShPRz58+U+seP3os/ScPVSLbb81mJbKb/v6zEntIq2DZonLx9Hk5efi4ZPoms/rN/u171SesmhgUGN13uJpjC7av2yrBJZqvr3JHhlhs0LaJEoZzx88IsXz81KW1vNIGMJqUqiv3795X6w7vPiBLjqyXElXLyuKp84Kc440r16WbJlZ1ju49ZPl/YKfekuKTEUrodhnWSw7s3Ccr5yyV+RNnqYESayBw//61r3IrB74xokvX4b1trq8n50cIIYQQQgj5sAl1F2sAMZw+SwbZvWWHHD9wVPs/oyTR1p0/eVY8AeLu5KFjlu83r15XnwkSJ7Ssg0suhKm1S+/WVRuDpJUhaybZu2WXRVQCv1Wb1Kdubd2/ba+ygqdKm0aJ336ThsgP7Zta9jmn5eP+nYC5q+dOnlECv03vjlKofDGnQcrMMmf3MuWuvfjwOilds4JMGjJWxvb/N8Tykb1gTtm0fJ1FfAKIU7jEO5tXvnreMnEGBj9q5CovjUvVkxmjpkjseHHk17+7q4jckaNEttkX12zftt2W75fOXFCf1tfXk/MjhBBCCCGEfNiEqgX58cNHcvvGLU0kJg5wAe4+SD5J95mkz5pRieYDO/aKJ8Di+OrlK8v3N/4BIlif7woLM1yd7966Y/M7++8gZuxYcu+ObWAmWF6Rfqw4H6nvx/YflmdPnmoiMrM8vHdfWVm/yfedOg7W7fN7K+ZuXbspTcvVlwa/NJYeI/spq+/Z46elW9NOcmC7Z/kF7Wq3UGk/0AQhonxbC2Fv5wMu3LFifyQlq5WVopVK2aQJMXv+hOOBjeuXr4kr/F+/lh3rt6oFlK9XRVmG4XY9/7/Zlv1wfeGOr/Na+x2wXF8Pz48QQgghhBDyYROqAhnAipz5u6zKYnlCs/oe3LlPKtSvqiyri6fOl5AAbtsQwzFixbRZD1Flz6P7DyWOZs20BucKMfbw3gP1/fWr13J490FlZX2jpb1s5kIpW6uiEv0Q+8vtIknv2bxTLRByWXJ+Lb8N7iF9xg9S86s9Be7augu6I7yZDwhZzGWGC/SkIeOCHOuJJrwd8fq1v5gB7tWdBnaV1Ok+NfU7T87PPjiYM4zuRwghhBBCCAl/hL5APn1e8pcurII0QaBBIP82pIeaU+upi7URjmnHy/B1Jpt1GQPn2VpzWBOeeYrnl2jRfZV1FeQqlk99Htp1wLIf5u9iLi9E96Sh41R06OpNaivRrQe2sgdCbvemHbJoyjxp1rmVEsz+gdZQb+PtfGxf56eEM66fN845eZoUcunsRZt1KT5NJVGiRZX7t++KWcye3/3bAdZ1uHbfv3Mv2PsRQgghhBBCwh+hLpAhgmPHjW2JTA2RBPdZCDS8J1kHgiRGrBjqf4imaC99JWmqZOr7o/uP1KuNzDBx0BgZsWSiVG1US5ZOXyjZ8maXktXKBdlv6rCJUrxyKRk8e6T6P37CBNKyR1s5tv+IbF/vZ9kP4hHv8r145ryy5G5ZuVEmrp2p5sCeO3HGsh8GA8rWrqjeVXzt4hVJkjKZ1GxWT7at3Rxi4jgk8jG8xyD1yqgRiyeoYGD3bt1Vr5WCCF86Y6GsmrvM1Pn1GNVPXr16pcrl5pVrKgp3jab1lBv+spmLxCxmz2+v3y7lbt6qVwdZ8N9s5bYNqzwGbTzZjxBCCCGEEBL+CAMW5HPqExGGdWDR/EYTrHpEYtDqj/ZqTqo1iEgMxg8cJUM69xczIAJy96adpGHH5tK2729y4uBRLZ2RypJrDc6rRcWG0qxLKxW06vmzZ7J5xQYZ0KG3jaCFsIzoE1G2Bga+gmiCaMfvrd1yMSDg7/9Gmndro6yzd27elvVL1sg/3QZISOLtfJw5dkrq5q+s0us4sJv4+kaTa5euyg5NbFtHpzYKXKHL1a2sXs+FSNyYm45zGdl7qErXLGbPD4MBnRu1k5+6tJFydSqpSN4FUn4r9+ys10b3I4QQQgghhIQ/IhhYF8Fqnf5/RKtPffEJXCIFLlG0BeGH4+ZL9rWfdTRhQgghhBBCCCHEKPA63nB5dw7tX1im8B5YRO19Fbi8Dlz8rZY3Vp+6pc/6f7FaZyFUX/NECCGEEEIIIYSEFSiQCSGEEEIIIYQQoUAmhBBCCCGEEEIUFMiEEEIIIYQQQohQIBNCCCGEEEIIIQoKZEIIIYQQQgghRMKQQK5Yv5pM91so228fktVn/WTQjH/l0y/SSnhkzPIp6vyDQ/1fGsv2O4cN71+oXFGp1KC6eJsuw3pJ/8lDnW43ct3ixI8rW67vl6y5v5HgULhCcdn7+KSsv7RLfCL5WNYXq1xKrd9644DD33njeoQn8pUsKHN2L5Od946qcilQpkiQfbxdX96n+9ebmCnn96Ge5imeX9W5tee3S8SIQR8vyCO264szjO4XkrxP7TgJPnlLFFB1McWnqYQQQsj7TZgQyG36dJLfh/aUo3sPye8N28nY/v/KR3Fiy5fZs0h45PL5S3L1whV5lxQsV0zrWFUTbwKBU7Z2JRnZ27FANnrd7t2+KzNHT5E2vTuKN/DxiSjf5sth+V6kQgl59OCh0/1D43qEFhg46DVugJw+clJ+KFZTauWpKLs2bg+ynzfry/t2/3oTM+X8PtTTvCUKqs+4CeJJxm8yB9neoV4rVnD8jAAAEABJREFUKZU+v4z+c5jLdIzuF5K8L+04IYQQQswRSUKZDF9/KbVb1Fed6mHdB1nWTxv+n8T8KJaER7o27iDvA3V+/kEO7Ngrp46cCLLN7HWbM266fN+6oXyT9zvZuXGbBIcNS9Yoa7Lfms3iG8NXchXNK2sWrpSCZYo63P99uR5GSJQsscSIFVOWTF8gB7bvlZDmfbx/Q4v3oZ7mLpZPtq7eJNnz51QWN/s6ePv6TfV5/+49l+kY3S8k+ZDaDUIIIYS8JdQtyGVqVZA3/v4yeci4INvsrYLZC+SUSRvmKDdOuNnCUhbv4/g2+/zUtbVsurpHqjetKytOblb7jlo2SVKnTWPZB6Jq8/V90rJnuyDHHDp3tMzcvshm3WfpP7e4qrbv31m5D267dVCmbpkvkSK/HWOwdgl05ZpXplZFWXx4nTq3kUv/k6qNajl13cr07VfqOOp4m+dJui+/sNkO9z38tmS1svJFlow25xAr9kfiKTFixpBilUrK8lmLxXEejF83cOnMBTmy56ByxQ0uq+Yuk4Jli0pEHx/JU7yAnD56UrP0XA6yn9HrESFCBKnWuLbM3LFYlSdchP+cMEgSJ09is5/RemCknoKsubLJ2JXTVH2FCzpclItXLR1kPyPpwZUT57bkyHr1/e+ZIyx5t3ax9nZ98fb9C4yUs5H7PCSOmzxNCuk5up8qZ5Ql9sH3+Ik+tknLTDkbradG6wGOnatoPpm1c4nTdiMk+DzT/yRxiqTq/sTAGgRyWOJ9aceNthveLhfsN3j2KNl8ba/43TwgQ+aMlmSpkwdJz+j5GU3P3fnFjhtbTSep07JBkN/O2LZIBk4f7tFxy9etLIsOrVXXBm1L0lTJhRBCyIdBqAvkjNm+lAunz2uWgvsu90OnYdj8carT3bZWcxnUqY/kKJRb/pk3JshcN1jQytQsL41L1pFyXxWV169ey9B5Yy3zVp8+firLZizS9qmgRJYOOrk5C+eRuRNmOTyHFt1/keixYkjrak2lfpEasm3tFiWudOASiOXgzv3ijGx5skuPUX3l0M590rp6M9m3dbdDoQ58tHPrNKibssZ1bdJRuS3+MfYvm33Ka/nDMdctWiUnDx+3nAOWxw8fiadgvnC06L6yd8suh9uNXjdrdm/eKTkK57YpM09APu/fuafKEu7Vq+ctd7ifkesB4CLcYUAX2b1xu7TRrkn/dn/Ia030pc2YzuH+ruqB0XqKedlD5o6RB5qFrG3N5tpxm8oKbTAiaUrbTpjR9GaNnqry+mPxWup796adLPmHpV3H2/UlJO5fHXf3m7v7PCSOmzRVCnmlHeefbgOkWbn60rtVV/ksQzo1sGaNmXI2Uk/N5AOioX6bRtKpXmupkr20+Gt12b7dCAl09+ptWn3z06zIaTP+L8ggU1ggPLfjRtsNT3BVLqk//0QmrJspCZMmUnnoVL+NNjgTT4YvGG9zvxk9P6PpGTk/tD1o44pULGmzf8rPUqtBmxWzl5g+Lgajuv7bR/Zv3yOtqzbRrvN++dnJ9SWEEPL+Eeou1vETJpAr5y+73Q9unI8fPZJW2sPq+dNnat3jR49VACk8zKxFAB6a/dv3knMnz6rv6MQuPLBaCpcvbnlYzhk7TSr/UF1yF80rG5etU+tK1ygnr16+kqXTFjg8hxtXrku3Jm/n0WLOpTV6Pl48ey7O+L5NQ7lw6px6ML9580a2rtooqTSrFwJN2YMH9t+/9pUdG/zUd98Y0aXr8N7ycZKEcvPqDbVOt5w+ffJUXr14aagsjZDp2yyqLE4fO+Vwu9HrZs2xfYfVKD86LucDr42nrJq3TMrWrqBcOgd37ifltNF+e4xcj6SpkknNn+rJxL/HyODf+1nWo54466i5qgdG6ymsGLDSj+47XFnWwfZ1W4Mcy2h6EE5YfCIF3NJ3bt52eH28XV9C4v7VcXe/GbnPvX3cHeu3qsWaOzduKYtZWk0oQ9wAM+VspJ6ayQcE8wBNQOtTIyYNHa88IqzbjZAAFuOzx0/LtUtXZcuqTdKsS2vJo63D4E1YIjy340bbDU9wVS4/adcS59WkVF3LYNjh3QeUJ0WJqmVl8dR5ps7PaHpGz2/5zEXKoyJJymSWsoQHFAbDNyxda/q432sDTLi+nX9sF3B9tQEfiGtHAQ8JIYS8f4SJIF14ALkjQ9ZMypqpdw6Bn9YJA7Bi2ad3aNfb0f+LgRaudJnTW9Yd239EPWCthVWZ2hVl9YIV8uCeY2vYak2UBRdYgtCZtc6zsw4O9tm3bbflO9yUQYLECSWkQecN8//8X792uo+R62bN3Vt3AtL2wvnDjbNk9XJKHF06e1E8BXOiISiWTJ0fZBssko5wVQ+M1tNzJ8+oDjgClxUqX8yppc1MvQ8tvH3/6ri734zc594+LupK5R9ryOSNc2TdhR3K/XLE4v/UtngJ40tIYbb9O3nomOX7zavX1WdIthuwHGbQzmNr4DmhbUVwvrDmZg3CcztutN3wBFflkr1gTtm0fJ2NpwjE/flTZ+WLrzKYPj+j6Rk9v/VLVqt7Ax5FOkW1wQrEq3imDTqYPS5c4HE9ra8vBkEIIYR8GIS6QIalK36iBG73ixk7lty7YxuwBRYUWDljxbGdo4UHNNZb8+j+Q2Xtsmbu+BnKLRAubwg2hKjNWOeM65evSXBA5xrHemDnjvrASSCal9pI94vnLyzfXweKVet5YSFF1GhR5aXVse0xet2sef4soHMf1TeaBJcTB4+p+dHThk+U4BA7Xlz1eSswKJARXNUDo/X01rWb0rRcfXn29Kn0GNlPlh3fKHP3LA8S+dlMvQ8NQuL+1XF3vxm5z7193AZtm0ingV1l3aLV0rJSQ6n2XRnpUPdntU233ocEZvKBdsO6XN74B3TyQ7LdQCwAtG+7Nm2XKFrbETlqFM3S7qeizWOqRlgiPLfjRtsNT3BWLpiGhHnQmB+NASHrBc9MBAY0c35m0jNyfuDJoyfKE6xopQCBDGsvrNnLZy0yfVxcXwz46AO6OvbfCSGEvL+Euov14d0H1WstEGjD1TxGdHzjxItjsw6uXOhkPLz3wGY9BBg6ZdYjx3ESxFWdeWswD7l1705SumZ5SZ4mpXKp2r1ph9NzeP3aX4ID5gLiIfuRlldrPoobR8Ia9zXrjysBZvS6WaPnE5Ylb/Br/TYSXO7dfmvVNnperuqBmXq6Z/NOtaDjliXn1/Lb4B7SZ/wgNe/Qk/RCg5C4f3Xc3W9G7nNvH7dUjXKyaOp8FbVbB21HSBPW64FuKXYU1Cp7/hw2bq7AqPeJWS8VI4T3dtxIu+EJzsoFXkSYvrFyzlKZ5CAY3xNtoMbM+ZlNz9356ayYvVj+mjpMTZuBq/vD+w+Ua7TZfOjXFzEOrAlO0EtCCCHhi1C3IC+aOk89SGs7iEBp/ZqYw3sOWgJH6eQqlk99Htp1IMhvEWxLBxFE0Zk8fuCIzT6wwOChWuH7qlKsSmmZP9FxcC5vgnlZ2QvmslmHDmRwQQfaV8ujtzh74ozqIMSO57jTZ/S6WZPik5Sq84GBiLACLF44pzK1KwTZ5omFx2w9Bei4YWBm0ZR5KniMdeA4T9IzgrfqS0jdv0Zxd597+7hIx34gJV/Jgk7391Y5h1T54X3VaP/yly4snoL7BMH34HJct0AVy9KweG01TSGPAzfr+7cDrK3O2hez+71rwkI77qrd8Dbb1/kpt3IE5DunPRusF8wNNnt+nqTnjk0rNqiAZkUrltQsySVlzfwVynrvST4QLyPD15lsfuvovd463riPCCGEhB1C3YJ8cMc+mT5ikvzQrqlyjUQnC58ItIN3uc6bMFPtN3XYRCmujQoPnj1S/Y99WvZoq+YSb1/vZ5MmOmXt/+qsBB7cept3baOCnjiKdjxn3Az1YMPDfJGDwCBGQQcuRqyAjg1cDKO99FUj2eDR/UeWec0TB42R0csnqyimCyfNlczZv5LvrDr5ngKX4yoNa6q84N2jcOODEIX48wRYAABczx3NvTJ63azJmC2znDx0XI3shzRGrwfqBepT7RYNJJqvr2xesV4F0UEwliXT5sum5evFDEbrKTpSZWtXlLULV8m1i1dUcJmazerJtrWbbeZ9m6n3ZvBWfQmJ+9coRu5zbx8X90KJqmVksdbpv3LhkhSvUkaKVCrpdH935Wy0noZUPYBw6TKsl5ozvH7xavGErLm+VdcAgZJQH6zZ67dLuV/bg/VwA2/Vq4Ms+G+2KheITvt5/0b38xZhvR032m54m+E9BqlXjI1YPEFNQ7p366567VGe4vll6YyFKiaEmfMzmp4ZMOUCUcBrNa8vCRJ/LP3a9vQ4H7i+I5ZMVK/uWjp9oWTLm11KVivn9NjeuI8IIYSEHUJdIAM8yM4cOyVVfqwhpaqXU5E8923bI/u1RQeRJltUbCjNurSSfpOGqA7xZm3EeECH3kE6Bk+fPJFBv/6pdSDbqQcl3snZq2WXIPMV9XQRpANWJ8yf8pRWf7SX8vWq2KzT30k7fuAoGdK5v/ofFsuujTtI419bqoAi+7QO4L89/5aOA7sGmdNmhoWT50j6rBnV+2HxblRE+M2b9GuPxSgi4CIiL6xjzoKTGLluOpGjRFZWpnH9R8i7wOj1AAM79ZFLZy9IpR+qq6BtcMPbqYkOdFbNYrSeIoq3v/8bad6tjbpecAtev2SNen2QJ+mZxZv1xdv3r1GM3OfePu7ATn9qFtPIMmbFFK1OR5E9W3aoyLrO3pfrrpyN1tOQqgfeAOICAs7RYBLEQtu+v8n/MqdXYl4HAxmdG7WTn7q0kXJ1KqlyKZDy2yDWeaP7eYuw3o4bbTe8De7vuvkrq/rXcWA38fWNpqKVY565dTRpo+dnND2zLJu5WErXrCC3b9ySnRu3e5wPRBzHq/Iadmyu6u+Jg0e16z9SmnVuJYQQQt5/IhhYF8Fqnf5/RKtPffEJXCIFLlG0JbK2xM2X7Gu/+8HoNJgBHYvqTepIniRZDe2PyJVTt8yXX2r8pI16r5TQAO8sract+ZNnk7AEovXitRjF0ua2CTLjCYXKFZXe4wZK8XR5GeyEBBuz9zkhIU1YbccJIYSQ9wXEvNlweTfmNGGkHPNoIFBeBS6vAxd/q+WN1ace2MT6f7FaZyFMvOYpNIDr17f5c8pvQ3qo1wRhlPtd4BvDV37581fJVTSfepUELG51W/0oU4aOk7AGXBoxJw7ufsGlXutGMvmf8RTHhJBwT3hqxwkhhBBijjDhYh0a1G5eX6o3rSOnj56UdrWavzM3Rbifpf48jZSsXlYFMbpy/pJMHDRa/hsS9jpWCHDSpXEHSZPuUwkOeGXGlpUbZPLQ8UIIIeGd8NSOE0IIIcQc752LNSGEEEIIIYSQ9wu6WBNCCCGEEEIIIe8QCmRCCCGEEEIIIUQokAkhhBBCCCGEEAUFMiGEEEIIIYQQIhTIhBBCCCGEEEKIggKZEEIIIYQQQggRCmRCCCGEEH4OwmoAABAASURBVEIIIURBgUwIIYQQQgghhAgFMiGEEEIIIYQQoqBAJoQQQgghhBBChAKZEEIIIYQQQghRUCATQgghhBBCCCFCgUwIIYQQQgghhCgokAkhhBBCCCGEEKFAJoQQQgghhBBCFBTIhBBCCCGEEEKIUCATQgghhBBCCCEKCmRCCCGEEEIIIUQokAkhhBBCCCGEEAUFMiGEEEIIIYQQIhTIhBBCCCGEEEKIggKZEEIIIYQQQgiRMCCQqzepI3sfn3S4RI8ZXUKaQuWKSqUG1SW4jFk+xebcg7ufWdzlo/4vjWX7ncPyrgmt/IYU3jpu3Z9/tCmX9Rd3yvjV0yVfyYIS3sheIKeMXTFVNl7ZrZZJG+ao+maNt+tfaN9vANdqzu5lsvPeUZV2gTJFhBgnNMovtNqN95G8JQqo65bi01QSHHCPDprxr5DQJyTuD7T7PUb1leBg9vlhNB/hqT3IVTSfut++yJLRK/s5IvXnn6jfFq5QXN43HJWLmX6Yu37O+ku7pPM/fzg9/rZbB6Vdv9+DrA+p9s9b7fOHTKgL5M0rN0i72i3U4u/vLzvWb7V8f/b0uYQ0BcsV0xrIahJcOtRrJaXS55fRfw7zyn5m8VY+vM37ll9vH7d7007yc+VG8vdvfSWqbzT5e9ZIKValtIQX0MEYsXiiPHzwUPr+0lP+at9Ljuw5KBXqVZGQJLTvN59IPtJr3AA5feSk/FCsptTKU1F2bdwuxBihVX5htZ38kLl8/pJcvXBFSOjzvtwfRvMRnvLboG0T2bZ2ixzde8gr+31ouCoXd/0wI/2cC6fOSeLkSRweO078uCrdC6fPBdnG9i/sEklCmUtnLqhF8eaNXDl/WVbPWy7hjdvXb6rP+3fveWW/94UPLb9m2bHBT9V5sHbhKllydJ3UbFpXVsxaLOGBeq0aysEd+6R11Sba7ftGrVs4eW6Ie3+E9v2WKFliiRErpiyZvkAObN8rxBwsP6LTtXEHIYQ456scX0vWXNmkUYk6XtnvQ8Ndubjrhxnp50D8fvFVBofp68IZItoetn9hl3AzB1l3sYGbxKydS5S7wtTN8yTdl18E2Rc3wtiV02TT1T2y5fp+me63UIpXtbXKIS24H5SsVla5XFi7WcSK/ZFlv+RpUkjP0f1kyZH16jdrz29X3+Mn+ljCAkbzoZPp269k6pb5Lsvvs/Sfy+DZo2Tztb3id/OADJkzWpKlTi4hidFyNpNfo/nwZn0JDg/u3ZczR09J0lS25wjXHrjzbL99SLnxwPIW7+P4lu3LT2ySFt1/cZqu/Xaj5YL9dNfX9v07q2ui6o1WfyJFDhhbw/W5fO6S5aGh8+TRE4fnElbrn1HQDqFMUE/B3zNHWOqBvYuwu+umY6SczZyf0XbSXTmbrVdGz89o+RmpB95uNxy5cmbJmU3th7prf35Grps32yGjGC0XM/WlfN3KsujQWrX/qGWTgrRTZrG+Bo5cDOEaiG0oW9w/41ZNk2KVS6m84Dw+z/Q/y74/dW2tyq06OrUnN6t7DueYOm2aIOkavW7u7t/YcWOr6QF1WjYIcowZ2xbJwOnDgxzXVT0wk18j6QGj19fM882b9dQs7p4fRvNhdD8z9cpMueAYZWtXVG6wRoD18+DO/bJz4zaP9gtOP7byD9Vl1/1jUqp6Oa+kZ4/Zeu9J/TNafsBRP8xIPwfiN1GgEE6cIqnK08il/1m+g/Onzlr2d9f+gZBon73dnwzN9iCkCVdBuvDwqt+mkXSq11qqZC+tXLL/GPuXzT5wZRgyd4w80CxGbWs2lzbVm6pRoKQpbStL+a+KKtfLdYtWycnDx9X/+vL44SPLfklTpZBXr17LP90GSLNy9aV3q67yWYZ0MnTuaAkLGM0H8PHxkU6Dusm04f9J1yYdJW6CeEHKD3NQJqybKQmTJlL7dKrfRrt54snwBeOVW2RIYbScjebXaD68XV+CQ0Tt+qAhvXfnrmUdHt7D5o+TRw8eSttazWVQpz6So1Bu+WfeGIkYMeD23b9tj2TM9qXDNNGww1qHfcyUizVoDKPHiiGtqzWV+kVqKDelCBEiqG1H9x2W/KULqYcnXIhcEZbrn1FmjZ6qrvmPxWup73DN0uuB35rNlv2MXDd7XJWzGYy0k0bK2Uy9MorR8jNaD7zdbniCq+vm7XbIKGaeW0bqCzpVXf/tI/u371FWlENaZ/Pnnu0kOOjlj46rK6JFjya9WnaWzN9llZ+6tJZO37dW5YROrzXwSChTs7w0LllHymnX+7WW/6HzxnrUrhm5f+/fva/qbJGKJW3STflZatWpXzF7iWWdmXbNSH7NpGfk+hq9P7xdT81g5PlhNB9m2gMj9cpsuaDt7D6yrzT5raW4I23G/0me4vll3F8jPN7P035s1Ua1pMOArvJ7w7bK2ye46bnCSL33pP4ZLT8dR/0wI/2c85pAjhEzhsT8KJayJL94/kJ9ok2BBfnli5dy7eJVy/5G2z9vts/e7k+GZnvwLgh1F2sz4AIO0C7oqSMn1PdJQ8fLnxMGycdJEsrNqzfUOoyqopKO7jtczREA29dtDZLW1QsB7hRPnzyVV1rF1d0r7MGcaCzW3LlxS42YpNUaBDSuoYnRfAA06H//2le5kwDfGNGl6/DeNuWHhgnpNClVV3UAwOHdB9RIYYmqZWXx1HkSEhgtZ6P5NZoPb9cXs0Tz9VVuOnjY40GADs/c8TMs22u3qC+PHz2SVlqj9/zpM7Xu8aPH0n/yUNUoooOGRrHp7z+rhhgjnAXLFpWLp8+rMsv0TWb1m/2BbqyeXN8bV65LN61DomM9h2dgp96S4pMRqsHuMqyXHNi5T1bOWSrzJ85SDwRrwnL9MwoeLFh8IgU0nXdu3nZYF4xcN3tclbMZjLSTRsrZTL0yitHyM1oPvN1ueIKr6+btdsgoZp5bRurL91oHDRaSzj+2U3Vh6+pNSqQFJ7Cafg1ePHMda2TehJmqE9mye1vZsmqjKpeNy9ap+mgN6mn/9r3k3MkAKw067QsPrJbC5YvbiFUdV9fN6P27fOYiZYFJkjKZpY4Vq1RSnj5+KhuWrrWkZ6ZdM5JfM+kZub5G7w9P6unLly+VWAguRp4fRvNhpj0wUq+8ff9a80PbxnLm2CnZsGSNx/t50o9FAN1f/vxVG3xpHWTaY0j0i43Ue0/K2Uj5ueuHGenn6O7TSTRxDSG6dsFKKViuqCT/JKWyLF86e0GJWx2j7Z8322dv9ydDst6HBcKVBRkX6+ShY5bvN69eV58JEie0rDt38oyqcG16d5RC5Ys5nTRvFFTOyj/WkMkb58i6CzuU+8KIxQFuE/ESxpfwBMpv37bdlu/63G/r8steMKdsWr7O8tAFuAnhGuJsfoU38HY5G82Ht+uLWRDFF24piw+vk9I1K8ikIWNlbP+37jYZsmaSvVt2WRoz4Ldqk/rUR/n2b9urRi1TpU2jGqt+k4bID+2bWvbBg/3+nYA5uJ5c39Xzlokz0MjXyKWNrpeqJzNGTZHY8eLIr393V5EgI0eJbLNvWK5/3sbIdbPHVTmbwUg7aaSczdQrb2O0HoSF9tnVdQutdshMuRipL3DpQ8fH2sVwq9aJfRc8ehBg0XukWfZ0694TrVMXPYZtnAOc26Fdb60x6NSh3NNlTu8wXVfXzej9u37JarVPkQolLOuKVi6lOuPPNPGlY6ZdM5JfM+kZub5G8aSePrr/0JKn4GDk+RESGKlXZssFYidLjLRSM3cFl/tBXBWpWEKzfo4M4t5rZj+z7SQie3cY0EUWT5vvMCZQSLS7Ruq92XI2Wn7u+mFG+jm6QIYYTp8lg+zeskOOHziq/Z9Rkmjrzp88K57gzfbZ2/3J0O4/hzThyoKMkZpXL19Zvr/xD6gM1vOGbl27KU3L1ZcGvzSWHiP7qVGhs8dPS7emnTwKBoPRpKa/t5ThPQerEbOHWmOfJt2nan6RbgUJL6D8rEdyX79+rT718oNrCebGYF5O0UqlbH6LRuD8Cc9ucCN4s5zN5MPb9cUsiNaOc3igPXARzdC64QIxY8eSe3YiBCN+uA9ixQmYK3Vs/2HVGcuYLbM8vHdfje59k+879RDDun1+AZ0KT6/v9cvXxBX+Wj2yHlEuX6+KGtmHO9L8/2Zb9gvL9c/bGLlu9rgrZ6O4ayeNlrPReuVtzNSDsNA+O7tuodkOmSkXt/VFu95wpbt7647N7+y/hxR6p++NZn3R/4clxt6VGB0163wAiLP4CRM4TNfV/Wb0/sUcRFi5ilYqIf8NHqOsNrCq/NN1gGUfs+2au/yaTc9Iv8kontTT65euyu3rtyS4uHt+hBRG6lVI9SO+b91Q1dPlsxYFaz+z7WTWnNlkjWYBLaOJxTljp2kDBAeClZ4RjNznZsvZaPm564epc3HTz4Gov61Z0RMnTxzgytx9kHyS7jNJnzWjEs0HdnhWD7zZPnuzPwlCu/8c0oQvhWeQPZt3qgUPkiw5v5bfBveQPuMHKX9/s5SqUU4WTZ1vM5qUPE1Kp/u7GqXyZL93CRoAuD/CdWTSkHFBtmM0z1Pc5ddsObvCbD68WV/MArcUV+5deBDH0UYrrcGoHhrHh/ceqO+YE3V490E1uoeHy7KZC6VsrYqqkUbjvDwwEqOn1/f1a38xA9yOOg3sKqm1B6YZPDm/sHq/Gblu9pgtZ08xWs5G61VonR/wZrsB0FGwn/ftG93X5W+cXbfQbIe82p5q1x6dLczFtMZbwQm9BeYGRtOulbXlNk6CuMqN3xGu7jcz9++K2Yvlr6nDJGmqZCq40MP7D5SLo463n6sh+Zw2gtl6Wq9gVQnPGK1X3u5HJEj8sZTR2tuBnfqotjg4+5ltD/p36KVcniesmSm9xw2UajnKqGkDnqbnTYyWs9HyA+76YY5w1M+BFRlzqNFWnNCsvgd37pMK9asqy+pirbxCAjPtszf7kzqh2X8Oad5LgayDB8nuTTtk0ZR50qxzK3UB/V/b3iioML5aBXEGGsZ7t+/arHP0EnGd+7cDRmfgguHK/dDofkZxlw+jbF/np26EC6fPBymr4OAuv2bL2V1+PcmHN+qLtzmsNdwIMGH9gM5VLJ/6tB7VxbwRzCFBIzlp6DgVlbB6k9qqkbQOpOTt64tolpfOXrRZh6iUUaJF1a75XbPJmT6/0Lrf3GH0uoUWRsvZaL0KrfPzdruBeXSwwiFCse6+6ihiqFFCqh1yh9lyccexfYclw9eZbNZlDJyPFpbIWTiPrF24Uv2PiMfo/B0/cETMYub+3bRig7IeFa1YUrPolpQ181cEib/g7XY3pJ7TZp5v3qinIYXRfBjdz0y9MlIuH8WJrVxSIWzWL17tMJ26P/+gBkKsvbA83c9se4B9IZR+++EXmb51obT/q4sKqOhpekbyaxZ35Wy0/IxgtJ+D+zF/6cIqqBfKDwL5tyE91BxnT12sjWC0ffZ2f9KasNweeEqoz0HGHIHCFYqrRRu6V6OB1kbBAAAQAElEQVSw+ncUsFlQOeHmgXkE2fJkVyNINZvVk21rNzu8WCcOHpNUn6WWCt9XlU+/SKtcpKyjzMKPv0TVMsptCu4DFetXkyKVSjo9/l6/XcoK0apXB/XuNTSmjqJoGt3PKO7yYZThPQZp6aSREYsnqFDt3xXMpfKMMPSYy+Ep7vJrtpzd5ddoPrxdX7zN1GET1cN48OyRkq9UIZUHzH05tv+IbF/vZ9kPjdb/MgfMPcNI6JaVG1WwFnTyz504I2bLxSg9RvVTrxTAazAKlSsqtZp/L/8unKA6jMtmLjKdntnzC637zR1Gr1toYbScjdar0Do/b7cbeA0IOjYNOzZXAVu+zZdDKv9YUzwlpNohd5gtF3dMHDRGWUYQ1Rbz03C+JauVE0/BQBWe9VjQyUSHTf+OzrQn4Lq1/6uzKjsI1V5j/lJ11tEcSneYuX/hgotoyLWa15dP/veZQ88Kb7e7IfWcdnd/eFJPt944oCLsvkuMPqeN7GekXpktFwSBQrCnRh1/cnj+uAcqNaghU/6Z4NDd1+x+nrYHsIgO/LWPeoUQBK6n6bnLr1GMlrPRcjGK0X4ORDAGV/XI1BDVmBaAvgbek6zj7fbPaPvs7f6kt59bYY1QtyDnLppPBQPQ+TZ/TrWAXIkyO32fqjNQQf3930jzbm3UqAfcYNYvWaPC0Tti4eQ5ym0A77vD/nCvy5v0a+UmBQZ2+lMiRY4sY1ZM0SwLUWTPlh0q8qWz95ahMnVu1E5+6tJGytWppNIrkPLbIKNtRvczirt8GAXR/urmryzNurSSjgO7ia9vNLl26ars0G4eT6PqAnf5NVvO7vJrNB/eri/eBpFJW1RsqPKBYAnPnz2TzZrFYkCH3jYNEBq0iD4RtQdXgGsfXIbwPj/83tq92NvXFy5+5bSHJ15DAEGBOTg4l5G9h6p0zWL2/ELrfnOH0esWWhgtZ6P1KrTOz9vtBiIb4xUyGAHH+z93b9kp//4xWL3jMyTzYbYdcofZcnEHIgfDgoSBg7Z9f9OExVEZP3CkKidPaPVHezWHzxr93djjB46SIZ37i1mePnkig379U1r2aKfcKzHnr1fLLkHmjxrB7P27bOZi1UlE+7dz4/Yg273d7obUc9rd/eFJPYU48PF5t7YYo89pI/sZqVfevn+rN62jta/+MnPUFK/sF5z2YPaYaZK3REHp/E8vObhjn2ojvd2+GMVoORstF6MY7efoIhjthw4ss9/kzW6JOA283f4ZbZ+93Z/0dr0Pa0QwsC6C1Tr9/4hWn/riE7hEClyiaAvCu8XNl+xrP+toi4QQQggh3gACB6+lyZMkqxDiLUKjXvnG8JVlxzbK3AkzXQolo/t9aLBc3n9gpd9weXcO7V9YODCfBdH7XgUurwMXf6vljdWnrvCt/xerdRbe6znIhBBCCCGEhAcQDCt/im+8tt+HBsuFeItw9R5kQgghhBBCCCEkpKCLNSGEEEIIIYSQMM27crGmBZkQQgghhBBCCBEKZEIIIYQQQgghREGBTAghhBBCCCGECAUyIYQQQgghhBCioEAmhBBCCCGEEEKEApkQQgghhBBCCFFQIBNCCCGEEEIIIUKBTAghhBBCCCGEKCiQCSGEEEIIIYQQoUAmhBBCCCGEEEIUFMiEEEIIIYQQQohQIBNCCCGEEEIIIQoKZEIIIYQQQgghRCiQCSGEEEIIIYQQBQUyIYQQQgghhBAiFMiEEEIIIYQQQoiCApkQQgghhBBCCBEKZEIIIYQQQgghREGBTAghhBBCCCGECAUyIYQQQgghhBCioEAmhBBCCCGEEEKEApkQQgghhBBCCFGEukCu+/OPsvfxScuy/uJOGb96uuQrWTDIvtkL5JSxK6bKxiu71TJpwxyp/0tjCQ4V61eT6X4LZfvtQ7L6rJ8MmvGvfPpFWlNp+MbwVefdskdbt/vO27dSRi6ZaLMufqKPVd4bdmgm4QEz+dXJUzy/yuPa89slYkRj1S5viQLqNyk+TSXBYczyKeq6egtvpleoXFGp1KC6vGtC67jhgcL/xZS8w2K43CdF0cjyWdWoQgghhBBC3i/CjAW5e9NO8nPlRvL3b30lqm80+XvWSClWpbRlOzr0IxZPlIcPHkrfX3rKX+17yZE9B6VCvSriKW36dJLfh/aUo3sPye8N28nY/v/KR3Fiy5fZs5hK5+njpzJ1+ESp2qiWxPwolrzveJLfvCUCBjziJognGb/JLO+Sy+cvydULV8RbeDO9guWKaUK1mrxrQuu44YFHl/3l8ZU3LvdJUUQTyNWiCCGEEEIIeb+IJGGEHRv85Mr5y+r/tQtXyZKj66Rm07qyYtZita5eq4ZycMc+aV21ibx5E9B5XTh5rkSPGV08IcPXX0rtFvWVKB7WfZBl/bTh/3kkcqf/O0mdI0TjuL9GyPuO2fzmLpZPtq7eJNnz51SW4QPb98q7omvjDuJNvJ0eCVts6/RECCGEEELIh0mYnIP84N59OXP0lCRNldyyDm7Il89dsohjnSePPOvMlqlVQd74+8vkIeOCbHukWantiRX7Iylbu6ISd87Oec64aVKr+ffKAu4NsubKJmNXTpNNV/fIluv7lSt48aqlg+z3WfrPZfDsUbL52l7xu3lAhswZLclSJ3e4H1yWC5QpIu37d1buzttuHZSpW+ZLpMiRTB3XTH4/z/Q/SZwiqayau0wO7NjrtAzL160siw6tle13DsuoZZNsrj+AqzXOH+e+/tIuGbdqmhSrXErlA7/Dcayxdt135hINF30cL1fRfDJr55KA8tg8T9J9+UWQfY2kB4yUH46JdEpWKytfZMlokzbqmjVGrlvyNCmk5+h+suTIepU29sF33DeeHhdTGjCNAdMPUN69xg2QeB/HD5Jfd+eXs3AedS5ZcmYTbxInrY/kGxFTquyOLdX2xpZ8I2NKzORvm7QIETRL+biYUnJhLIkYNYJlfcJvIkmNI3EkTTlbC3DNY3EsizMX62oHAranLhNF4mXwsflNlFgRhBBCCCGEhG/CpECO6OOjBNW9O3ct647uOyz5SxeSUtXLeUWAZsz2pVw4fV7u371vaP9EyRJL95F9pclvLZ3uM0kT27A+Q+gFlzjx48qQuWPkwd170rZmc2lTvamypidNaSsaU3/+iUxYN1MSJk0kXZt0lE7122giJp4MXzBefCL5OEy7RfdfJHqsGNK6WlOpX6SGbFu7RRMTEUwd10x+dffqbWs2i59mRU6bURPMyZPY7AMx1vXfPrJ/+x7lJXBo5375uWc7h+lFix5NerXsLJm/yyo/dWktnb5vrc63QdsmNvuVSp9fLQe1tFwBEVe/TSPpVK+1VMleWvy1gZM/xv4VZD8j6Rktv/JfFVVprVu0Sk4ePm5JG8vjh48cpu3quiVNlUJevXot/3QbIM3K1ZferbrKZxnSydC5oz06LsTzsPnj1GBR21rNZVCnPpKjUG75Z94Yp3PInZ3ftUtXJdVnadSAxtw9y5XnRux4cSQ4fJQmohSZHlN8E0WQbb8+kS1tn0i0eCIFxsSQCIFjPRhL29peWx8/omRp66vWQcTm7Btdzi99KWcXvLBJc0GhB2q5tf+10+MuLh6wz6XVL+XeideW32B5+fiNEEIIIYSQ8E2YcbGO5uur3KUxRxVCB4Jv7vgZlu0DO/WWFJ+MUMKly7BecmDnPlk5Z6nMnzhLXr54KWaJnzCBxaXbW9y8ekMWTZkr9Vr9KLPHTpPXr157nBascjFixpDRfYerudZg+7qtQfaDQHyl5b9JqboWsX949wFlSSxRtawsnjovyG9uXLku3TQxrYM52GaPaya/sBifPX5aCaUtqzZJM+2c82jrZo2eatnne02gXjh1Tjr/2E55CcAdG+IfVkl75k2YqURqy+5ttfQ2qvPbuGydFCxb1GY//fq+ePZcXAHBN0ATgKeOnFDfJw0dL39OGCQfJ0mo8mgmPaPld/VCQFpPnzxV189IXXR13Xas36oWa+7cuKUs2Wk1oQwxbOa4ELGPHz2SVtpgxfOnz9S6x48eS//JQ9Vghp822GH0/M4cOyV1C1SR1GnTSNk6laROyx80Md1W1i1cqd3jM2Xnxm1BPEPckbmVr7zRbvt13z+S5/cDfnv74Csptya2pC4VxSJ+n93yVy7T+UbEkCsbX8on5SOLv1ZNd3YN6nny+LK/+vR/7vxcHl8J2OfV0zfi//LtbwghhBBCyPtBmLEgz9m9TLmjLj68TkrXrKBZJ8eq+cE66MjXyFVeGpeqJzNGTVEWqF//7q4iXkeOElk8wUynHOIpS4y0UjN3BZf7TRg0Wlmbi1cpI8Hh3MkzSoi16d1RCpUvFsTiqpO9YE7ZtHydjSUcou78qbPyxVcZHP5m9bxlEtzj6rjLLyyqGTRr/VZNGAOIpnu37wZxs4ZLM4Sk9TXZqolfRzx6EGDpfKRZPHWr5xNNvEWP4dl8dBzz5KFjlu83r15XnwkSJxSzmC0/M7i6bhD5lX+sIZM3zpF1F3YoV+oRi/9T2+IljC9myZA1k+zdsssijoFf4DWE94XZ8wPnTp6VIV3+khLp8iorcwTtnIdqFmm4tpslUc5IcnnDS4s4Bk9vvJEH514r12drIIyPT3oueQbHkJTFosjWto9p7SWEEEIIIQ4JMwK5Xe0WUr9wdan0dQnJm+xrzWL8p7x6+cpmH//Xr5WVbKBm7av6bWnp3uxXFWwLbtdmuXPztsRPlEC8zaUzF9Rc2wZtG1vcX61BHpzh7/+2037r2k1pWq6+PHv6VHqM7CfLjm9U7qnWEbbhio55o5hPCkFkveBVVRCujrh++ZrTczByXDP5zVO8gBJvuzZtlyjRokrkqFG0a+gn3+bLIdGiB7i9YjuE9N1bd2x+a/9dRxfRmEOu/w+3aGcu5e6AB4J1XXsTeB2s52UbxWz5mcHVdYPXRaeBXWXdotXSslJDqfZdGelQ92e1zSeS+XzEjB1L7t25Z7MOFmSUU6w4H5k+P2siaQNaSAPHQBk/fvBIzBDBJ4JylU5dOrKaE2y9xP7MR6InCtqsnZn7QiJp4yd3T77WLM2ee3YQQgghhJD3mzDjYg13VLMuz3CvhihIne5TMcvh3QfVa25ix41teB6yUcYNGCkzti2SfKUKyfrFq222wSIXwW4Op49PwPfnz57ZrN+zeadaIISz5PxafhvcQ/qMH6TmiwKIbcwRhav5JAfBxmBVdcTr167dQt0d10x+dUuxo6BW2fPnkA1L1ypxCzEcI1ZMm+32QaPCC2bLzyiurlupGuVk0dT5Nl4XydOkFE95dP+hxLGbJwzXcQjah/ceiNnzAxgkQKA7BFbDPbBsxiKpnbeSjau4Ed68fiMvH72R80tfyLHxQd3dX9l5T/tEEcnxZ3S5ve+1xEkXUdI3jCaHRz4TQgghhBBC7AmTQbocgSi99iCqMayS92/fFbMsmjpPCZjaLRsE2eboNU94P3KF76tK/tKF/Jyz1wAAEABJREFUxR0nDh6TTcvXBwkaBRCJO3nqFOrYOik/Ta0+L5296DA9COHdm3bIoinz1Nxs699uX+enAioh4Ni5E2dsFswJDQ6ujmuNs/xCTOUonFvNV8UcVH1pWLy2mq+cx8rN+ti+w5Lh60w2v3/X70v2NkbKD0LUN2YMCS6wxt+zuw/ylSzodH93xz2sDVhlzf2NxcoPchXLpz4P7TogZoD7/Lx9K2Xi2pnyeaYvZECH3lLkkxwq0JpZcaxzbesriZdRE+sX3siDs/42y5PrtkI9S3tfiZ40omxs+Uj2/PlUvmwRTRJkCd7Y4MuHbzSLNKNWE0IIIYS8b4QZC7I7eozqJ69evVLvSL555ZqKcl2jaT01B3XZzEViFrxTefqISfJDu6YqYBdEHD4Lly8uS6YvUIGgrIHAQXAwdOjtraSOwLuBMT/6m7zfqSBEOvP/my2FKxRX0YWXTl8osePFlvptGivrOQJT6UCIw9qG/F67eEWSpEwmNZvVk21rN9u4aQ/vMUi9imfE4gkqqNm9W3fV65HyFM8vS2csVO7PZjB6XCP5zZrrW2UVXq5dH5S3NXv9din3a52Jg8bIiCUT1XuVUS7Z8maXktXMu87rYI56jFgBAhCDKNFe+mrlkkx9f3T/kXpNVUikZ7b8MLhQpWFNNfiCd0O/1vZBsDJY1c2A+dolqpaRxZoYv3LhkpoTXqRSSaf7uzvu1GETpbhm6R08e6T6H/dGyx5t5dj+I7J9vZ+YIXbcOLJNq9vta7WwBAsLLgcGP5OiM2NJwXEx5NSs5/L8zhuJmdxHkuaLJOcWvZALywMC9yUvFFk+rx1VNv38WM1RPjnjhSTJG1lyDYguy8o/lBcPAtzpo8SJIJFjBAhevBIq0ivNYp4sYPwQYljfT+fuMX/5rEZE+bRKFLm197Wyaj887y9vGLOLEEIIISRcE24EMlyIy9WtrF7Hg0jXt2/ckv3b9sjI3kNVdGRP6Ne2p4qwW+XHGmoeMyL77tPSRLrBZZ/fbtmzZZc0aNfERiBvWblBfir/gzTq+JN0+rubPHn4WImnoV0H2ERHPn/yrJqT3LxbG/XuWcyZXr9kjXqNjzUqQnD+ytKsSyvpOLCb+PpGU+WBeb6eWOeMHtdIfiHSIbhgXbYHgwxt+/4m/8ucXomuHRv8pHvTTtKwY3O1/sTBozJ+4Ehp1rmVeEKrP9pL+XpVbNYhsjcYP3CUDOncX8xgND2z5bdw8hxJnzWj/NS1tdof87jzJv1aHt5/IGbAnP1IkSPLmBVTJHKUKNq12KEiSjt7X7O74yISeouKDVW96jdpiHL/37xig7L+uhoocQSuLRZvcv/0a1lZ7aF8+XNUydY5ukSOJvL4qr9c3/Za7hwOOL/oiSNK9t7R1fzjiyveRrrf/vsTKbnwI8n+R3TZ1DJgGgJeA/VpZdv3IpdbE+Dif2TMc9n311ObbWfmPdcs2BElc6toEjVeRPXO5dnf3JcXDxn8ixBCCCEkPBPBwLoIVuv0/yNafeqLT+ASKXBBbxPhpePmS/a1n7fn+YYHchXNp94bi8jXnrqShic+tPwSQgghhBBC3g2IHbXh8u4c2r+YVwjrB97r+SpweR24+Fstb6w+dSuG9f9itc5CuLEgh0dgLcaroT4UPrT8EkIIIYQQQt4vwk2QLkIIIYQQQgghJCShQCaEEEIIIYQQQoQCmRBCCCGEEEIIUVAgE0IIIYQQQgghQoFMCCGEEEIIIYQoKJAJIYQQQgghhBChQCaEEEIIIYQQQhQUyIQQQgghhBBCiFAgE0IIIYQQQgghCgpkQgghhBBCCCFEKJAJIYQQQgghhBAFBTIhhBBCCCGEECIUyIQQQgghhBBCiIICmRBCCCGEEEIIEQpkQgghhBBCCCFEQYFMCCGEEEIIIYQIBTIhhBBCCCGEEKKgQCaEEEIIIYQQQoQCmRBCCCGEEEIIUVAgE0IIIYQQQgghQoFMCCGEEEIIIYQoKJAJIYQQQgghhBChQCaEEEIIIYQQQhQUyIQQQgghhBBCiIRzgZy3RAHZ+/ikpPg0lQSHMcunyKAZ/4q38GZ6hcoVlUoNqsu7JrSO64r1l3ZJ53/+cLp9262D0q7f7+r/6k3qqLrhaIkeM7rlN6vP+ql1uYvlt0lr+53D0qZPRzGL0fTWX9yp9tv94JisObdN1ZcsObMFSW/p0fWW895x94jM37dSWvfuILFif+TRcY2mZ7T8dCrWrybT/RbK9tuH1LkgP59+kVZtK1yhuPodrp9PJB/Lb4pVLqXWb71xwCat7AVyytgVU2Xjld1qmbRhjtT/pXGQY8aIGUOd+5Ij69VxkZdmnVtZzq/HqL5O86AvOJYnuMqvUXxj+Kp60LJHW7f7ztPyNnLJRJt18RN9rPLQsEMzCQ+Yya9OnuL5VR7Xnt8uESMae1zxuRByhMXnQmiCdgltLCGEkPeLSELk8vlL8vjBI/EW3kyvYLlikubzT2TOuOnyLgmN48b8KJbUa/2j5CtVSBImTSx3btySueNnyOSh49X2C6fOSeLkSRz+Nk78uBLVN5pcOH1Ofd+8coPcqt1C/d/3v8Gya+M2mTVmmvr+7OnzIL+v/EN12bxivXgLI+nt2bJLJg0Zq+U1kZSoWkbGrJgiv//QVpbNXGSz3+HdB2RUn38kctQo8nWub6V2iwaSVfusV6CK+Pv7mz6ukfTMlF+bPp20NOrLgv9my9j+/0qCxB9L4XLF5cvsWeT00ZOW/Xx8Isq3+XKI35rN6nuRCiXk0YOH2vq3zRA64H9NHSYblq6Vvr/0VL/J8PWXUqFeFRk/YKRlvyjRosro5ZMl5WepZeLfY+SMdpxkqVNKtca1Vfp7t+6S6SMmy8Zl6yy/6TN+kOzbtltmjJxsWXfy0HExi9H8uuPp46cydfhEqfvzDzLur5GqLN5nPMlv3hIF1WfcBPEk4zeZ5cD2vfKu4HMh7ByXEEIIeZdQIGt0bdxBvIm30/sQSJwiqYxeNlmunL8ow7oNlMvnLsknX3wmP/dsLxEiRFRCEuL3i68yOP59oHCGiAaXzlxQi+LNGy3dy7J63nKHvz1/8qyyVH2cJKHcvHpDgovR9G5evS7rF69W/8/WxOfQeWPk18HdNXG4Rp48emLZ787NOxaht2b+CokcJbJU/rGGJhwzycGd+00f10h6RssP4hViEUJxWPdBlvXThv+nBjys2bBkjbImQ8DCmpiraF5Zs3ClFCxT1LJPvVYN5eCOfdK6ahPtsG/UuoWT5waxWtdr9aN8kSWj/Fi8luzetMOyfs7YaRItuq/6/8ieg2rR6TV2gFy94LweGMFMfo0w/d9JKs9VG9XSROMIed8xm9/cxfLJ1tWbJHv+nMoy/C4FMp8LhBBCyIdJqLtYJ0+TQnqO7hfgJnnnsHKlw3e4D9pTvm5lWXRordpv1LJJkjRVcpvtcKmDa137/p2VO+e4VdOUGyfSxO8+z/Q/m/2tXS2dub7pLlS5iuaTWTuXKDfeqZvnSbovvwiyr5H0QNZc2WTsymmy6eoe2XJ9v3LVLF61tM0+OCbSKVmtrBIC1mnbu8N+lv5ztb5AmSIq78ivOs8t8yVS5EimytnMceGeCvdXuJmivHuNGyDxPo4fJL9Gzq+39tsDO/ZKk9LfK+vhqSMnZOWcpdK2VnNp/FsL5V4J8ZsoUAhDUCPNkUv/s3wH50+dFbPA2njh9Hkpr1kpvYEn6cFyO/3fAJGVp3gBl/vuDxQJCRInDPZxXaVnhDK1Ksgb7dwnDxkXZJu9hXDV3GVSsGxRiejjo/IIaysEqzWojxgc0cWxjvWAAShft4oS0tbiGDx+9Fhu37glIYWZ/ALcM2VrV1TizhEP7t3XrHHTpFbz75UHhDcw0r4A3JeDZ4+Szdf2it/NAzJkzmjNCp/c4X7u7l+jxzWTX7TXuK9Rb9A2OCtDPhfez+dCzsJ51Lk4mnpiz09dW6tyq960rqw4uVkdG3Uhddo0ln2Wn9gkLbr/4jQN++1G7yOQ6duv1Hm7qgdGcXdfRogQQf5dNEFm7lisPGks55v7G9n98LiUrlnBVHqEEEKCEuoCOWmqFPLq1Wv5p9sAaVauvvRu1VU+y5BOhs4dbbMfHrpd/+2jdeb3KOvSIc3S9XPPdg7TjBY9mvRq2Vkyf5dVfurSWjp931oe3L0nDdo2sdmvVPr8arG2wjkCD+v6bRpJp3qtpUr20krM/DH2ryD7GUkPrsBD5o5R59O2ZnNpU72prJi1WJKmtH1glf+qqEpr3aJVcvLwcUvaWB4/dOymh4d79FgxpHW1plK/SA3ZtnaLepgCo+Vs9LjoJA2bP06JAojYQZ36SI5CueUfzQrqbK6gs/P7Ju93kjZjOun9c1cljIpVKS1zdi9THabvtOseQftLmiqZJn7PqXmnEJGwJL94/kJ9Ig1YkF++eCnXLl4VT4ArN9x4jc5zDIn0Thw8pj7dda5gIQZnj53yynFdpeeOjNm+VKL8/t37bvdFfbp/555ky5NduVc7suQe3XdY8pcuJKWql3MqoOBui/pwQBPI7xoz+QWJkiWW7iP7SpPfWjrdZ5ImtlGnIfSCi9H2JfXnn8iEdTOVe3/XJh2lU/02moiJJ8MXjLeZJ26Nq/bF6HHN5Fd3r962ZrP4aVbktBn/F2SKBZ8L7+9z4dqlq5LqszRqQGPunuXKcyN2vDjijBixYkqZmuWlcck6Uk4739davobOG2upz/u37VH3ryMwIIB7FfuYuR7ARxvw6zSom/Iiwb2E9slRPTCCkfsSz8jff2wn8RMmkFY926t1GKToNeYvWTF7iSyeOs9UeoQQQoIS6i7WO9ZvVYs1mHuKkdu02oMaD2PwvdYRgQWxs/ZgwAMCbndo/DH6bM+8CTNVZ6Rl97ayZdVG2b5uq3IphfXKGriNghfPnrs8RzzYB2gPelg1waSh4+XPCYOCuLIaSQ+juRB5o/sOt7h/4vzs0S1rT588lVea8NPTdsWNK9elW5O3AZmO7j1k+d9oORs9Ljorjx89klZap/T502dqHax3/ScPVZ1WfZ6pkfPLo1mG4H6LjhY6r3+M7i/92/8hx/Yfkaa//6zcaz+KG8fiPp1EsyqhI7Z2wUopWK6oJP8kpbIsXzp7IcicXKPAjbd5t18kh2a12LJygwQXT9LTRRc6WNZgHi7KIFKkyMoNGta3/waPkXMnz3p0XDPpuQOdNCN1U2fVvGWaRbWCcp0d3LmflLMTSQM79ZYUn4xQHcwuw3rJgZ37lCfB/Imz1AAISBBo3bpz87bld3ATxwJevXylBk9CArP5NQLakEVT5iq38dljp6mOvacYbV8gEHF/NylV11LvMDcdlsQSVcvadLJ1XLUvRo9rJr+wGJ89floJpS2rNkkz7ZzRVswaPdWyD58L7+9z4Yw2YFe3QBVlBS5bp5LUafmDJqbbyrqFK7WBwJmyc+M2G08TiOr+7XtZ2jGI/YUHVtFhoUEAABAASURBVEvh8sWVcMQgCp4n2A+/w3W/qA12IY+ZvsmsfqN705ipzxCaf//aV3Zs8FPffWNEl67De3s0ZcfofXn7+k3p0qiDZg0epeJFlK1VQQ109GrZxaP0CCGE2BLqFmR0MjD/cfLGObLuwg7lyjVicYDbbLyEb92yYFXDA8r6gbhV6+Q44lFgIJRHmuDSR7efaA/p6DGiiyfgmCcPHbN8x9xR4IlL6rmTZ1RHqU3vjlKofDGnQac8YbUmPpxhtJyNkiFrJtm7ZZelEwT8tE4scDZK7+z8Pvnfp3L8wFH1f6UG1WTFnCUyc9QUNd/w98COL9AFMsRw+iwZZPeWHep36TWxnERbd94DgacDyyYEN47vDLgGY6ReX9CBCk569ti7FevkLJJXufhtuLxLhi8cL0unL5BBWofM0+OaSS845+0IuMuW1KzD6MReOnsxyHZ0vGvk0qxAperJDK0OwGL069/dZfzq6RYB7Oi4v/z5q8oTlt+H9pSQxEx+IZ6yxEgrNXNXcLnfhEGjlQWreJUyEhyMti/ZC+aUTcvX2VjC0ZnHFAVn8/xdtS9m2zV3+YUFL4PWjmwNbFMgmu7dvhvEzZrPBfeE1+eCDtqKIV3+khLp8iorcwTtnBGvAa7t1uB6HNr11kp/MdDTI13m9Or7/m17ledCKk1wo+3uN2mI/NC+qeXccBy0nwHHNH49cFwE/9PRYzd4Ug/M3JcYAIXV+q8p/0jhCiXk1/qtg3gReHKfE0IICQMCGe5tnQZ2lXWLVkvLSg2l2ndlpEPdn9U2n0gBBm48xNFhunvrjs1v7b/r6J0lzBXU/4dl0VOXIliuYJWypO8fkKb1/Duj3Lp2U5qWqy/Pnj6VHiP7ybLjG5X7GCLgBpfrl6853WaknM0QM3YsuRfYmdCBpQDlFCvOR6bOL7rWWXl4P2D+JuYcnj58wrINI+UPAh/uePhjfmni5ImVBfnwrgPKpTJ91oxKNOsRrD0FkVnh1omoxI6AtVV/9RAWzEkLTnr2xI4bW33e1YSANXD7a1CkhjQrW1/WatYTWFLgguzpcc2m5wpYceMnSmB4f7iRL5+1WOvYTXS6j//r18qqNVCzzlX9trR0b/arCo6ln6M+xzhugriW30weOk7lCfUlJDGbX6OgU43BgwZtG1vcX61BmTjD3/+tODTSvugDPZhPCkFkveBVVRCujnDVvpht19zlF3PU0e7v2rRdzbNExPUd6/1UFHQ9CBufC8YIr88FeyJpA2RIA8dAGdtHBIegtb4e4JH2XIHXBzi2/7A80yzgGbNllmx5sytr8Tf5vlP1COv2+b0VuWauB+qBtcfK68B71Ww98OS+XDBpjgp4CCv44d0Hg50eIYSQAELdxbpUjXKyaOp8FRVWJ3malDb7oBODTg/mGFljHxwkvLBn80614AGWJefX8tvgHuoVNJjPFRxev3buXmyknM2Ajkccu/lgGJVHp+DhvQdi5vzgthcjVoA19obWWdIDbgG4AseK/TY6MKzIcMPGsU5o1puDO/dJhfpV1Qj/Yi1/wQGd8YtnL6gAUI44c+SkEmE6z6ysJJ6kZ48+9/jEwaM26x9o5YkAXGC7JhKmbZkvLXu2k1Xzlzt023R3XLPpuQKdMlirIe6Nzsv9tX4bMQPcq9GJT53uU/UdIvXaxSuateqtRQrWaCwh5Vqt40l+jTJuwEiZsW2Res2ZHt1cBxa5CHZzOOEqr7Y9s62H7toXiG3MEYXr+iQHwcZgVXWEq/bFyHHN5Fe3FDsKapU9fw4VyI/PBWOE1+eCDkQpAt0hsBrugWUzFkntvJVsXMUBYhZg8AQiWCeONoimT8WAKz/uX1iLMUiybOZCKVurohpsxSArBu6sCanr4Qyz92UUbdAIQcwQrBAxPBA4zvo6enqfE0IICQMWZDzQ7tlZzPKVLBhkv2P7DisLnjUZA+cNhVfwAEMU3kVT5qkgGngQ24MOh68LV16jGC1no8c9vOegipqpW3NArmL51OchzbJrhnPHz1jE4dwJM1WnDZFLIY5b9+poUy4IkJRHs44imBM6PBDIcLH+OEmiYLlY68wbP1MqfF/VoVULlhAIS32x76CZTc8aWDEQgRVW8k1L1zndD3UG7oaoLxW1dIN7XKPpOWPR1Hnq+tRu2SDINk9ee4SouvYgCjGsiPet6i/mWmfJlU3r2GaSd4nZ/H4UJ7a6DvlLFxZ3wLq+afn6IEGjACJ7J0+dwuZeSPlpavXpyFUduGpftq/zU8IA99O5E2dsFswJ/T979wEeRdVGAfikYULoJSAdVJCqgo0iVRFEepMiiEgHpRd/palYKYoioDRBmnTpIFUIvXeQ3kNIQhICIeWf7ya7zG42ycxmAwHO+zzz7O7sZGZndpPsme/eOylh5O+aSGx/JUyVf7OS6q8qfVAtU4dardXv/Bu6Ztb8v5Ayafn/gvxPWLhvNaatm4uipYtj5IAReKtIeTXQWmJ/e2XkawsZWVrC+fEDR6zzpB+yBOTXa1RSTfGl/+57nVurkyqWAbrsGf08G5Hc3wMzv5e9RgxUJ5P7tOyGkQNHqP7VcvLY2fUREdF9D72CLP+kajeri6XaP5/L5y+qPmlvNX4nwXLTRv+O8cumqetnLp+9RDWReqe5c81ChfRttFQt5cu39z0fNTKuCAsJU5cjSY31yT9GORu+bskaVQV7ukBetOzaFtvW/euwGaV8iWzaoaX6pyp9cqX5llRRzQ5GZfQ4G93uzF+moZZ2Rv/HeRPUfWnG9vHwvmpgLalKmiF9pL7/c6x2/L5QZ+y/6T0cw8Z/o0Y2XT1vufoCZ2kSKSFYqnfW6/XGVw2liqRvYi0Ddz0f3/dMS4nqvZBr8Ao59ok1WV0yYz66D+2doL+rs5Jan4R6qZ7Jly55b+TLjQy8Ep7MmX3peyYDx7Tt1UE1p7YMXmV0u0bWZ/T4SfVi9vjpaN+vi/oMSKiRWxkYZ9nsxWpgJDOGT/wOUVFRahsBl+NaE7To0ladOFgx92/rclNHT0S1um9i3OLJ2t+G39R7X+T5Z9W2U7OKbHZ/5b2VwcbkC719ldQRuTaw9LeWkd1lECKLRX/MU8dfRheWv3+Zs2VGu96dVJ9tGZjKwujfl3HDR6tL8YxfOlWNfB58I0hdHkmuo718zhLV/NkMs3/XktrfshVfVb/PK7X3+6DdSOV7/XfZXAaN/xce3/8LmbNmwTbts92/VQ/rYGFJkZMn/X/4XH12pFVF9yG9E1y/XUKwXIf7wulz6rktqzepAC6tQSQ0Wjj7eU5Ocn8PjP5eyut7r/P7aqRw6VM8b9Jsdcmxr6eMwnvl61s/V67+PScielI89IA8atA3WsXAC7+v+lP7Mp8Oe7bsUCNa2jetkxEih3UZhA4Du6Pvt/9TzVCnjJqArp/3hDN6ftk/wfViZWRHMWXURPz0+fcww+j6JOBJn0EJL3JtSGn+tWHZP+oyG45I0JHmX3KdR1leKoKV85RDaMgtmGH0OBvdroyE2aNRB3Qd3FMNdiJfSP5dtVGd5Tf7BUIu63H66Cl89tMX+F/7PmpkTf3omt/1uz/okiUEy/YtpDLxivbFWD9iaCXty8KAkfdH9Hy1agU1iYq5XkhwXV0LCePrFq9Sl5pyhaTWJ9fZfLF8WTUwjFyyqOM77ye4rm9iZHRVee/qtmqkvviY2a6R9Zk5ft/1/UKNONv0oxaqn7A0md+nfRFNrCKTFGkKKCNby+VzZDRv6W8s65kwYqwazdgiIjwC7Wu2UpdPaq59UZQv4jeuXseciTMw4auxSE2u3F970g9yz5Zd+LBfZ5uALCcxujVoj44Du2HQmKG4HRquvqyPHTLSplm80b8vaoTgqk3U7+/AUUPh4+Otjq/08zXSMsKe2b9rSe2vfHmXwCXVZXsSKuTvv5y8kdDF/wuP7/8FeW8tI0MbEXH7NkZ/+o0WyPup8Rfk2tkyqrO+X7L8jrp7uFsHf5MTgxIm5XXrB3pz9vOcUkZ+L6Xv8FDtBLL0P/5n0Srrz8pYDX/tWIbB40agr1ZVNro+IiJKyM3APDfdPMt9d92tZfKInzzjp3TaJOWrrFXylvN3dX89erzIGfqJy6fj0tkLKgzJaKRSEZDBtyyXGCF6EkglSK4bKyNfPwlfYp+0/SXXk8AuFdU3ni4LIiJ6fEkr0o2XdpfX7kr/IGlCKc0Go+Kn6PgpRjfF6m4tZ0L196GbZ/XQK8hEQkJw68qN0GFAN/ww82d11l6qSNK0tnbRysk2OyZ6XEi1WC4N9aR40vaXiIiI0jYGZEozpKnxDwO+UgOOZPPLgae806mBROwv3UFERERERJQa2MSaiIiIiIiI0rQH1cT6oV/miYiIiIiIiCgtYEAmIiIiIiIiAgMyERERERERkfLQA3KbTz7C3vCT1mnDhZ2YsnY2qrxTHY+a16pVwKRVM7Hp8m41Td84H+36dLJZRh5vv3kYrvL7yj9tjl9KlzNq7Rl/m/Xpp2YdW8EsV68vnfdT+OTL/pi8Zha2Bx5S68lTMC+IiIiIiIgSk2ZGsR7WZRBuBgSqy/s069QaY/6agIEf9MKqv5biUVCjfk38MPMXbFy+Dt/2+QIeHu4oWa4MGrZtiikjJyC1DGjbU4323KBNU3QY2C3Fyxk1vOunKoTqVa1TA3VaNMDWNZtglqvXl943PZq0fw8Htu/Fvu178GqV8iAiIiIiIkpKmgnIOzb64/K5S+r+uiVrsOzoerTs0uaRCchte3bAwR370KtZZ8TGxg2EtmTGAqTPkB6pKfBagLoNCQp2yXJGbVqxPsG893t8iL1bd+HimQswy9Xrk0tGVcn7srqWcqvuHzAgExERERFRstJkH+RbwSE4ffQU8hTMZzNfmjBLs2VpMrvh4i58NXmkqjhbrDyxGT2G9Ul0vfbPP1uiKH6cNxH/Xt0L/4AD+Gn+b8hbKF+Cn5PlpIlutbpvof/3n2Pdue3YduMgZm5ZBE+vuHMM2XPlxKWzF63h2OJ22G2Hr6X0qy+qn1fr+XchipUp7nC7Rl5fWlCoaBGUee0lLJ25CK6Q0vXJ+yDhmIiIiIiIyKg0GZDdPTyQO38eBN8Mss4r/lIp/LJoMsJuhaJvq+4YPehrlK9RCT8v/B3u7nG7sX/bHpR6uYzDdUqAzZU3t1pGSACbun4u/PLkwpDOAzGoXW8tbGfDuMVT4OHp4XAdEq7TZ/RFr+Zd0O6tFti2bgvc3OIuEX1032FUfbcG6rxXH0/5eCMpHtr+DRo9FLPG/aG2nTVHNnw56QebZZx5fQ9T/TZNEHnnLlbPXw5XcPX6iIiIiIiIkpNmmlh7+/io5sgSFj/s21kFwwVT5lifb92jHcLDwtCzWWfcjbij5oWHheP7GWNVZdn/n3+xf/sedPnsExVapYJYvV5NXPjvHE4ePo7Sr7ygfmb/9r3qttvgXoiKvIfOddogJChEzTu8+wCWHdmA2s3qaZXLhQle4/X7QvopAAAQAElEQVTL1zBUC6sWR/cest4fNWgE8hcZr4Lu4F++woGd+1S4WzTtL9yLvGezHgm4Yz79VjUrFz6+6TFk3AjkfNoPAVeuO/36HhY5ofFuiwZYv3StOoGR1tZHRERERERkRJqpIM/fvQJbru3H0sPr8W7Lhpj+0yRM+v5X6/Mly5bG3i27rOFY+K/ZrG4tVeP92/YiQ6aMKPhcYfhm8MV3039C+/5drMucPXlG9U0Vr1WvgM0r11vDp5Bweu7UGRR/saTD17h24QokRvpPt6jYAJ3qtMWciX8ic7Ys+HTMMDUit1c6L5tlJbzv27bb+vji6fPqNkduP+s8Z17fw1KpZmXtted0WfNqV6+PiIiIiIjIiDRTQe7XugduXA3ALS0QXjp30SYIiwyZMyL4pu0AU1JBjroXhYxZMqnHx/Yfxp3bEVoYfgGhwSGqWvxKlddVE2yZt88/LpRKhTJj5kx4p3k91Gxcx2adEmbPnTjj8DVeu3QVSYmJjsaODVvVJBq0baoqw9LsetEf86zLSUU58m6k9XG09nPC0p/Z2df3sEhz6MDrN7B17Wa4gqvXR0REREREZESaCchH9hy0jmLtSFhIKLJoVVk9qRJLqAwNvqUeR0dF4/Dug6paHBsTgxVzl6Beq0aq/3KJsqWwMn5EbAmy0nRXmkBP/2lygm3d1oK3I9HR5gZ9kubVg0YNQaFiz5j6OWden/3gYIkxupxRWbJnReXa1THr1z/U605r6yMiIiIiIjIqzQTk5BzWAvQbtarCO72PqhKLim9XUbeHdh2wLif9kKVPsm/GDJg+drIa5fq9zq1VRdYyQJfYvt5fBefz/51zSRDLVzh/gssR5X+moLq2b0hgEMwy+/pCAuOq69K0O+RmcIqXM+rdlg3USYrk+kRnypIZNRq8jaAbN7Fh6doHtj4iIiIiIiKjHpmAPPOXaajVpA5+nDdB3c/ulwMfD++LY/uPYPsGf+tyEoLlmsQXTp9TFektqzdh2rq5qi/v2ROnrcuNGz5aXTJq/NKpajCw4BtB6rJSEsKXz1mCNQtWmHp9wyd+h6ioKHUN54DLV9Uo3C26tEV4aJhWyf4bZpl9fXv9d6nm5j2/GoDFf8xTzbalKi9VdWeWM6re+41x8tAxnDh4LMnlZNA1GbxMBjZLKtC6cn2V3pYTKt4oWjruEloVa1ZRgVqaqMvAbURERERERHqPTgV59wH0aNQBXQf3VINv3b1zB/+u2oiRA0bYVFglILt7uGNr/ABeEv7kusry8/rmxaePnUKbqk3U+gaOGgofH29cvXgFO7SwrR+d2ihpCi19Z9v17qhG4pY+tPJaJowYq9ZrltnXJycDPu/YD90G90Z9LWTKSN7VCryKYLvqtdHljJAK93Mli2HUoG/gCq5e3+c/f6mCtIUMmiZkADhXbYOIiIiIiB4fbgbmuenmWe67624tk0f85Bk/pdMmGb45a5W85fz1ozETERERERERGZU5a2ZsvLS7vHZXKntyHV0Z9TgqfoqOn2J0U6zu1lIp1d+Hbp5VmrnMExEREREREdHDxIBMREREREREBAZkIiIiIiIiIuWRGaSLiOhRsDf8pKHlXvJ9DkRERESUtrCCTERERERERAQGZCIiIiIiIiLloQfkNp98pJokWqYNF3ZiytrZqPJO9QTLvlatAiatmolNl3erafrG+WjXpxNSolG75pjtvwTbAw9h7Rl/jJ7zK54pbq7po4+vj3rdHw/vm+yyC/etxoRl02zmZc+VU+17hwFd8Sgws78Wb9SqqvZx3bntcHc39rGrXLua+pn8zxRESvy+8k/1vrqKK9dXo35NNP7wPTxoD2u7ruTr645PPs2FJZuLYuuxEpj/z7Po3NsP6X2d/7NWvVZGNGqRDWlZ3ufy4+WaFZBaGvdshbqdmyK1pfZ+EBERETkjzVSQh3UZhE+adMSY/32Lp3y8MeavCXi76bvW5+UL/fil0xB6KxTf9vkCP/T/Ckf2HETDts5/kev99SB8NvYLHN17CJ916IdJ3/+KTFkyo8xrL5laT0R4BGaOm4ZmHVshQ6aMeNw5s7+Va8ed8MiaIxtKvfICHqRL5y7iyvnLcBVXrq96/be1oNocD9rD2q6rpHvKDRNmFVJhdsncIHzW8wIWzQ7GOw2zoGgJHzirWq3M2jqzIC0rVeFFFC1XHKnBzc0NfgVy4/r5K0htqbkfRERERM5KM4N07djoj8vnLqn765aswbKj69GySxus+mupmte2Zwcc3LEPvZp1Rmxs3LWcl8xYgPQZ0sMZJcuVQese7VQo/mXYaOv8WeP+cCrkzv51unqNEhon/zAejzuz+1vp7SrYunYzXqtaQVWGD2zfiwdlSKcBcCVXr4/Ma9MxB54v7YOOLc5iz7bw+LmhWDDzJrx9Hu+eIzny5dIC7FWkhqy5smsnH9Kl2vr1UnM/iIiIiJyVJkexvhUcgtNHTyFPwXzWedIMWUKVJRxb3A67DWfUbdUQsTExmPHT5ATPhWlVansZM2dCtbpvIjgwCJtWrIej1zx/8iy06v4B/vxlKu5G3EFKla34MroN6YOipYvB3d0DF06fw9TRE7Fy7lKb5Z4tURQ9hvdFuUqvwMPDAzs3bdeq7MNw6ezFBMv9tXMZer/XFa9Ufh21mr2L9L7pcfr4f2hTtQmi7kUZ3q6Z/S1a+nnkzp8HE77+GT7pfVRA/nnoqATLNWjTBO37d4VfnlzYv30P1i1ebfO8NLVecmCtOonxTov62mfkJOZMmIEBIwcjPDQcfVp0xYmDx6zL60cT3rB0LXo175Jgm9JEv/P/PlbHpOdX/ZG/cAGcPnYKw7p+iuMHjtosa2R9Ro/f9puHVRBxtO7KecohNOSW9bGR9y1f4fzo9GkPbduvIkfunNrxCMOW1Rsx5rPvEXgtwKntSpeG7kO1/ShVDBHa+yvrGzlgBG4GBNrsb3Kv79Uq5VG7eV0smDIXe7fugivUa5YVh/ZG6MJxnPDwGDXpPVPUG90H+KHsq77a7wewy/82vh96GZcu3LMus/V4CaRL52Z9vOtMSev9ai8cQ+itaJjVtV47VZEt/+YbmPXrNATduKkd04oYMXmU6qagV7J8GbxY/VVkzZkVIYEh2LFiC47vOmx9vujLJVC7XX3r4xx5cqLE66XV/VP7jmPZbwtsli1V4QVkezqnao0TejMEe9fvxMHNe2y26ebuhtdqv4GS2rJP+TyF0wdP4vJ/F9Rz1y9cNb2+Jr3e1z6L9xB07SaKvVwc7h7u2ms7gQ1zVyMq8p7p/TByXCzqd20GD08P7F6zHa/XeQM58vqp34v1c1fhxK4jICIiIjIqTQZkd+1brASq4JtB1nlH9x1G1XdroM579bF28aoUB9BSL5fB+f/OISQoxNDyufLmxrAJ36rm2I4Cspiuhe3mnd5XQU+CW0pkyZ4VPy34HTs3+KNvy+5qXomXSiFPgXw2yxUqWgRT18/FBW1fhnQeiOioaHzUvwvGLZ6CRuVqqcf2egzrgwNSjdcCXuTdSLzVqLb6Im9mu2b219K8ets//yKnFt66Du6F3PmextWL95txShgb8uvXWDZ7MZbPWoyXK7+GT77o53B93um98dXHn+ObaWOQQztxMuiDXqo/9Id9O2Ng257W5eqUqKpuv5n2I5Li6eWJdr07YlDbXrh79y6+njIKX076AU1fqWOznJH1GT1+DV6sCTnkfb/9H/IVKYCeTe/3pZdw60hS71uegvkRpb3XPw8dietXrqmm7O37dcHYBb+hZcUGprdbXHvNvyyarJ1s2Ya+rbojW87s+OTL/vh54e9oXbkxYmJiDL8+eZ8LPlsYk9fMwhktNC+YMgd//7kQITeD4Yys2TyRJ58XNqy+leyyhZ5Jh8kLCuPi2UgM639J+32IRfvuOTF2WiE0rXlSexy3XOPqp7TXGoven+dGvoLp0Puj8/ePS1gMnCEnWOQ4vF6jEqb+M1d1CZFjI/svJ5YsqjStidKVXsLutf5aQL2IAs8XRq129XBbO+lz4fhZtczZQ/9hyuBx8MufG3U6NMLSifMRcPGaei4y4q7NdvM9WwDnj57BvvW7EHnnLgqWKILq772N4Os3resTb7eth8KlnsXWJRtw82ogXq5ZHpUa1MDtW+EIDwkztT55n3Pm94OnpxfOHDyFqUPGI3ehPFpwbY5bN4KxY+UW0/th5LhY5MibS3ttd1C+bmUVokO0beYq+LTNfhAREREZkWYCsrePj2ouLV/sJehIFVG+SFqMGjQC+YuMV8Fl8C9f4cDOfVg9fzkWTfsL9yLvmd0csvvlsDbpdpWAK9e1L/4L0LbnR5g3aZbDcGqUVOV8M/jit2/HqS/WYvv6rQmW66aFTanOdK7Txhr2D+8+gGVHNqB2s3pYOnNhgp+5fvkahmph2kJCv9ntmtlfqRhLMJKgtGXNZhWQ39Dm/fXbTOsyH2gB9fyps/j8o36qlYA0x5bwX63uWwnWt3DqXBzcuR8fD+urrW+Ten1y0qJ6vZo2y1neX/lSnxQZNGzkoK9x6sgJ9Xj62Cn4Zupo5HzaT+2jmfUZPX5XzsetK+J2hHr/jHwWk3rfdmzYqia9m9dvYNLqWXiuZDGcPHzc1Hal+0F4WBh6NutsPRkVHhaO72eMVScz/LWTHUZfn1Tk21RrikLPFUa99xvj/Y/ba2G6L9YvWa2qyhLC7VuGJCV7zrg/W0GBUdZ5Xl5u8IqvAEfdi0VkZNz6uvTOpR53bXUWISFxn88jByLUwF616mXBsgVxIf3Kpci44xIRqx2XWFy+aP5vip58bqTSLkH4/Y8/VPOq1KmhWqLoK/rPlX0eL1YthxVTFlsrneeOnFbhUqq2liAonzkVTosX0U5OxOL8sTO4d9fxa1w3e6XN44snz6NM5ZdVYLSsL3+xQlqVtwRWTNa2uztuu7cCg/HBsC7a8udMry+LX1bVMmH/xt3aFNdKQF7jlTMXka9YQWtANrofRo+L8Naq8RmyZEDglTv4a9R069+hwCsBICIiIjIrzXTWm797BbZc24+lh9fj3ZYNterkJNU/2EK+yLfQKmGd6rTFnIl/InO2LPh0zDA14rVXOi84w8yXcglPL/k+h5aVGia53NTRv6lqc62mdZESZ0+eVl8ke48YiBoN3lYVV0deq14Bm1eut6mEy5fzc6fOoPiLJR3+zNqFK5DS7Vokt79SUS2pVeu3asFYSGiSZuoSmvWKlSmugqT+PdmqhV9Hwm7FVYXCtIqnpep5Wwtv0qzXGbLNk4fuN80OuBJX0cqR2w9mmT1+ZiT1vknIb/JRC8zYNB/rz+9QTanHL/1DPZfNLzvMKlm2NPZu2WXTUsM//j2U1hdmX584e/IMfhr8A2oXq6wqqW7aax6rVaSlebYz9L++vT7LjU2Hiqvp0xF5rPNfreSLf9eFWsOxCLgWhfNn7uL5Us4N5uXu4YaMmTysk6+DUbOP7Y8LdfXb8/2FnAAAEABJREFUNLHOk8+qdE3IUyi/dd4rb1fE9QvXEjQDDtKqsxmzZU6w3pz5cmkV2aBEw7E0my7xehnV3Ln9Vz3QfUw/dBvTH+m8vRARer85eqmKLyJcqxSf3Hu/G0FEWIS6DdA1rza6vpxaRVgc3Gw7toBUlr28vEzvh5nj4he/7a1LNqbopCQRERGRSDMV5H6te+DG1QDc0oKejBLsqAl1THS0TaWsQdumGDJuhGp2veiPeTBDqjvZc+WAq108fR5rFqzQquCdsHz24gQhXPYhMVJRsZBj0aV+O3zYpxOGT/hOVdelCju0yyDrAFfSFF0qUu80r4eajW2bA8tJg3MnzjjczrVLiQ+MY2S7Zvb3jVrVVHjbtXm79qX6KTVvxwZ/VNWqad7pfXBHq2TK8xKkpY+mnv1jC8s2pA+55b40+ZU+iM6QFgiW/tdx641bpzS9Nsvs8TMjqfdNWl10+exjjPviR/X7ERoSisLFnsGo2eO042J+PzJkzohguybQUkGW45QxSyaYfX16ntpnU9Yh25BjHH7LXDPYmzfi3qss2e6/3zMnBWL10lv49pf7TdktQbZ2/cx4613bUCUV53P/RcIZJcp4Y+qCItbHF89FokHVkzbLSED2zZhBtSiwOL4/LowWK/28uvXN7KsFRT/1OZbQqSf9d88e/i/BtiVYBly8DkckjNbt1FQt4//3BhUwJTAWKvkMKjeugRuXb1iXzftcAa16e9b6WRcZs8a9r9fiB84ysz4JqRKw7au2mbJnwaWT503th9njIstGa59LqUYTERERpVSaCcjSHNVsk2dpXj1o1BAU0oKAWYd3H1SXucmcNbPhfshGTR45AXO2/a2aVMpgTnoS/N3srgPs4RH3+O4d25MCe/7dqSYJwi9VKIf//TgcX08Zbe0LK2FbBhSTpubTHQw2JlVVR6Kjk+5Tmdx2zeyvpVLs6LrBr1Utj43L16lwK2FYAoWehP9HkdnjZ1RS71udFvXx98xFNq0u8hUuAGeFaQE7Szbbyx1J03EJtKHBt0y/PiGXT6vXuhHeblJH/Q6smPO36s+sbypuxM3AKFy9fA8lS99vMXDxfKSaIiPvv4aY6FiEhUZjzbJb+PP3GwnWczvcub7FZ07cxUfNzlof37mTcD3H9x9GsReKW/uICwnN8pkoag3IcZ/vtX+uwJUzCf/2Rdr9PZB1Zc/jpwbTciRf0YIoXOoZLPp5Ds4dPW2dX7bGa+pY3LgU1zJCTiT5ZvJFWNAtu5+P+7xYLvFkdH1CLg0Varc+GShLmj6fPXLa1H6YPS5Svb5xOcA6EBgRERFRSjwy10ORUXrtyajGUpUMCQyCWX/PXKi+rLaO7x+o5+gyT3J95IYfNEPVd99EcmQk5c0rN6iqnj0ZWTpfofxq2xYFnimkbi+eueBwfRKEd2/eoQY2kr7Z+p/dvt5fDagkA46dPXHaZpI+oSmR1Hb1EttfCVPl36yk+qtKH1TL1KFWa1WJekPXzPrYvsMoWa60zc8/6Oslu5qR4ydB1EcLnikl1fhgu9+DKu9UT3T55LZ7WDthVbbSK2q9FhXfrqJuD+06ADOk+fzCfasxbd1cLRwWVyNhv1WkvBpozWw4tvh7XjBefDU9ipdJupn0ji23UbyUD86fvYezWsVYP12/GpVg+bBb0fD2TbolgoySvW9nuHU6djAiwTIShmW/9Y4fOILCRYuokaDFbV3lPOhaYIIpPMT2BFemHFng9ZQnbl694fB1ZcmZVd3e0P3eZ8qeWfU1vnk1wNr8WFqqxNidzJDQKs2uI8JuIyw41NT6hFSEZWRu/QmBF6q8jNuht3FyzxFT+2H2uEgFObFqNBEREZFZaXIUa0eGT/wOUVFR6hrJAZevqlGuW3Rpq/r1rZj7N8ySayrPHj9djfQrA3ZJiJPbNxvUUiMpy0BQehJwZHAw+UJvXyV1RK4NLP2j5bI3MgiRhTQFf7NhLTW68PLZS5A5W2a0691JVc9lYCoLCeJSbZP9vXrhMp4ukBctu7bFtnX/2jTTHjd8NKZvnI/xS6eqQc2CbwSpy2O9Uasqls9Zopo/m2F0u0b2Vy45JFXhldr7I8dbb6//LtX82mLa6N8xftk0dV1lOS4yivU7zevDWdJH3TdjXACUkyje93y045JXPQ4LiesLmhrrM3v85ORC0w4t1ckXaYIdrS0jg5U5GiU6KdJfu3azuliqhfHL5y+qPuFvNX4n0eWT2+7MX6ahllbp/XHeBHVffjdkpHAJfts3+MOMzFmzYJv22e7fqod1sLCU+mNCAKrVzIifpxXE9Ak3tAB8F0WefQrZc3jZVJHHj7yGqYuKYNyMglg4KwjBN6OQJ186VKqeESsWB2PtMtuq58mjd9GkdTY0aJ4VB/bcjhtI6sw9m+4PyZFWHXIi7PkXbMcAkGP3vG5cAAmiMuBVpYbVtMCYTgVGn4zp8XShvKop8fo5q2xXHN+dQAbYCr4epN6rMK2ab+nHG3Axrml0yQovYvfa7Sq0Vn+vlqrWS/No62q0n5PtFi1bHIe37sPdiLuoULeKquqe11WKja4vsxZ4ZWR5ec1VmryJM4dOoVDJZ7XA/QJW/7EsYb/gZPbDzHHx0E7CZfXLhgObbC85RUREROSsRyYgSxNiGfBGLscjI10HXr+B/dv2YMKIsTaXCzLju75fqBF2m37UQvVjlpF992nrlPWm1D7/3dizZRc+7NfZJiDLtWS7NWiPjgO7YdCYoeqSJRKexg4ZaTM68rmTZ9SX8u5De6tL7Eif6Q3L/lGX8dFTIwRXbYKug3ti4Kih8NGqU3I8pJ+vM9U5o9s1sr8S0uXLr1SX7clJBrnU0PMvlFDBYcdGfwzrMggdBnZX808cPIopoyag6+c94YyeX/ZXfdT1ZGRvMWXURPz0+fcww+j6zB6/JTPmo0TZUug2pJdaXipw9tcjNmLUoG+0ir0Xfl/1J7zSpdPeix1qRGlHTduNbFdGQu/RqIP6XH03/SfV/P/fVXHXQU7qRIkj8t7K5EoRt2PRoflZdOzph6ZtsmnB2BM3AqIwd3ogfhtzvx/s6VN38UHD0+jSxw/9hz8NH2931Tx751ap/CYc5+DveUFaVdobXfr6IVt2T3VJLLPXQbYM0KWvIEvfbemLXq91Y5tlV0xahAr1q6LcW69rFf30WgU3HFdOX7KOBK0nly7auWqrCqxlKpdTr23Gl79b+/1ePXsFG/5ag3Jvvo5XalbQHl/G5gX/oGH35jbXNRbrZi1HjVZ10OrTj1Tf4X0bduJOeITNckbXZxmga+mE+SivBe2SFV9CcMBNLJ+0UKseHzO9H2aOS/anc6rAbrlUFBEREVFKuRmY76a7tUzuulvL5BE/ecZP6bRJhi/NWiVvOX9X9/N9FFSsWUVdN1ZGvna2Kemj5EnbXyJH9oafNLScjIr/OKioBdlSWiie0H80iIiIiFKLjB218dLu8tpd6VcoTc9kxNWo+Ck6forRTbG6W8sE3a39feWRqSA/iqRa/Lh8CTbiSdtfIoqrIF8771wrHiIiIqK0xhWDdNknciIiekL45c9lHfmaiIiI6CFxWSZ1toIsG3ZLZL6ReURE9BiYOOBHEBERET0gZvKmUzk0pU2sHQVlBmIiemKxmwERERHRA+PyAm1q9UFOrBM0ERERERERkTP0GTNVcmZqDtLFYExERERERESulmpZMyWDdNkPj51UeTsGRERERERERM6xZMrEcmeSl28yylWjWOvv208xsbEIcnNzAxEREREREZEZkiUlUyLhdY1dFowtzAZkIy/Avl14NNxiz7t7uCKLExERERER0ZNEZUktU0KyZfLjXRlp6Zz4tgwsY2RkMGu12O5WBeSomOjDHp6p2d2ZiIiIiIiIHkeSJSVTwjYgO8qeek6NcG2mrJvYBpO67pQKyBFRd3Z6MSATERERERGRSZIlJVMiYQXZXmIZ1XAV2T2ZFSdH/wL0Cd4yyQ7c2xtw3F9L/YHuHh4gIiIiIiIiMkIypGRJyZTaw3uIy5j6zKnPooD5LGu7PaScozbe+hcqO3A3MubenKe804GIiIiIiIjICMmQkiW1u3dxPxwn1rT6gQ3SldRI1bC7b19Jlp2IPB58ZraXV7pAD09WkYmIiIiIiChpkh0lQ0qW1B5GwrZ6bMmcgONs6lR4dmYU68Tm6V9ggmbWQXdCg25H3x3t7eMDIiIiIiIioqRIdpQMKVkSjptXA8k3rzZVVU6unOvm4L5bIvPtn7O/H3s5/PrZ/JlyZfDy8ipzL/IeiIiIiIiIiOylz5Be0uqM7VcPTtUeRmhTVPxkKcJaBuyyb2qd1CBe0C3jkJmAbP/YTFC23l4Iu7arUJY8T3t6ehZjSCYiIiIiIiI9CcceXh5Ltlze9zXiwrEER304th+kC3DcpNrswF0w0iHYSBU5qef099ULOx96dUv+TLl906V7qkxMTDRiY1Lcl5qIiIiIiIgeYdLnOL2vr6oc68KxDM4l4ThaN+mrxo6mpCT5vNmAbP/YDY7Dsv0L0D+vUr9WSd6ZK0OOC77e6V9093BPH6OF5NhYBmUiIiIiIqIniVzKyTu9t/Q5DrwTe++r7VcPTtNmhyNuYC5L0+po3K8i21eQHV332HT1WLg5sZyjptP2k7vuvkf8Y0/dfa/4+z5ZvTNmLZalcIt07l7No6Oist+LioJ2i5joGAZmIiIiIiKix4ybm5sWit3l+sbw0ia5zrFcyul48JlZ8QNySeVYDfaM+82q9U2s7S8vnNiVlvS39vcdvzYYk1RzasttUiHZPX6SUOypuy+ThGVvuX0pZ7E3fDy9X/Z09yiFWLcC2nHLCtdcq5mIiIiIiIgevhitDhoEt9jzUTHRhyKi7uzaG3B8M+LC8B3cH63a0pQ6Cgkv7+RMOHb0OAGjAdnRsomNVp1cULYEY3e7x5bw7BV/a/+zjppyMzwTERERERGlLTF2j+1DrCXcSvi1DMBl38c4Bo77HCcXjJ0Ox8JMQHa0vNGQbB+WLcHY3W7SV5thN89+O0RERERERJS26UOrJdzqr2Gsn6efou2eS25QrhSHY+EJc+wH3LI8NrrBGN3yMjkKx5b121eeoZtvwbBMRERERESUtujzYYzdfX0lGLANwIkNwJXcBLggHAtnA6bRPsn6+0aaX+vDsP2tWzLbJiIiIiIioocrsYCqryLb39pXiZ2tGKcoHIuUhEsjIdlyayYwA46bVbsZ2DYRERERERE9HEkFVPuAG+PgvpFAnFgoTnE4FmabWDvaoJvd46SWd9Q8W9+kWr/OGCQM1nBwP6l5RERERERElPpik5nnKOjq58XYPQ88oKqxnqtCpZlqsuXWSHNsRz9rfx8G5hMREREREVHqiDUw31GwTS4AJ1ctdmk4FimpIOuZrSY7+nk32FaZGZCJiIiIiIjSPmcDcnK3DywYW6RGoEyumuxonpuB55PaRnLziYiIiIiIKHUYCcj6x6jjjSAAAAFbSURBVI6CbqyB5+3nOXqcIqkVKJMKtEYDM5K5DwPziYiIiIiI6MEwU0nW3zcaiFM1HIvUDpbOBuWk7ic1j4iIiIiIiB4+o4N2JXb/gQZjiwcRMo2EZLPPGdkOERERERERPRixJp+PdcFzLvegQqWRCrCRQMwQTERERERE9GhJrpps5HFi81zKAw+OWwrmJTWfiIiIiIiI0jajA3mZmedyDzIgCzcnnmMwJiIiIiIiejyYCcpGnnOpBx2QhZuLlnHlzxEREREREZFznA2wsS5axmUeRkC2MBNmGXyJiIiIiIgebWbC7gMNxhYPMyBbMPwSERERERGReCjB2CItBGQLBmUiIiIiIqIn00MNxhZpKSDbY2AmIiIiIiJ6PKWJQGwvLQdksxioiYiIiIiIHo40GXjNYqgkIiIiIiIi0riDiIiIiIiIiBiQiYiIiIiIiAQDMhEREREREZHm/wAAAP//ag1WZQAAAAZJREFUAwBJvG62RUYrPQAAAABJRU5ErkJggg==" alt="aba18be1166e87e800edf7d29223739d.png"/></p>
+<div class="joplin-editable"><pre class="joplin-source" hidden="" data-joplin-language="PowerShell" data-joplin-source-open="```PowerShell
+" data-joplin-source-close="
+```"># Registry keys can be modified to set the default shell for SSH
+# Choose one as default
+
+# Changing the default shell to PowerShell 5 by creating a new registry key:
+New-ItemProperty `
+    -Path &quot;HKLM:\SOFTWARE\OpenSSH&quot; `
+    -Name &quot;DefaultShell&quot; `
+    -Value &quot;C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe&quot; `
+    -PropertyType String `
+    -Force
+
+# Changing the default shell to PowerShell 7, IF Installed!!!
+New-ItemProperty `
+    -Path &quot;HKLM:\SOFTWARE\OpenSSH&quot; `
+    -Name &quot;DefaultShell&quot; `
+    -Value &quot;C:\Program Files\PowerShell\7\pwsh.exe&quot; `
+    -PropertyType String `
+    -Force
+
+# To restore defaults, delete the registry key:
+Remove-ItemProperty
+    -Path &quot;HKLM:\SOFTWARE\OpenSSH&quot; `
+    -Name &quot;DefaultShell&quot;</pre><pre class="hljs"><code><span class="hljs-comment"># Registry keys can be modified to set the default shell for SSH</span>
+<span class="hljs-comment"># Choose one as default</span>
+
+<span class="hljs-comment"># Changing the default shell to PowerShell 5 by creating a new registry key:</span>
+<span class="hljs-built_in">New-ItemProperty</span> `
+    <span class="hljs-literal">-Path</span> <span class="hljs-string">&quot;HKLM:\SOFTWARE\OpenSSH&quot;</span> `
+    <span class="hljs-literal">-Name</span> <span class="hljs-string">&quot;DefaultShell&quot;</span> `
+    <span class="hljs-literal">-Value</span> <span class="hljs-string">&quot;C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe&quot;</span> `
+    <span class="hljs-literal">-PropertyType</span> String `
+    <span class="hljs-literal">-Force</span>
+
+<span class="hljs-comment"># Changing the default shell to PowerShell 7, IF Installed!!!</span>
+<span class="hljs-built_in">New-ItemProperty</span> `
+    <span class="hljs-literal">-Path</span> <span class="hljs-string">&quot;HKLM:\SOFTWARE\OpenSSH&quot;</span> `
+    <span class="hljs-literal">-Name</span> <span class="hljs-string">&quot;DefaultShell&quot;</span> `
+    <span class="hljs-literal">-Value</span> <span class="hljs-string">&quot;C:\Program Files\PowerShell\7\pwsh.exe&quot;</span> `
+    <span class="hljs-literal">-PropertyType</span> String `
+    <span class="hljs-literal">-Force</span>
+
+<span class="hljs-comment"># To restore defaults, delete the registry key:</span>
+<span class="hljs-built_in">Remove-ItemProperty</span>
+    <span class="hljs-literal">-Path</span> <span class="hljs-string">&quot;HKLM:\SOFTWARE\OpenSSH&quot;</span> `
+    <span class="hljs-literal">-Name</span> <span class="hljs-string">&quot;DefaultShell&quot;</span></code></pre></div>
+<h2 id="powershell-remoting-over-ssh">PowerShell Remoting Over SSH</h2>
+<ul>
+<li>A normal SSH session opens a terminal, via which the PowerShell CLI Shell can be started on the destination system.</li>
+<li>Normally, executing a PowerShell command on a host to be executed on a remote host (remoting) uses WinRM.</li>
+<li>Requires PowerShell 6 or newer and SSH to be installed on all computers (SSH servers on the receivers, and an SSH client on the senders)</li>
+<li>Only some PowerShell cmdlets can establish a connection via SSH.</li>
+<li>The SSH process is started on the target Windows computer as a child process of SSH.</li>
+<li>The <code class="inline-code">New-PSSession</code>, <code class="inline-code">Enter-PSSession</code>, and <code class="inline-code">Invoke-Command</code> cmdlets have a parameter set to support this new remoting connection.
+<ul>
+<li>Can use SSH password or key authentication</li>
+</ul>
+</li>
+<li>This is supported in PowerShell on all supported OS, including Linux.</li>
+</ul>
+<h2 id="ssh-key-authentication">SSH Key Authentication</h2>
+<p>Source and additional details: Refer to the Microsoft Learn article at <a data-from-md="" title="https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh_keymanagement" href="https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh_keymanagement">https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh_keymanagement</a></p>
+<p>The default and initial authentication method for SSH is username and password. It is desirable to use Public-key authentication over passwords.</p>
+<ul>
+<li>
+<p>The process for generating and using an SSH key pair is the same as on OpenSSH on any other OS:</p>
+<ul>
+<li>Generate private and public key pairs using the <code class="inline-code">ssh-keygen</code> utility.
+<ul>
+<li>This generates <code class="inline-code">id_&lt;encryption_algorithm&gt;</code> containing the private key, and the  <code class="inline-code">id_&lt;encryption_algorithm&gt;.pub</code> containing the public key.</li>
+</ul>
+</li>
+<li>Keep the private key secret! Never let the key leave your system!</li>
+<li>Store the public key on the remote Windows server:
+<ul>
+<li>Regular users put the public key at <code class="inline-code">C:\Users\&lt;username&gt;\.ssh\authorized_keys</code></li>
+<li>Administrator Users: <code class="inline-code">C:\ProgramData\ssh\administrators_authorized_keys</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>Regular users can <code class="inline-code">scp</code> the public key file to the server and copy the content to the appropriate locations for <code class="inline-code">authorized_keys</code> or <code class="inline-code">administrators_authorized_keys</code> manually.</p>
+</li>
+<li>
+<p>The following PowerShell method from a Windows client will SSH to the server and copy the public key file to the remote server. Note that there is a difference in destination paths between a regular user account and an admin account:</p>
+</li>
+</ul>
+<div class="joplin-editable"><pre class="joplin-source" hidden="" data-joplin-language="PowerShell" data-joplin-source-open="```PowerShell
+" data-joplin-source-close="
+```"># Note: Replace &lt;items&gt; with your own values!
+
+# # # # # # # # # # # # # # # # 
+# For a regular user account  #
+# # # # # # # # # # # # # # # #
+
+# Get the public key file generated on your client.
+$authorizedKey = Get-Content -Path $env:USERPROFILE\.ssh\id_&lt;encryption_algorithm&gt;.pub
+
+# Generate the PowerShell command to run remotely that copies the public key file generated previously on your client to the authorized_keys file on your server.
+$remotePowershell = &quot;powershell New-Item -Force -ItemType Directory -Path $env:USERPROFILE\.ssh; Add-Content -Force -Path $env:USERPROFILE\.ssh\authorized_keys -Value &apos;$authorizedKey&apos;&quot;
+
+# Connect to your server and run the PowerShell command by using the $remotePowerShell variable.
+ssh &lt;username&gt;@&lt;domain&gt;@&lt;hostname&gt; $remotePowershell
+
+
+# # # # # # # # # # # # # # # # # 
+# For an Administrator account  # 
+# # # # # # # # # # # # # # # # # 
+
+# Get the public key file generated previously on your client.
+$authorizedKey = Get-Content -Path $env:USERPROFILE\.ssh\id_&lt;encryption_algorithm&gt;.pub
+
+# Generate the PowerShell command to run remotely that copies the public key file generated previously on your client to the authorized_keys file on your server.
+$remotePowershell = &quot;powershell Add-Content -Force -Path $env:ProgramData\ssh\administrators_authorized_keys -Value &apos;$authorizedKey&apos;;icacls.exe &quot;&quot;$env:ProgramData\ssh\administrators_authorized_keys&quot;&quot; /inheritance:r /grant &quot;&quot;Administrators:F&quot;&quot; /grant &quot;&quot;SYSTEM:F&quot;&quot;&quot;
+
+# Connect to your server and run the PowerShell command by using the $remotePowerShell variable.
+ssh &lt;username&gt;@&lt;domain&gt;@&lt;hostname&gt; $remotePowershell</pre><pre class="hljs"><code><span class="hljs-comment"># Note: Replace &lt;items&gt; with your own values!</span>
+
+<span class="hljs-comment"># # # # # # # # # # # # # # # # </span>
+<span class="hljs-comment"># For a regular user account  #</span>
+<span class="hljs-comment"># # # # # # # # # # # # # # # #</span>
+
+<span class="hljs-comment"># Get the public key file generated on your client.</span>
+<span class="hljs-variable">$authorizedKey</span> = <span class="hljs-built_in">Get-Content</span> <span class="hljs-literal">-Path</span> <span class="hljs-variable">$env:USERPROFILE</span>\.ssh\id_&lt;encryption_algorithm&gt;.pub
+
+<span class="hljs-comment"># Generate the PowerShell command to run remotely that copies the public key file generated previously on your client to the authorized_keys file on your server.</span>
+<span class="hljs-variable">$remotePowershell</span> = <span class="hljs-string">&quot;powershell New-Item -Force -ItemType Directory -Path <span class="hljs-variable">$env:USERPROFILE</span>\.ssh; Add-Content -Force -Path <span class="hljs-variable">$env:USERPROFILE</span>\.ssh\authorized_keys -Value &apos;<span class="hljs-variable">$authorizedKey</span>&apos;&quot;</span>
+
+<span class="hljs-comment"># Connect to your server and run the PowerShell command by using the $remotePowerShell variable.</span>
+ssh &lt;username&gt;<span class="hljs-selector-tag">@</span>&lt;domain&gt;<span class="hljs-selector-tag">@</span>&lt;hostname&gt; <span class="hljs-variable">$remotePowershell</span>
+
+
+<span class="hljs-comment"># # # # # # # # # # # # # # # # # </span>
+<span class="hljs-comment"># For an Administrator account  # </span>
+<span class="hljs-comment"># # # # # # # # # # # # # # # # # </span>
+
+<span class="hljs-comment"># Get the public key file generated previously on your client.</span>
+<span class="hljs-variable">$authorizedKey</span> = <span class="hljs-built_in">Get-Content</span> <span class="hljs-literal">-Path</span> <span class="hljs-variable">$env:USERPROFILE</span>\.ssh\id_&lt;encryption_algorithm&gt;.pub
+
+<span class="hljs-comment"># Generate the PowerShell command to run remotely that copies the public key file generated previously on your client to the authorized_keys file on your server.</span>
+<span class="hljs-variable">$remotePowershell</span> = <span class="hljs-string">&quot;powershell Add-Content -Force -Path <span class="hljs-variable">$env:ProgramData</span>\ssh\administrators_authorized_keys -Value &apos;<span class="hljs-variable">$authorizedKey</span>&apos;;icacls.exe &quot;</span><span class="hljs-string">&quot;<span class="hljs-variable">$env:ProgramData</span>\ssh\administrators_authorized_keys&quot;</span><span class="hljs-string">&quot; /inheritance:r /grant &quot;</span><span class="hljs-string">&quot;Administrators:F&quot;</span><span class="hljs-string">&quot; /grant &quot;</span><span class="hljs-string">&quot;SYSTEM:F&quot;</span><span class="hljs-string">&quot;&quot;</span>
+
+<span class="hljs-comment"># Connect to your server and run the PowerShell command by using the $remotePowerShell variable.</span>
+ssh &lt;username&gt;<span class="hljs-selector-tag">@</span>&lt;domain&gt;<span class="hljs-selector-tag">@</span>&lt;hostname&gt; <span class="hljs-variable">$remotePowershell</span></code></pre></div>
+<h1 id="powershell-remoting-via-winrm">PowerShell Remoting via WinRM</h1>
+<p>Source: <a data-from-md="" title="https://learn.microsoft.com/en-us/training/modules/manage-single-multiple-computers-use-windows-powershell-remoting/?source=recommendations" href="https://learn.microsoft.com/en-us/training/modules/manage-single-multiple-computers-use-windows-powershell-remoting/?source=recommendations">Manage single and multiple computers by using Windows PowerShell remoting (Training)</a></p>
+<ul>
+<li>PowerShell supports WMI, WS-Management, and Secure Shell (SSH) remoting (depending on the PowerShell version).</li>
+<li>PowerShell remoting is enabled by default for incoming connections on all currently supported versions of Windows Server.</li>
+<li>PowerShell remoting is NOT enabled on Windows client OS (Windows 10 and 11) by default.</li>
+</ul>
+<h2 id="remoting-architecture">Remoting Architecture</h2>
+<ul>
+<li>
+<p>The WinRM service registers one or more listeners. Listeners accept incoming traffic through either HTTP or HTTPS.</p>
+<ul>
+<li>PowerShell Remoting and WinRM listen on the following ports:
+<ul>
+<li>HTTP: <code class="inline-code">TCP 5985</code> (Default)</li>
+<li>HTTPS: <code class="inline-code">TCP 5986</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>A <code class="inline-code">session configuration</code> is included in packet headers, which includes the destination or <code class="inline-code">endpoint</code>.</p>
+</li>
+<li>
+<p>An <code class="inline-code">endpoint</code> is an application.</p>
+</li>
+<li>
+<p>WinRM Operation:</p>
+<ul>
+<li>WinRM receives an incoming packet.</li>
+<li>Based on the <code class="inline-code">session configuration</code>, the <code class="inline-code">endpoint</code> application is started, and the traffic is handed off to the application.</li>
+<li>WinRM waits for the application to complete the task, and the application can send data back to WinRM</li>
+<li>WinRM transmits any data from the application back to the source.</li>
+</ul>
+</li>
+<li>
+<p>PowerShell-specific operation:</p>
+<ul>
+<li>PowerShell from the source system sends a command to WinRM on the remote system</li>
+<li>WinRM executes the application under the <code class="inline-code">Wsmprovhost</code> process name on the remote system</li>
+<li>PowerShell executes the commands and converts the resulting objects into XML format on the remote system</li>
+<li>XML is transmitted back to the WinRM, which is sent back to PowerShell on the source system</li>
+<li>PowerShell converts XML back into objects on the source system, which can subsequently be processed as regular objects</li>
+</ul>
+</li>
+</ul>
+<h2 id="windows-powershell-remoting-without-configuration">Windows PowerShell Remoting Without Configuration</h2>
+<ul>
+<li>
+<p>Some Windows cmdlets can collect data and change settings on one or more remote computers, and work on all Windows operating systems without any special configuration.</p>
+<ul>
+<li>These cmdlets have the <code class="inline-code">ComputerName</code> parameter</li>
+<li>The cmdlets don&apos;t have the <code class="inline-code">Session</code> parameter.</li>
+<li>These cmdlets use varying communication protocols</li>
+</ul>
+</li>
+<li>
+<p>To get a list of such cmdlets on your system or within your session, use <code class="inline-code">Get-Command</code> and filter:</p>
+</li>
+</ul>
+<div class="joplin-editable"><pre class="joplin-source" hidden="" data-joplin-language="PowerShell" data-joplin-source-open="```PowerShell
+" data-joplin-source-close="
+```">Get-Command | where { $_.parameters.keys -contains &quot;ComputerName&quot; -and $_.parameters.keys -notcontains &quot;Session&quot;}</pre><pre class="hljs"><code><span class="hljs-built_in">Get-Command</span> | <span class="hljs-built_in">where</span> { <span class="hljs-variable">$_</span>.parameters.keys <span class="hljs-operator">-contains</span> <span class="hljs-string">&quot;ComputerName&quot;</span> <span class="hljs-operator">-and</span> <span class="hljs-variable">$_</span>.parameters.keys <span class="hljs-operator">-notcontains</span> <span class="hljs-string">&quot;Session&quot;</span>}</code></pre></div>
+<h3 id="security-and-privacy-implications">Security and Privacy Implications</h3>
+<ul>
+<li>
+<p>By default, the endpoints that Windows PowerShell creates only allow connections by members of particular groups:</p>
+<ul>
+<li>Remote Management Users group</li>
+<li>Local Administrators group</li>
+<li>Domain Admins domain global group on AD DS domain (since that group is a member of the local Administrators group on every domain-joined computer)</li>
+<li>Each endpoint has a system access control list (SACL) that can control who can connect to it (can be modified).</li>
+</ul>
+</li>
+<li>
+<p>The default remoting behaviour is to delegate your sign-in credentials to the remote computer</p>
+<ul>
+<li>There is the option of specifying alternative credentials to make a connection.</li>
+<li>The remote computer executes commands as your user (audit logs show your user performing the tasks)</li>
+<li>Mutual authentication is used to validate the server&apos;s identity:
+<ul>
+<li>The Active Directory Kerberos authentication protocol does this natively to prevent exposing credentials to an attacker-controlled server (by preventing impersonation of a known remote server).</li>
+<li>Non-domain systems use NTLM, so no protection by default.
+<ul>
+<li>Options for PowerShell remoting on non-domain systems:
+<ul>
+<li>Option 1: Provide another form of mutual authentication, such as SSL certificates.
+<ul>
+<li>Which need to be configured in advance and signed using a trusted certificate authority.</li>
+</ul>
+</li>
+<li>Option 2: Turn off the requirement for mutual authentication by adding the remote computer to your local TrustedHosts list.
+<ul>
+<li>NTLM session keys can be created by attackers to impersonate the server and to obtain your credentials upon connecting to attacker-controlled servers.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>The Windows Firewall default behaviour:</p>
+<ul>
+<li>Private networks: accept all connections.</li>
+<li>Public networks: allow connections only from within the same subnet.</li>
+</ul>
+</li>
+<li>
+<p>By default, remoting uses HTTP, not HTTPS:</p>
+<ul>
+<li>Kerberos will transmit tickets, not credentials (safe)</li>
+<li>NTLM without mutual authentication will transmit credentials via HTTP, and basic authentication is transmitted in plain text.</li>
+<li>HTTP plain-text basic authentication can even occur on a domain-joined computer by specifying its IP address rather than its host name.</li>
+<li>PowerShell does apply application-level encryption by default, regardless of HTTP or HTTPS, so the application-layer communications are more private.</li>
+</ul>
+</li>
+</ul>
+<p>The following is a direct quote from the Microsoft Learn article on <a data-from-md="" title="https://learn.microsoft.com/en-us/training/modules/manage-single-multiple-computers-use-windows-powershell-remoting/4-review-remoting-security-feature-of-windows-powershell" href="https://learn.microsoft.com/en-us/training/modules/manage-single-multiple-computers-use-windows-powershell-remoting/4-review-remoting-security-feature-of-windows-powershell">Manage single and multiple computers by using Windows PowerShell remoting</a>:</p>
+<blockquote>
+<p>Because credentials are transmitted in clear text in that scenario, you should ensure that you connect to a nondomain computer only on a controlled and protected network subnet, such as one specifically designated for new computer provisioning. If you have to routinely connect to a nondomain computer, you should configure it to support HTTPS.</p>
+</blockquote>
+<h2 id="enabling-remoting-using-windows-powershell">Enabling Remoting using Windows PowerShell</h2>
+<p>Windows PowerShell remoting needs to be enabled only on computers that will receive incoming connections. No configuration is necessary to enable outgoing communications, except for making sure that any local firewall will allow the outgoing traffic.</p>
+<ul>
+<li>
+<p>Use the <code class="inline-code">Enable-PSRemoting</code> cmdlet, and it will perform the following:</p>
+<ul>
+<li>Starts and sets the <code class="inline-code">WinRM</code> services to start automatically</li>
+<li>Creates a listener that accepts traffic from any IP address</li>
+<li>Enables a firewall exception for WS-Management communications.</li>
+<li>Creates the simple-name and long-name session endpoint configurations, if needed.</li>
+<li>Enables all session configurations.</li>
+<li>Changes the security descriptor of all session configurations to allow remote access.</li>
+</ul>
+</li>
+<li>
+<p>Remoting can be also enabled by using a GPO, but must set up various settings in a GPO to duplicate the steps taken by <code class="inline-code">Enable-PSRemoting</code>.</p>
+<ul>
+<li>Configure the Allow Remote Server Management Through WinRM policy setting in the appropriate GPO.</li>
+<li>Configure appropriate firewall exceptions</li>
+</ul>
+</li>
+</ul>
+<h2 id="one-to-one-remoting">One-to-one Remoting</h2>
+<ul>
+<li>Use <code class="inline-code">Enter-PSSession &ndash;ComputerName</code> to have an &quot;SSH-like&quot; experience by opening a remote shell.
+<ul>
+<li>Uses WinRM and WS-Management by default; can use other methods, such as SSH, as described earlier.</li>
+</ul>
+</li>
+<li>Use <code class="inline-code">Exit-PSSession</code> to exit the remote shell.</li>
+</ul>
+<h2 id="one-to-many-remoting">One-to-many Remoting</h2>
+<ul>
+<li>Send a single command to multiple computers in parallel.</li>
+<li>The results from the remote computer are transmitted back in XML format, which is parsed and piped back into your PowerShell shell.</li>
+<li>Additional properties are added to the output, such as <code class="inline-code">PSComputerName</code> to indicate which computer the results came from.</li>
+</ul>
+<div class="joplin-editable"><pre class="joplin-source" hidden="" data-joplin-language="PowerShell" data-joplin-source-open="```PowerShell
+" data-joplin-source-close="
+```"># Run command(s) specified in the -ScriptBlock on remote computers named:
+Invoke-Command -ComputerName &lt;name1&gt;,&lt;name2&gt; -ScriptBlock { &lt;commands&gt; }
+# multiple commands are separated by a semicolon ;
+
+# Run contents of a script file on the remote computers:
+Invoke-Command -ComputerName &lt;name1&gt;,&lt;name2&gt; -FilePath &lt;filepath_to_.ps1&gt;
+# The local computer opens the file and reads its contents. Remote computers will not have direct access to the script file.</pre><pre class="hljs"><code><span class="hljs-comment"># Run command(s) specified in the -ScriptBlock on remote computers named:</span>
+<span class="hljs-built_in">Invoke-Command</span> <span class="hljs-literal">-ComputerName</span> &lt;name1&gt;,&lt;name2&gt; <span class="hljs-literal">-ScriptBlock</span> { &lt;commands&gt; }
+<span class="hljs-comment"># multiple commands are separated by a semicolon ;</span>
+
+<span class="hljs-comment"># Run contents of a script file on the remote computers:</span>
+<span class="hljs-built_in">Invoke-Command</span> <span class="hljs-literal">-ComputerName</span> &lt;name1&gt;,&lt;name2&gt; <span class="hljs-literal">-FilePath</span> &lt;filepath_to_.ps1&gt;
+<span class="hljs-comment"># The local computer opens the file and reads its contents. Remote computers will not have direct access to the script file.</span></code></pre></div>
+<ul>
+<li>By default, the connections are throttled to 32 connections at a time if more than 32 computers are named.
+<ul>
+<li>There are no additional load on remote computers.</li>
+<li>Each connection is an additional PowerShell thread on the local computer and utilizes network bandwidth.</li>
+<li>Use the <code class="inline-code">-ThrottleLimit</code> parameter to control the number based on resources available to the local computer.</li>
+</ul>
+</li>
+</ul>
+<p><sub class="jop-noMdConv">2026-12-28 v0.1</sub></p>
+</div></div>
+					</body>
+				</html>
+			
