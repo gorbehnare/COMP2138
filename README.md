@@ -19,3 +19,4 @@
 ## Assignments:
 - [Lab 01 - Creating The Lab Environment](./labs/Lab%2001%20-%20Creating%20The%20Lab%20Environment.html)
 - [Lab 02 - Windows Server Configuration](./labs/Lab%2002%20-%20Windows%20Server%20Configuration.html)
+- [Lab 03 - Remote Connection and Remoting](./labs/Lab%2003%20-%20Remote%20Connection%20and%20Remoting.html)
